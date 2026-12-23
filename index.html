@@ -764,7 +764,46 @@
       color: #fff;
     }
 
-    /* Tempo selector on modal */
+    /* Tempo & Song selector on modal */
+    .selector-label {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .song-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .song-chip {
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 2px solid var(--border-thick);
+      background: rgba(255,255,255,0.09);
+      color: var(--ink-light);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+
+    .song-chip.selected {
+      background: var(--accent-purple);
+      color: #ffffff;
+      border-color: #ffffff;
+      box-shadow: 0 3px 0 var(--border-thick);
+    }
+
     .tempo-row {
       display: flex;
       justify-content: center;
@@ -787,6 +826,114 @@
     .tempo-chip.selected {
       background: var(--accent-gold);
       color: var(--border-thick);
+    }
+
+    /* Visual Perspective / Transition Effect when Target Question Switches! */
+    .track-area {
+      perspective: 700px;
+      transform-style: preserve-3d;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .track-area.switch-fx {
+      animation: trackWarp3D 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes trackWarp3D {
+      0% {
+        transform: perspective(650px) rotateX(0deg) scale(1);
+        border-color: var(--border-thick);
+      }
+      32% {
+        transform: perspective(650px) rotateX(15deg) scale(0.96);
+        border-color: var(--accent-gold);
+        box-shadow: 0 0 28px rgba(255, 213, 0, 0.65), inset 0 0 34px rgba(255, 213, 0, 0.38);
+      }
+      68% {
+        transform: perspective(650px) rotateX(-5deg) scale(1.02);
+        border-color: var(--accent-green);
+      }
+      100% {
+        transform: perspective(650px) rotateX(0deg) scale(1);
+        border-color: var(--border-thick);
+      }
+    }
+
+    .switch-banner {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(255, 213, 0, 0.34) 0%, rgba(166, 77, 255, 0.22) 48%, transparent 76%);
+      opacity: 0;
+    }
+
+    .switch-banner.active {
+      animation: switchBannerSweep 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .switch-card-3d {
+      background: linear-gradient(135deg, var(--accent-gold) 0%, #ffae00 100%);
+      color: var(--border-thick);
+      border: 4px solid var(--border-thick);
+      border-radius: 20px;
+      padding: 10px 24px;
+      box-shadow: 0 8px 0 var(--border-thick), 0 0 30px rgba(255, 213, 0, 0.8);
+      text-align: center;
+      transform: perspective(500px) rotateY(-65deg) scale(0.5);
+    }
+
+    .switch-banner.active .switch-card-3d {
+      animation: cardFlip3D 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .switch-sub {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #4a2c00;
+    }
+
+    .switch-main {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-top: 2px;
+    }
+
+    .switch-main sup {
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    @keyframes switchBannerSweep {
+      0% { opacity: 0; }
+      15% { opacity: 1; }
+      78% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes cardFlip3D {
+      0% { transform: perspective(500px) translateZ(-120px) rotateX(55deg) scale(0.55); }
+      26% { transform: perspective(500px) translateZ(30px) rotateX(-8deg) scale(1.1); }
+      45% { transform: perspective(500px) translateZ(0px) rotateX(0deg) scale(1); }
+      80% { transform: perspective(500px) translateZ(0px) rotateX(0deg) scale(1); }
+      100% { transform: perspective(500px) translateZ(80px) rotateX(-25deg) scale(1.22); }
+    }
+
+    .target-card.flip-3d {
+      animation: hudTargetFlip 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes hudTargetFlip {
+      0% { transform: perspective(400px) rotateX(90deg) scale(0.8); }
+      60% { transform: perspective(400px) rotateX(-15deg) scale(1.18); }
+      100% { transform: perspective(400px) rotateX(0deg) scale(1); }
     }
 
     /* Screen flash on miss */
@@ -838,6 +985,12 @@
           </div>
           <div class="notes-layer" id="notes-p1"></div>
           <div class="feedback-layer" id="feedback-p1"></div>
+          <div class="switch-banner" id="switch-banner-p1">
+            <div class="switch-card-3d">
+              <div class="switch-sub">✨ 轉換目標 TARGET SHIFT ✨</div>
+              <div class="switch-main" id="switch-term-p1">3x</div>
+            </div>
+          </div>
         </div>
 
         <div class="controls-row">
@@ -919,6 +1072,12 @@
           </div>
           <div class="notes-layer" id="notes-p2"></div>
           <div class="feedback-layer" id="feedback-p2"></div>
+          <div class="switch-banner" id="switch-banner-p2">
+            <div class="switch-card-3d">
+              <div class="switch-sub">✨ 轉換目標 TARGET SHIFT ✨</div>
+              <div class="switch-main" id="switch-term-p2">3x</div>
+            </div>
+          </div>
         </div>
 
         <div class="controls-row">
@@ -1028,8 +1187,108 @@
       }
 
       /* =====================================================================
-         3. WEB AUDIO SYNTHESIZER (Funky Chiptune Rhythm Track + Hit SFX)
+         3. FAMOUS CLASSICAL & RHYTHM TRACKS + WEB AUDIO SYNTHESIZER
+         Includes Holst's "Jupiter" (I Vow to Thee, My Country / 木星),
+         Beethoven's "Ode to Joy" (歡樂頌), Offenbach's "Can-Can" (康康舞曲),
+         Mozart's "Eine kleine Nachtmusik" (莫札特小夜曲), and "Korobeiniki" (俄羅斯方塊).
          ===================================================================== */
+      const NOTE_FREQ = {
+        R: 0,
+        G2: 98.00, A2: 110.00, B2: 123.47,
+        C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, FS3: 185.00, G3: 196.00, GS3: 207.65, A3: 220.00, B3: 246.94,
+        C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, FS4: 369.99, G4: 392.00, GS4: 415.30, A4: 440.00, B4: 493.88,
+        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, FS5: 739.99, G5: 783.99, A5: 880.00
+      };
+
+      // Sequenced in eighth-note steps (2 steps = 1 quarter beat)
+      // null = sustain previous note cleanly; 'R' = rest
+      const SONGS = {
+        jupiter: {
+          label: '🪐 木星 Jupiter (Holst)',
+          leadWave: 'triangle',
+          melody: [
+            // Phrase 1: E4 G4 | A4. A4 C5 B4. G4 | C5 D5 C5 B4 | A4 B4 A4 G4 | E4
+            'E4', 'G4',  'A4', null, 'A4', 'C5',  'B4', null, 'B4', 'G4',  'C5', 'D5', 'C5', 'B4',  'A4', null,
+            'B4', 'A4',  'G4', null, 'E4', null,  'E4', 'G4', 'A4', null,  'A4', 'C5', 'B4', null,  'G4', 'B4',
+            // Phrase 2: D5 E5 | E5 D5 C5 D5 | E5 C5 A4 A4 | G4 E4 D4 C4
+            'D5', 'E5',  'E5', null, 'D5', 'C5',  'D5', null, 'E5', 'C5',  'A4', null, 'A4', 'G4',  'E4', 'G4',
+            'C5', null,  'B4', 'A4', 'G4', 'A4',  'E4', null, 'D4', null,  'C4', null, null, null,  'R',  'R'
+          ],
+          bass: [
+            'A2', 'E3',  'F3', 'C3', 'G3', 'D3',  'E3', 'B2', 'A3', 'E3',  'F3', 'C3', 'D3', 'A2',  'E3', 'B2',
+            'F3', 'C3',  'C3', 'G2', 'A2', 'E3',  'C3', 'G2', 'F3', 'C3',  'G3', 'D3', 'E3', 'B2',  'E3', 'G3',
+            'G3', 'D3',  'C3', 'G2', 'G3', 'D3',  'A2', 'E3', 'F3', 'C3',  'D3', 'A2', 'C3', 'G2',  'C3', 'E3',
+            'F3', 'C3',  'G3', 'D3', 'E3', 'B2',  'A2', 'E3', 'F3', 'G3',  'C3', 'G2', 'C3', null,  'G2', 'B2'
+          ]
+        },
+        ode: {
+          label: '🎻 歡樂頌 Ode to Joy',
+          leadWave: 'triangle',
+          melody: [
+            'E4', null, 'E4', null, 'F4', null, 'G4', null,  'G4', null, 'F4', null, 'E4', null, 'D4', null,
+            'C4', null, 'C4', null, 'D4', null, 'E4', null,  'E4', null, null, 'D4', 'D4', null, null, 'R',
+            'E4', null, 'E4', null, 'F4', null, 'G4', null,  'G4', null, 'F4', null, 'E4', null, 'D4', null,
+            'C4', null, 'C4', null, 'D4', null, 'E4', null,  'D4', null, null, 'C4', 'C4', null, null, 'R'
+          ],
+          bass: [
+            'C3', 'G3', 'C3', 'G3', 'F3', 'C3', 'G3', 'D3',  'C3', 'G3', 'G3', 'D3', 'C3', 'G3', 'G2', 'D3',
+            'C3', 'G3', 'A2', 'E3', 'F3', 'C3', 'C3', 'G3',  'G2', 'D3', 'G2', 'D3', 'G2', 'D3', 'G2', 'B2',
+            'C3', 'G3', 'C3', 'G3', 'F3', 'C3', 'G3', 'D3',  'C3', 'G3', 'G3', 'D3', 'C3', 'G3', 'G2', 'D3',
+            'A2', 'E3', 'F3', 'C3', 'G3', 'D3', 'C3', 'G3',  'G2', 'D3', 'G2', 'B2', 'C3', 'G2', 'C3', null
+          ]
+        },
+        cancan: {
+          label: '💃 康康舞曲 Can-Can',
+          leadWave: 'square',
+          melody: [
+            'C4', null, 'C4', null, 'D4', 'F4', 'E4', 'D4',  'G4', null, 'G4', null, 'G4', 'A4', 'E4', 'F4',
+            'D4', null, 'D4', null, 'D4', 'F4', 'E4', 'D4',  'C4', 'C5', 'B4', 'A4', 'G4', 'F4', 'E4', 'D4',
+            'C4', null, 'C4', null, 'D4', 'F4', 'E4', 'D4',  'G4', null, 'G4', null, 'G4', 'A4', 'E4', 'F4',
+            'D4', null, 'D4', null, 'D4', 'F4', 'E4', 'D4',  'C4', null, 'G4', null, 'C5', null, 'R',  'R'
+          ],
+          bass: [
+            'C3', 'G3', 'C3', 'G3', 'G2', 'D3', 'C3', 'G3',  'C3', 'G3', 'E3', 'G3', 'C3', 'G3', 'A2', 'E3',
+            'G2', 'D3', 'G2', 'D3', 'G2', 'D3', 'G2', 'D3',  'C3', 'G3', 'F3', 'C3', 'G3', 'D3', 'G2', 'B2',
+            'C3', 'G3', 'C3', 'G3', 'G2', 'D3', 'C3', 'G3',  'C3', 'G3', 'E3', 'G3', 'C3', 'G3', 'A2', 'E3',
+            'G2', 'D3', 'G2', 'D3', 'G2', 'D3', 'G2', 'B2',  'C3', 'G2', 'E3', 'G3', 'C3', null, 'G2', 'C3'
+          ]
+        },
+        mozart: {
+          label: '👑 莫札特小夜曲 Mozart',
+          leadWave: 'triangle',
+          melody: [
+            'G4', null, 'R',  'D4', 'G4', null, 'R',  'D4',  'G4', 'D4', 'G4', 'B4', 'D5', null, null, 'R',
+            'C5', null, 'R',  'A4', 'C5', null, 'R',  'A4',  'C5', 'A4', 'FS4','A4', 'D4', null, null, 'R',
+            'G4', null, 'G4', null, 'B4', 'A4', 'G4', 'FS4', 'G4', null, 'B4', null, 'D5', 'C5', 'B4', 'A4',
+            'B4', 'C5', 'D5', 'B4', 'G4', 'A4', 'B4', 'G4',  'A4', null, 'FS4',null, 'G4', null, null, 'R'
+          ],
+          bass: [
+            'G3', null, 'D3', null, 'G3', null, 'D3', null,  'G3', 'D3', 'G3', 'B3', 'G2', 'D3', 'G3', null,
+            'D3', null, 'FS3',null, 'A3', null, 'FS3',null,  'D3', 'FS3','A3', 'FS3','D3', 'A2', 'D3', null,
+            'G3', 'D3', 'G3', 'D3', 'D3', 'A3', 'D3', 'A3',  'G3', 'D3', 'G3', 'D3', 'D3', 'FS3','G3', 'D3',
+            'G3', 'D3', 'B2', 'D3', 'E3', 'B2', 'C3', 'E3',  'D3', 'A2', 'D3', 'C3', 'G2', 'D3', 'G3', null
+          ]
+        },
+        korobeiniki: {
+          label: '🕹️ 俄羅斯方塊 Korobeiniki',
+          leadWave: 'square',
+          melody: [
+            'E5', null, 'B4', 'C5', 'D5', null, 'C5', 'B4',  'A4', null, 'A4', 'C5', 'E5', null, 'D5', 'C5',
+            'B4', null, null, 'C5', 'D5', null, 'E5', null,  'C5', null, 'A4', null, 'A4', null, null, 'R',
+            'D5', null, 'F5', 'A5', 'G5', null, 'F5', 'E5',  'C5', null, 'E5', null, 'D5', 'C5', 'B4', null,
+            'B4', 'C5', 'D5', null, 'E5', null, 'C5', null,  'A4', null, 'A4', null, 'R',  null, 'R',  'R'
+          ],
+          bass: [
+            'E3', 'B3', 'E3', 'B3', 'E3', 'GS3','E3', 'GS3', 'A2', 'E3', 'A2', 'E3', 'A2', 'E3', 'A2', 'C3',
+            'E3', 'GS3','E3', 'B3', 'E3', 'B3', 'C3', 'G3',  'A2', 'E3', 'A2', 'E3', 'A2', 'E3', 'A2', null,
+            'D3', 'A3', 'D3', 'A3', 'G2', 'D3', 'G2', 'B2',  'C3', 'G3', 'C3', 'G3', 'E3', 'B3', 'E3', 'GS3',
+            'E3', 'B3', 'E3', 'GS3','C3', 'G3', 'A2', 'E3',  'A2', 'E3', 'E3', 'GS3','A2', null, 'E3', null
+          ]
+        }
+      };
+
+      let selectedSongKey = 'jupiter';
+
       const SoundEngine = {
         ctx: null,
         muted: false,
@@ -1052,9 +1311,9 @@
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(145, time);
+          osc.frequency.setValueAtTime(135, time);
           osc.frequency.exponentialRampToValueAtTime(38, time + 0.11);
-          gain.gain.setValueAtTime(0.45, time);
+          gain.gain.setValueAtTime(0.32, time);
           gain.gain.exponentialRampToValueAtTime(0.001, time + 0.12);
           osc.connect(gain);
           gain.connect(this.ctx.destination);
@@ -1067,9 +1326,9 @@
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
           osc.type = 'triangle';
-          osc.frequency.setValueAtTime(240, time);
-          osc.frequency.exponentialRampToValueAtTime(90, time + 0.08);
-          gain.gain.setValueAtTime(0.22, time);
+          osc.frequency.setValueAtTime(220, time);
+          osc.frequency.exponentialRampToValueAtTime(88, time + 0.08);
+          gain.gain.setValueAtTime(0.15, time);
           gain.gain.exponentialRampToValueAtTime(0.001, time + 0.09);
           osc.connect(gain);
           gain.connect(this.ctx.destination);
@@ -1083,43 +1342,81 @@
           const gain = this.ctx.createGain();
           osc.type = 'square';
           osc.frequency.setValueAtTime(980, time);
-          gain.gain.setValueAtTime(0.04, time);
-          gain.gain.exponentialRampToValueAtTime(0.001, time + 0.035);
+          gain.gain.setValueAtTime(0.025, time);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + 0.03);
           osc.connect(gain);
           gain.connect(this.ctx.destination);
           osc.start(time);
-          osc.stop(time + 0.04);
+          osc.stop(time + 0.035);
         },
 
-        playBassNote(freq, time, dur) {
-          if (this.muted || !this.ctx) return;
+        playVoice(freq, time, dur, waveType, peakGain) {
+          if (this.muted || !this.ctx || !freq) return;
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
-          osc.type = 'sawtooth';
+          osc.type = waveType;
           osc.frequency.setValueAtTime(freq, time);
-          gain.gain.setValueAtTime(0.11, time);
+          gain.gain.setValueAtTime(0.001, time);
+          gain.gain.linearRampToValueAtTime(peakGain, time + 0.018);
           gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
           osc.connect(gain);
           gain.connect(this.ctx.destination);
           osc.start(time);
-          osc.stop(time + dur + 0.01);
+          osc.stop(time + dur + 0.015);
         },
 
-        playSubStep(subStep) {
+        playSubStep(subStep, subBeatDurationSec) {
           if (this.muted || !this.ctx) return;
           const now = this.ctx.currentTime;
-          // 8th-note groove (subStep 0..7)
-          const bassLine = [130.81, 130.81, 164.81, 196.00, 174.61, 174.61, 196.00, 220.00];
+          const song = SONGS[selectedSongKey] || SONGS.jupiter;
+          const len = song.melody.length;
+          const idx = subStep % len;
+
+          // Lead Melody with sustain awareness
+          const noteToken = song.melody[idx];
+          if (noteToken && noteToken !== 'R' && NOTE_FREQ[noteToken]) {
+            let holdSteps = 1;
+            while (holdSteps < 6 && song.melody[(idx + holdSteps) % len] === null) {
+              holdSteps++;
+            }
+            const noteDur = Math.max(0.14, subBeatDurationSec * holdSteps * 0.92);
+            const leadGain = song.leadWave === 'square' ? 0.095 : 0.21;
+            this.playVoice(NOTE_FREQ[noteToken], now, noteDur, song.leadWave, leadGain);
+            // Warm octave harmonic for orchestral richness on Jupiter / Ode / Mozart
+            if (song.leadWave === 'triangle') {
+              this.playVoice(NOTE_FREQ[noteToken] * 2, now, noteDur * 0.75, 'sine', 0.06);
+            }
+          }
+
+          // Bass accompaniment
+          const bassToken = song.bass[idx % song.bass.length];
+          if (bassToken && bassToken !== 'R' && NOTE_FREQ[bassToken]) {
+            this.playVoice(NOTE_FREQ[bassToken], now, subBeatDurationSec * 0.85, 'triangle', 0.14);
+          }
+
+          // Light Rhythm Percussion Pulse
           if (subStep % 2 === 0) {
             this.playKick(now);
-            this.playBassNote(bassLine[subStep % 8], now, 0.18);
           } else {
             this.playHat(now);
-            this.playBassNote(bassLine[subStep % 8] * 2, now, 0.09);
           }
           if (subStep % 4 === 2) {
             this.playSnare(now);
           }
+        },
+
+        playSongPreview(songKey) {
+          this.init();
+          if (this.muted || !this.ctx) return;
+          const song = SONGS[songKey] || SONGS.jupiter;
+          const previewNotes = song.melody.filter((n) => n && n !== 'R').slice(0, 5);
+          const now = this.ctx.currentTime;
+          previewNotes.forEach((n, i) => {
+            const f = NOTE_FREQ[n];
+            if (f) {
+              this.playVoice(f, now + i * 0.13, 0.12, song.leadWave, song.leadWave === 'square' ? 0.08 : 0.17);
+            }
+          });
         },
 
         playHit(isPerfect, combo, isP1) {
@@ -1161,33 +1458,34 @@
         playTargetSwitch() {
           if (this.muted || !this.ctx) return;
           const now = this.ctx.currentTime;
-          [523.25, 659.25, 783.99].forEach((f, idx) => {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
             const osc = this.ctx.createOscillator();
             const gain = this.ctx.createGain();
             osc.type = 'sine';
-            osc.frequency.setValueAtTime(f, now + idx * 0.05);
-            gain.gain.setValueAtTime(0.15, now + idx * 0.05);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.05 + 0.12);
+            osc.frequency.setValueAtTime(f, now + idx * 0.06);
+            gain.gain.setValueAtTime(0.16, now + idx * 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.16);
             osc.connect(gain);
             gain.connect(this.ctx.destination);
-            osc.start(now + idx * 0.05);
-            osc.stop(now + idx * 0.05 + 0.13);
+            osc.start(now + idx * 0.06);
+            osc.stop(now + idx * 0.06 + 0.17);
           });
         }
       };
 
       /* =====================================================================
-         4. GAME STATE & ENGINE
+         4. GAME STATE & ENGINE (Comfortable Student Reading Speed + 3D Switch)
          ===================================================================== */
       const HIT_LINE_Y = 86; // 86% from top matches bottom: 14%
-      const PERFECT_WINDOW = 7.5; // +-7.5% around 86%
-      const GOOD_WINDOW = 14.5;   // +-14.5% around 86%
-      const ROUND_DURATION = 60;  // 60 seconds battle
+      const PERFECT_WINDOW = 8.5; // Generous +-8.5% around 86%
+      const GOOD_WINDOW = 16.0;   // Generous +-16.0% around 86%
+      const ROUND_DURATION = 75;  // 75 seconds so slower pace gets multiple full question waves
 
+      // Slower, comfortable falling speeds & spacing so students can read algebraic exponents clearly!
       const TEMPOS = {
-        easy: { label: '輕快 100 BPM', bpm: 100, fallDurationMs: 2500 },
-        normal: { label: '動感 120 BPM', bpm: 120, fallDurationMs: 2050 },
-        hyper: { label: '疾速 142 BPM', bpm: 142, fallDurationMs: 1680 }
+        easy: { label: '悠閒慢速 (初學)', bpm: 78, fallDurationMs: 4200, spawnEveryBeats: 2 },
+        normal: { label: '標準適中 (推薦)', bpm: 92, fallDurationMs: 3400, spawnEveryBeats: 2 },
+        hyper: { label: '進階挑戰 (熟練)', bpm: 108, fallDurationMs: 2700, spawnEveryBeats: 2 }
       };
 
       let selectedTempoKey = 'normal';
@@ -1235,6 +1533,8 @@
           track: document.getElementById('track-p1'),
           notes: document.getElementById('notes-p1'),
           feedback: document.getElementById('feedback-p1'),
+          switchBanner: document.getElementById('switch-banner-p1'),
+          switchTerm: document.getElementById('switch-term-p1'),
           overlay: document.getElementById('overlay-p1'),
           modal: document.getElementById('modal-p1')
         },
@@ -1246,6 +1546,8 @@
           track: document.getElementById('track-p2'),
           notes: document.getElementById('notes-p2'),
           feedback: document.getElementById('feedback-p2'),
+          switchBanner: document.getElementById('switch-banner-p2'),
+          switchTerm: document.getElementById('switch-term-p2'),
           overlay: document.getElementById('overlay-p2'),
           modal: document.getElementById('modal-p2')
         }
@@ -1257,6 +1559,10 @@
         ['p1', 'p2'].forEach((pid) => {
           const isReady = game.ready[pid];
           const pLabel = pid === 'p1' ? 'PLAYER 1 (左側藍方)' : 'PLAYER 2 (右側粉紅方)';
+          const songButtons = Object.keys(SONGS).map((k) => {
+            const sel = k === selectedSongKey ? 'selected' : '';
+            return `<button type="button" class="song-chip ${sel}" data-song="${k}">${SONGS[k].label}</button>`;
+          }).join('');
           const tempoButtons = Object.keys(TEMPOS).map((k) => {
             const sel = k === selectedTempoKey ? 'selected' : '';
             return `<button type="button" class="tempo-chip ${sel}" data-tempo="${k}">${TEMPOS[k].label}</button>`;
@@ -1266,17 +1572,20 @@
             <span class="game-badge">${pLabel}</span>
             <h1 class="modal-title">BEAT TERMS! 同類項音遊</h1>
             <div class="rule-pills">
-              <div>🎵 方塊隨音樂節拍落下，當<strong>同類項</strong>到達底部白線時拍擊對應軌道！</div>
-              <div>🚫 <strong>非同類項</strong>請勿拍擊，讓它直接通過即可！</div>
+              <div>🎵 方塊隨名曲節拍落下，當<strong>同類項</strong>到達白線時拍擊！</div>
+              <div>🚫 <strong>非同類項</strong>請勿拍擊，讓它通過即可得分！</div>
               <div class="rule-example">
                 <span>例：目標 <strong>3x</strong></span>
                 <span class="chip-ok">拍 -5x ✔</span>
                 <span class="chip-no">避 3x² / 4y ✖</span>
               </div>
             </div>
+            <div class="selector-label">🎼 選擇背景名曲 MUSIC TRACK</div>
+            <div class="song-grid">${songButtons}</div>
+            <div class="selector-label">🐢 選擇落下速度 SPEED</div>
             <div class="tempo-row">${tempoButtons}</div>
             <button type="button" class="ready-btn ${isReady ? 'is-ready' : ''}" data-ready="${pid}">
-              ${isReady ? '✔ 已準備！等待對手 (點此也可直接開戰)' : '⚡ 點擊準備 READY!'}
+              ${isReady ? '✔ 已準備！等待對手 (再點直接開始)' : '⚡ 點擊準備 READY!'}
             </button>
           `;
           dom[pid].overlay.classList.remove('hidden');
@@ -1343,9 +1652,29 @@
 
         ['p1', 'p2'].forEach((pid) => {
           dom[pid].targetTerm.innerHTML = game.currentTargetHtml;
-          dom[pid].targetCard.classList.remove('pop');
-          void dom[pid].targetCard.offsetWidth;
-          dom[pid].targetCard.classList.add('pop');
+
+          if (forceDifferent) {
+            // Clear any remaining unjudged old notes cleanly so players never get confused during target transition!
+            const p = game.players[pid];
+            p.notes.forEach((n) => {
+              if (n.el && n.el.parentNode) n.el.parentNode.removeChild(n.el);
+            });
+            p.notes = [];
+
+            // Trigger 3D HUD flip + 3D Track Perspective Warp + Center 3D Target Shift Banner!
+            dom[pid].targetCard.classList.remove('flip-3d', 'pop');
+            dom[pid].track.classList.remove('switch-fx');
+            dom[pid].switchBanner.classList.remove('active');
+            dom[pid].switchTerm.innerHTML = `目標：${game.currentTargetHtml}`;
+            void dom[pid].track.offsetWidth;
+            dom[pid].targetCard.classList.add('flip-3d');
+            dom[pid].track.classList.add('switch-fx');
+            dom[pid].switchBanner.classList.add('active');
+          } else {
+            dom[pid].targetCard.classList.remove('pop', 'flip-3d');
+            void dom[pid].targetCard.offsetWidth;
+            dom[pid].targetCard.classList.add('pop');
+          }
         });
 
         SoundEngine.playTargetSwitch();
@@ -1567,20 +1896,20 @@
 
         if (currentSubBeat > game.subBeatCount) {
           game.subBeatCount = currentSubBeat;
-          SoundEngine.playSubStep(currentSubBeat);
+          SoundEngine.playSubStep(currentSubBeat, subBeatMs / 1000);
 
-          // Quarter-note beat pulse & note spawning
+          // Quarter-note beat pulse & comfortable note spawning (every 2 beats + breather before target switch)
           if (currentSubBeat % 2 === 0) {
             dom.beatOrb.classList.remove('pulse');
             void dom.beatOrb.offsetWidth;
             dom.beatOrb.classList.add('pulse');
 
             const beatNumber = currentSubBeat / 2;
-            // Every 16 beats, switch target Like Term family (with brief 2-beat breather so old notes clear!)
-            const posInCycle = beatNumber % 16;
+            // Every 24 beats (~15-18s), switch target Like Term family with a generous breather!
+            const posInCycle = beatNumber % 24;
             if (beatNumber > 0 && posInCycle === 0) {
               pickNewTargetFamily(true);
-            } else if (posInCycle <= 13) {
+            } else if (posInCycle >= 2 && posInCycle <= 18 && posInCycle % tempo.spawnEveryBeats === 0) {
               spawnSymmetricBeatNotes(nowMs);
             }
           }
@@ -1650,6 +1979,15 @@
 
       // Delegated clicks on Lobby / Result modals (supports multi-touch Ready)
       document.getElementById('arena').addEventListener('pointerdown', (e) => {
+        const songBtn = e.target.closest('[data-song]');
+        if (songBtn) {
+          e.preventDefault();
+          selectedSongKey = songBtn.getAttribute('data-song');
+          SoundEngine.playSongPreview(selectedSongKey);
+          renderLobbyModals();
+          return;
+        }
+
         const tempoBtn = e.target.closest('[data-tempo]');
         if (tempoBtn) {
           e.preventDefault();
