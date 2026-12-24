@@ -169,21 +169,189 @@
     }
 
     .avatar {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
-      display: grid;
-      place-items: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       font-weight: 900;
-      font-size: 16px;
+      font-size: 15px;
+      line-height: 1;
       color: var(--border-thick);
       border: 3px solid var(--border-thick);
       box-shadow: inset 0 -3px 0 rgba(0,0,0,0.25);
       flex-shrink: 0;
+      transition: transform 0.14s ease;
     }
-
+    .avatar.emote { transform: scale(1.18) rotate(-6deg); }
+    .avatar-tag { font-size: 9px; font-weight: 900; opacity: 0.85; }
     .p1 .avatar { background: var(--p1-main); }
     .p2 .avatar { background: var(--p2-main); color: #fff; }
+
+    .diff-pill {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 900;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      margin-left: 4px;
+    }
+
+    .beat-grid-overlay.beat-flash {
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 213, 0, 0.2) 0px,
+        rgba(255, 213, 0, 0.2) 3px,
+        transparent 3px,
+        transparent 25%
+      );
+    }
+
+    .note.tricky-note {
+      border-color: var(--accent-purple);
+      box-shadow: 0 5px 0 #5b189a, 0 0 12px rgba(166, 77, 255, 0.65);
+    }
+
+    .tap-btn.cooldown {
+      opacity: 0.45;
+      filter: grayscale(0.6);
+      transform: translateY(3px);
+    }
+
+    .tap-btn.ult-choice {
+      background: linear-gradient(180deg, #ffe766 0%, #ffae00 100%) !important;
+      color: var(--border-thick) !important;
+      text-shadow: none !important;
+      border-color: #ffffff;
+    }
+
+    .ult-banner {
+      position: absolute;
+      inset: 8px;
+      z-index: 15;
+      background: rgba(20, 14, 42, 0.94);
+      border: 4px solid var(--accent-gold);
+      border-radius: 16px;
+      box-shadow: 0 0 26px rgba(255, 213, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+    }
+    .ult-banner.hidden { display: none; }
+    .ult-badge {
+      background: var(--accent-gold);
+      color: var(--border-thick);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 2px solid var(--border-thick);
+      margin-bottom: 4px;
+    }
+    .ult-question { font-size: 24px; font-weight: 900; color: #fff; margin: 4px 0; }
+    .ult-sub { font-size: 11px; font-weight: 800; color: var(--accent-green); }
+
+    .boss-wrap {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: 68px;
+      gap: 4px;
+      margin: 6px 0;
+    }
+    .boss-wrap.active { display: flex; }
+    .boss-hp-bar {
+      width: 24px;
+      height: 110px;
+      background: #1c1733;
+      border: 3px solid var(--border-thick);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column-reverse;
+    }
+    .boss-hp-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #ff4757 0%, #a64dff 100%);
+      transition: height 0.2s ease;
+    }
+    .boss-hp-txt { font-size: 10px; font-weight: 900; color: #ff9aa2; text-align: center; }
+
+    .lyric-ticker {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-size: 10px;
+      font-weight: 900;
+      color: var(--accent-gold);
+      background: rgba(255, 213, 0, 0.12);
+      border: 1px solid rgba(255, 213, 0, 0.35);
+      border-radius: 8px;
+      padding: 5px 3px;
+      max-height: 130px;
+      overflow: hidden;
+      letter-spacing: 1px;
+      display: none;
+    }
+    .lyric-ticker.active { display: block; }
+
+    .cartoon-modal { max-height: 94%; overflow-y: auto; scrollbar-width: thin; padding: 14px 16px; }
+    .chip-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-bottom: 7px; }
+    .opt-chip {
+      padding: 4px 8px;
+      border-radius: 9px;
+      border: 2px solid var(--border-thick);
+      background: rgba(255,255,255,0.09);
+      color: var(--ink-light);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .opt-chip.selected { background: var(--accent-green); color: var(--border-thick); border-color: #fff; }
+    .opt-chip.mode-sel { background: var(--accent-gold); color: var(--border-thick); }
+
+    .mistake-box {
+      text-align: left;
+      background: rgba(9, 7, 18, 0.65);
+      border: 2px solid var(--border-thick);
+      border-radius: 12px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+    .mistake-title { font-weight: 900; color: var(--accent-gold); margin-bottom: 3px; font-size: 12px; }
+    .mistake-item { padding: 3px 0; border-top: 1px dashed rgba(255,255,255,0.12); }
+
+    .jianpu-box {
+      background: rgba(9, 7, 18, 0.55);
+      border: 2px solid var(--border-thick);
+      border-radius: 10px;
+      padding: 5px 8px;
+      margin-bottom: 7px;
+      text-align: left;
+    }
+    .jianpu-input {
+      width: 100%;
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: #120e24;
+      color: #fff;
+      font-size: 11px;
+      font-family: monospace;
+      margin-top: 3px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
 
     .p-title-wrap {
       display: flex;
@@ -804,6 +972,10 @@
       box-shadow: 0 3px 0 var(--border-thick);
     }
 
+    .song-chip:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
     .tempo-row {
       display: flex;
       justify-content: center;
@@ -954,15 +1126,15 @@
       <div class="rotated-stage p1-rot" id="stage-p1">
         <header class="p-hud">
           <div class="player-badge">
-            <div class="avatar">P1</div>
+            <div class="avatar" id="avatar-p1"><span id="face-p1">😎</span><span class="avatar-tag">P1</span></div>
             <div class="p-title-wrap">
-              <span class="p-name">BLUE DJ</span>
+              <span class="p-name">BLUE DJ <span class="diff-pill" id="diff-pill-p1">標準</span></span>
               <span class="p-score" id="score-p1">0</span>
             </div>
           </div>
 
           <div class="target-card" id="target-card-p1">
-            <span class="target-label">拍擊同類項 TARGET</span>
+            <span class="target-label" id="target-lbl-p1">拍擊同類項 TARGET</span>
             <span class="target-term" id="target-term-p1">3x</span>
           </div>
 
@@ -976,7 +1148,7 @@
           <div class="lane"></div>
           <div class="lane"></div>
           <div class="lane"></div>
-          <div class="beat-grid-overlay"></div>
+          <div class="beat-grid-overlay" id="grid-p1"></div>
           <div class="hit-line"></div>
           <div class="hit-zones">
             <div class="hit-ring" id="ring-p1-0"></div>
@@ -991,28 +1163,31 @@
               <div class="switch-main" id="switch-term-p1">3x</div>
             </div>
           </div>
+          <div class="ult-banner hidden" id="ult-p1">
+            <div class="ult-badge">⚡ 10 COMBO 必殺技 (+300分) ⚡</div>
+            <div class="ult-question" id="ult-q-p1">3x - 7x = ?</div>
+            <div class="ult-sub">請即拍擊下方金色答案按鈕！</div>
+          </div>
         </div>
 
         <div class="controls-row">
-          <button type="button" class="tap-btn" data-player="p1" data-lane="0">
-            <span>BEAT L</span>
+          <button type="button" class="tap-btn" id="btn-p1-0" data-player="p1" data-lane="0">
+            <span class="btn-main-txt" id="btxt-p1-0">BEAT L</span>
             <span class="tap-sub">Key: W</span>
           </button>
-          <button type="button" class="tap-btn" data-player="p1" data-lane="1">
-            <span>BEAT M</span>
+          <button type="button" class="tap-btn" id="btn-p1-1" data-player="p1" data-lane="1">
+            <span class="btn-main-txt" id="btxt-p1-1">BEAT M</span>
             <span class="tap-sub">Key: S</span>
           </button>
-          <button type="button" class="tap-btn" data-player="p1" data-lane="2">
-            <span>BEAT R</span>
+          <button type="button" class="tap-btn" id="btn-p1-2" data-player="p1" data-lane="2">
+            <span class="btn-main-txt" id="btxt-p1-2">BEAT R</span>
             <span class="tap-sub">Key: X</span>
           </button>
         </div>
 
         <!-- P1 Upright Start / Result Overlay -->
         <div class="stage-overlay" id="overlay-p1">
-          <div class="cartoon-modal" id="modal-p1">
-            <!-- Populated dynamically for start or gameover -->
-          </div>
+          <div class="cartoon-modal" id="modal-p1"></div>
         </div>
       </div>
     </section>
@@ -1020,19 +1195,27 @@
     <!-- CENTER SPINE -->
     <aside class="center-spine">
       <div class="spine-timer">
-        <div class="timer-lbl">TIME</div>
-        <div class="timer-val" id="shared-timer">60</div>
+        <div class="timer-lbl" id="phase-lbl">TIME</div>
+        <div class="timer-val" id="shared-timer">75</div>
       </div>
 
-      <div class="tug-wrap" aria-label="Score Balance">
+      <div class="lyric-ticker" id="lyric-ticker">海天一片 宏播仁風</div>
+
+      <div class="tug-wrap" id="tug-wrap" aria-label="Score Balance">
         <div class="tug-p1" id="tug-p1"></div>
         <div class="tug-p2"></div>
       </div>
+
+      <div class="boss-wrap" id="boss-wrap">
+        <div class="boss-hp-txt" id="boss-hp-txt">👾 100%</div>
+        <div class="boss-hp-bar"><div class="boss-hp-fill" id="boss-hp-fill"></div></div>
+      </div>
+
       <div class="beat-orb" id="beat-orb">♪</div>
 
       <div class="spine-actions">
         <button type="button" class="icon-btn" id="btn-sound">🔊 音樂</button>
-        <button type="button" class="icon-btn" id="btn-restart">↻ 重開</button>
+        <button type="button" class="icon-btn" id="btn-restart">↻ 選單</button>
       </div>
     </aside>
 
@@ -1041,15 +1224,15 @@
       <div class="rotated-stage p2-rot" id="stage-p2">
         <header class="p-hud">
           <div class="player-badge">
-            <div class="avatar">P2</div>
+            <div class="avatar" id="avatar-p2"><span id="face-p2">😄</span><span class="avatar-tag">P2</span></div>
             <div class="p-title-wrap">
-              <span class="p-name">PINK MC</span>
+              <span class="p-name">PINK MC <span class="diff-pill" id="diff-pill-p2">標準</span></span>
               <span class="p-score" id="score-p2">0</span>
             </div>
           </div>
 
           <div class="target-card" id="target-card-p2">
-            <span class="target-label">拍擊同類項 TARGET</span>
+            <span class="target-label" id="target-lbl-p2">拍擊同類項 TARGET</span>
             <span class="target-term" id="target-term-p2">3x</span>
           </div>
 
@@ -1063,7 +1246,7 @@
           <div class="lane"></div>
           <div class="lane"></div>
           <div class="lane"></div>
-          <div class="beat-grid-overlay"></div>
+          <div class="beat-grid-overlay" id="grid-p2"></div>
           <div class="hit-line"></div>
           <div class="hit-zones">
             <div class="hit-ring" id="ring-p2-0"></div>
@@ -1078,28 +1261,31 @@
               <div class="switch-main" id="switch-term-p2">3x</div>
             </div>
           </div>
+          <div class="ult-banner hidden" id="ult-p2">
+            <div class="ult-badge">⚡ 10 COMBO 必殺技 (+300分) ⚡</div>
+            <div class="ult-question" id="ult-q-p2">3x - 7x = ?</div>
+            <div class="ult-sub">請即拍擊下方金色答案按鈕！</div>
+          </div>
         </div>
 
         <div class="controls-row">
-          <button type="button" class="tap-btn" data-player="p2" data-lane="0">
-            <span>BEAT L</span>
+          <button type="button" class="tap-btn" id="btn-p2-0" data-player="p2" data-lane="0">
+            <span class="btn-main-txt" id="btxt-p2-0">BEAT L</span>
             <span class="tap-sub">Key: ↓</span>
           </button>
-          <button type="button" class="tap-btn" data-player="p2" data-lane="1">
-            <span>BEAT M</span>
+          <button type="button" class="tap-btn" id="btn-p2-1" data-player="p2" data-lane="1">
+            <span class="btn-main-txt" id="btxt-p2-1">BEAT M</span>
             <span class="tap-sub">Key: →</span>
           </button>
-          <button type="button" class="tap-btn" data-player="p2" data-lane="2">
-            <span>BEAT R</span>
+          <button type="button" class="tap-btn" id="btn-p2-2" data-player="p2" data-lane="2">
+            <span class="btn-main-txt" id="btxt-p2-2">BEAT R</span>
             <span class="tap-sub">Key: ↑</span>
           </button>
         </div>
 
         <!-- P2 Upright Start / Result Overlay -->
         <div class="stage-overlay" id="overlay-p2">
-          <div class="cartoon-modal" id="modal-p2">
-            <!-- Populated dynamically for start or gameover -->
-          </div>
+          <div class="cartoon-modal" id="modal-p2"></div>
         </div>
       </div>
     </section>
@@ -1139,47 +1325,296 @@
       syncRotatedStages();
 
       /* =====================================================================
-         2. LIKE TERMS (數學同類項) ALGEBRAIC BANK
-         True mathematical definition: Terms with identical variables raised to
-         identical powers (regardless of coefficient or multiplication order xy = yx).
+         2. MULTI-TOPIC MATH BANK (同類項 / 有向數 / 指數定律 / 直線斜率 / 方程與恆等式)
+         Supports both 'hit_avoid' (是非拍擊) and 'classify' (三軌分類) modes,
+         3-tier scaffolding, asymmetric difficulty, mistake hints & 10-Combo Ultimates!
          ===================================================================== */
-      const TERM_FAMILIES = [
-        {
-          id: 'x',
-          targets: ['x', '4x', '-2x'],
-          likes: ['7x', '-5x', 'x', '12x', '-x', '9x', '0.5x', '-8x'],
-          distractors: ['3y', 'x<sup>2</sup>', '5xy', '7', '-2y', '4x<sup>2</sup>', 'xy']
+      const TOPICS = {
+        like_terms: {
+          label: '📐 同類項',
+          mode: 'hit_avoid',
+          hudLabel: '拍擊同類項 TARGET',
+          ruleText: '當<strong>同類項</strong>到白線時拍擊；<strong>非同類項</strong>請避開！滿10連擊觸發「合併同類項」必殺技！',
+          ruleExOk: '拍 -5x / 2yx ✔',
+          ruleExNo: '避 3x² / 4y ✖',
+          families: [
+            {
+              tier: 1, targets: ['3x', '-2x'],
+              likes: [
+                { h: '7x', adv: false, trick: '2(3.5x)', tip: '係數不同但變數同為 x，屬同類項' },
+                { h: '-5x', adv: false, trick: '-(5x)', tip: '負係數不影響同類項判斷' },
+                { h: 'x', adv: false, trick: '1·x', tip: 'x 即 1x，與 3x 是同類項' },
+                { h: '-(-4x)', adv: true, trick: '-(-4x)', tip: '拆括號後為 4x，屬同類項' },
+                { h: '0.5x', adv: true, trick: 'x/2', tip: '分數或小數係數仍屬同類項' }
+              ],
+              distractors: [
+                { h: '3y', adv: false, tip: '變數 y 與 x 不同，非同類項' },
+                { h: '3x<sup>2</sup>', adv: false, tip: 'x² 次方為 2，與 x¹ 非同類項' },
+                { h: '5xy', adv: false, tip: '多了變數 y，非同類項' },
+                { h: '-3', adv: false, tip: '常數項不含變數 x，非同類項' }
+              ],
+              ultimates: [
+                { q: '3x - 7x = ?', opts: ['-4x', '4x', '-10x'], ans: 0 },
+                { q: '-2x + 9x = ?', opts: ['11x', '7x', '-7x'], ans: 1 }
+              ]
+            },
+            {
+              tier: 1, targets: ['-4y', '5y'],
+              likes: [
+                { h: '2y', adv: false, trick: '-( -2y )', tip: '變數同為 y¹，屬同類項' },
+                { h: '-y', adv: false, trick: '-1(y)', tip: '-y 即 -1y，屬同類項' },
+                { h: '8y', adv: false, trick: '4(2y)', tip: '同為一次項 y，屬同類項' },
+                { h: '-(-6y)', adv: true, trick: '-(-6y)', tip: '負負得正為 6y，屬同類項' }
+              ],
+              distractors: [
+                { h: '4x', adv: false, tip: '變數 x 與 y 不同，非同類項' },
+                { h: 'y<sup>2</sup>', adv: false, tip: '次方不同（y² 與 y），非同類項' },
+                { h: '-4xy', adv: true, tip: '含兩個變數 xy，與 y 非同類項' },
+                { h: '5', adv: false, tip: '常數項與代數項非同類項' }
+              ],
+              ultimates: [
+                { q: '-4y - 5y = ?', opts: ['9y', '-y', '-9y'], ans: 2 },
+                { q: '6y - 8y = ?', opts: ['-2y', '2y', '-14y'], ans: 0 }
+              ]
+            },
+            {
+              tier: 2, targets: ['3x<sup>2</sup>', '-x<sup>2</sup>'],
+              likes: [
+                { h: '-4x<sup>2</sup>', adv: false, trick: '-2(2x<sup>2</sup>)', tip: '同為 x 的二次方，屬同類項' },
+                { h: 'x<sup>2</sup>', adv: false, trick: '+(x<sup>2</sup>)', tip: '係數 1 省略仍為 x² 同類項' },
+                { h: '7x<sup>2</sup>', adv: false, trick: '3x<sup>2</sup>+4x<sup>2</sup>', tip: '同為 x² 項，屬同類項' },
+                { h: '-(-2x<sup>2</sup>)', adv: true, trick: '-(-2x<sup>2</sup>)', tip: '化簡後為 2x²，屬同類項' }
+              ],
+              distractors: [
+                { h: '3x', adv: false, tip: '3x 次方是 1，與 x² 非同類項' },
+                { h: 'x<sup>3</sup>', adv: false, tip: 'x³ 次方是 3，與 x² 非同類項' },
+                { h: '3y<sup>2</sup>', adv: false, tip: '底數變數 y 與 x 不同' },
+                { h: '2x<sup>2</sup>y', adv: true, tip: '多了變數 y，與純 x² 非同類項' }
+              ],
+              ultimates: [
+                { q: '5x² - 8x² = ?', opts: ['-3x²', '3x²', '-3x⁴'], ans: 0 },
+                { q: '-x² - 4x² = ?', opts: ['4x²', '-5x²', '-5x⁴'], ans: 1 }
+              ]
+            },
+            {
+              tier: 2, targets: ['2xy', '-4xy'],
+              likes: [
+                { h: '5xy', adv: false, trick: '5(xy)', tip: '變數同為 xy，屬同類項' },
+                { h: '-3yx', adv: false, trick: '-3(yx)', tip: '乘法交換律 yx = xy，屬同類項！' },
+                { h: 'yx', adv: true, trick: '1·yx', tip: 'yx 與 xy 完全相等，屬同類項！' },
+                { h: '-6xy', adv: false, trick: '-2(3xy)', tip: '同為 xy 項，屬同類項' }
+              ],
+              distractors: [
+                { h: '2x', adv: false, tip: '缺少了變數 y，非同類項' },
+                { h: 'x<sup>2</sup>y', adv: true, tip: 'x 次方為 2，與 xy 非同類項' },
+                { h: 'xy<sup>2</sup>', adv: true, tip: 'y 次方為 2，與 xy 非同類項' },
+                { h: '2x+y', adv: true, tip: '加減多項式並非乘積項 xy' }
+              ],
+              ultimates: [
+                { q: '2xy - 5yx = ?', opts: ['3xy', '-3xy', '-3x²y²'], ans: 1 },
+                { q: '-4xy + 4yx = ?', opts: ['0', '-8xy', 'xy'], ans: 0 }
+              ]
+            },
+            {
+              tier: 3, targets: ['2x<sup>2</sup>y', '-x<sup>2</sup>y'],
+              likes: [
+                { h: '-3x<sup>2</sup>y', adv: false, trick: '-(3x<sup>2</sup>y)', tip: 'x² 與 y¹ 次方完全相同，屬同類項' },
+                { h: '4yx<sup>2</sup>', adv: true, trick: '2(2yx<sup>2</sup>)', tip: '交換次序 yx² = x²y，屬同類項！' },
+                { h: '-yx<sup>2</sup>', adv: true, trick: '-1·yx<sup>2</sup>', tip: '-yx² 即 -x²y，屬同類項！' },
+                { h: '6x<sup>2</sup>y', adv: false, trick: '6x·xy', tip: 'x²y 次方吻合，屬同類項' }
+              ],
+              distractors: [
+                { h: '2xy<sup>2</sup>', adv: false, tip: '小心！xy² 是 y 二次方，與 x²y 不同！' },
+                { h: 'y<sup>2</sup>x', adv: true, tip: 'y²x 即 xy²，與 x²y 指數位置不同！' },
+                { h: '2x<sup>2</sup>', adv: false, tip: '缺少了 y，與 x²y 非同類項' },
+                { h: '3xy', adv: false, tip: 'x 只有一次方，與 x²y 非同類項' }
+              ],
+              ultimates: [
+                { q: '3x²y - 5yx² = ?', opts: ['-2x²y', '-2xy²', '2x²y'], ans: 0 },
+                { q: '-2x²y + 6x²y = ?', opts: ['4x⁴y²', '4x²y', '-8x²y'], ans: 1 }
+              ]
+            }
+          ]
         },
-        {
-          id: 'y',
-          targets: ['y', '-3y', '6y'],
-          likes: ['2y', '-7y', 'y', '10y', '-y', '5y', '-4y'],
-          distractors: ['2x', 'y<sup>2</sup>', '3xy', '-6', '5y<sup>2</sup>', 'x']
+
+        directed_nums: {
+          label: '➕ 有向數正負',
+          mode: 'classify',
+          hudLabel: '三軌分類 CLASSIFY',
+          targetFixed: '判斷正 / 0 / 負',
+          laneBtns: ['正數 (+)', '零 (0)', '負數 (-)'],
+          ruleText: '看清括號與次方！當算式到達白線時，按下方對應的<strong>［正數 / 0 / 負數］</strong>按鈕歸類！',
+          ruleExOk: '(-3)² → 按正數(+)',
+          ruleExNo: '-3² → 按負數(-)',
+          items: [
+            { h: '(-3)<sup>2</sup>', cat: 0, tier: 2, adv: false, tip: '(-3)² = (-3)×(-3) = +9（正數）' },
+            { h: '-3<sup>2</sup>', cat: 2, tier: 2, adv: false, tip: '-3² 先算平方再加負號 = -9（負數）！' },
+            { h: '-(-5)', cat: 0, tier: 1, adv: false, tip: '負負得正：-(-5) = +5（正數）' },
+            { h: '+(-4)', cat: 2, tier: 1, adv: false, tip: '正負得負：+(-4) = -4（負數）' },
+            { h: '(-2)<sup>3</sup>', cat: 2, tier: 2, adv: true, tip: '負數奇數次方 (-2)³ = -8（負數）' },
+            { h: '0 ÷ (-6)', cat: 1, tier: 1, adv: false, tip: '0 除以任何非零數皆為 0' },
+            { h: '(-4) + 4', cat: 1, tier: 1, adv: false, tip: '互為相反數相加 = 0' },
+            { h: '(-2)×(-3)', cat: 0, tier: 1, adv: false, tip: '負負得正：(-2)×(-3) = +6（正數）' },
+            { h: '-(-2)<sup>2</sup>', cat: 2, tier: 3, adv: true, tip: '先算 (-2)²=4，外層負號變 -4（負數）！' },
+            { h: '5 - 5', cat: 1, tier: 1, adv: false, tip: '5 - 5 = 0' },
+            { h: '(-1)<sup>4</sup> - 1', cat: 1, tier: 3, adv: true, tip: '(-1)⁴ = 1，1 - 1 = 0' }
+          ],
+          ultimates: [
+            { q: '-4² + 10 = ?', opts: ['26', '-6', '6'], ans: 1 },
+            { q: '(-3)² - (-2) = ?', opts: ['11', '7', '-7'], ans: 0 }
+          ]
         },
-        {
-          id: 'x2',
-          targets: ['x<sup>2</sup>', '3x<sup>2</sup>', '-5x<sup>2</sup>'],
-          likes: ['2x<sup>2</sup>', '-4x<sup>2</sup>', 'x<sup>2</sup>', '8x<sup>2</sup>', '-x<sup>2</sup>', '6x<sup>2</sup>'],
-          distractors: ['2x', 'y<sup>2</sup>', '3xy', 'x<sup>3</sup>', '-5x', '2x<sup>2</sup>y']
+
+        index_laws: {
+          label: '⚡ 指數定律',
+          mode: 'hit_avoid',
+          hudLabel: '拍擊等值式 TARGET',
+          ruleText: '運用指數定律（同底相乘指數相加、括號次方相乘）拍擊與目標相等的代數式！',
+          ruleExOk: '目標 x⁶：拍 x²·x⁴',
+          ruleExNo: '避 (x²)⁴ / x²+x⁴',
+          families: [
+            {
+              tier: 1, targets: ['x<sup>5</sup>'],
+              likes: [
+                { h: 'x<sup>2</sup>·x<sup>3</sup>', adv: false, trick: 'x·x<sup>4</sup>', tip: '同底相乘指數相加：2+3=5' },
+                { h: 'x<sup>7</sup>÷x<sup>2</sup>', adv: false, trick: 'x<sup>8</sup>÷x<sup>3</sup>', tip: '同底相除指數相減：7-2=5' },
+                { h: 'x·x<sup>4</sup>', adv: false, trick: 'x<sup>1</sup>·x<sup>4</sup>', tip: 'x 即 x¹，1+4=5' }
+              ],
+              distractors: [
+                { h: 'x<sup>2</sup>+x<sup>3</sup>', adv: false, tip: '不同類項相加不能合併成 x⁵！' },
+                { h: '(x<sup>2</sup>)<sup>3</sup>', adv: false, tip: '(x²)³ 指數相乘等於 x⁶，非 x⁵' },
+                { h: 'x<sup>10</sup>÷x<sup>2</sup>', adv: true, tip: '相除是指數相減 10-2=8，不是相除！' }
+              ],
+              ultimates: [
+                { q: 'x³ · x⁴ = ?', opts: ['x¹²', 'x⁷', '2x⁷'], ans: 1 }
+              ]
+            },
+            {
+              tier: 2, targets: ['x<sup>6</sup>'],
+              likes: [
+                { h: '(x<sup>2</sup>)<sup>3</sup>', adv: false, trick: '(x<sup>3</sup>)<sup>2</sup>', tip: '冪的乘方指數相乘：2×3=6' },
+                { h: 'x<sup>2</sup>·x<sup>4</sup>', adv: false, trick: 'x<sup>3</sup>·x<sup>3</sup>', tip: '同底相乘：2+4=6' },
+                { h: 'x<sup>9</sup>÷x<sup>3</sup>', adv: true, trick: 'x<sup>10</sup>÷x<sup>4</sup>', tip: '同底相除：9-3=6' }
+              ],
+              distractors: [
+                { h: 'x<sup>2</sup>·x<sup>3</sup>', adv: false, tip: 'x²·x³ 指數相加是 x⁵，不是 x⁶！' },
+                { h: '(x<sup>3</sup>)<sup>3</sup>', adv: false, tip: '(x³)³ = x⁹，不是 x⁶' },
+                { h: 'x<sup>12</sup>÷x<sup>2</sup>', adv: true, tip: 'x¹²÷x² = x¹⁰，指數是相減而非相除！' }
+              ],
+              ultimates: [
+                { q: '(2x²)³ = ?', opts: ['6x⁶', '8x⁶', '8x⁵'], ans: 1 }
+              ]
+            },
+            {
+              tier: 3, targets: ['1 (常數 1)'],
+              likes: [
+                { h: 'x<sup>0</sup>', adv: false, trick: '(3x)<sup>0</sup>', tip: '任何非零數的 0 次方皆等於 1' },
+                { h: 'x<sup>4</sup>÷x<sup>4</sup>', adv: false, trick: 'a<sup>3</sup>÷a<sup>3</sup>', tip: '相同非零項相除等於 1' },
+                { h: '(5y)<sup>0</sup>', adv: true, trick: '(-2)<sup>0</sup>', tip: '整個括號 0 次方等於 1' }
+              ],
+              distractors: [
+                { h: '5x<sup>0</sup>', adv: true, tip: '小心！5x⁰ = 5×1 = 5，不等於 1！' },
+                { h: '-x<sup>0</sup>', adv: true, tip: '-x⁰ = -1，負號不在括號內！' },
+                { h: 'x<sup>1</sup>', adv: false, tip: 'x¹ = x，不等於 1' }
+              ],
+              ultimates: [
+                { q: '3x⁰ + (3x)⁰ = ?', opts: ['2', '4', '6'], ans: 1 }
+              ]
+            }
+          ]
         },
-        {
-          id: 'xy',
-          targets: ['xy', '2xy', '-4xy'],
-          likes: ['5xy', '-3xy', 'yx', '2yx', '-yx', '9xy', '-6yx', 'xy'],
-          distractors: ['2x', '3y', 'x<sup>2</sup>y', 'xy<sup>2</sup>', '5', 'x<sup>2</sup>']
+
+        slopes: {
+          label: '📈 直線斜率',
+          mode: 'classify',
+          hudLabel: '斜率分類 SLOPE',
+          targetFixed: '判斷斜率 m 類型',
+          laneBtns: ['正斜率 /', '0 或鉛垂', '負斜率 \\'],
+          ruleText: '觀察直線方程 $y=mx+c$ 或水平/鉛垂線，在到達白線時按對應斜率類別！',
+          ruleExOk: 'y=2x-1 → 正斜率',
+          ruleExNo: 'y=4 / x=3 → 中間軌',
+          items: [
+            { h: 'y = 3x - 2', cat: 0, tier: 1, adv: false, tip: 'm = 3 > 0，屬正斜率' },
+            { h: 'y = -2x + 5', cat: 2, tier: 1, adv: false, tip: 'm = -2 < 0，屬負斜率' },
+            { h: 'y = 4', cat: 1, tier: 1, adv: false, tip: '水平線 y = 4 斜率為 0' },
+            { h: 'x = -3', cat: 1, tier: 2, adv: false, tip: '鉛垂線 x = -3 斜率無定義（歸中間軌）' },
+            { h: 'y = 5 - x', cat: 2, tier: 2, adv: false, tip: '小心次序！x 係數為 -1，屬負斜率' },
+            { h: '2x + y = 1', cat: 2, tier: 3, adv: true, tip: '移項得 y = -2x + 1，斜率為 -2（負）' },
+            { h: 'x - y = 4', cat: 0, tier: 3, adv: true, tip: '移項得 y = x - 4，斜率為 +1（正）' },
+            { h: 'y = x ÷ 2', cat: 0, tier: 2, adv: false, tip: 'm = 1/2 > 0，屬正斜率' }
+          ],
+          ultimates: [
+            { q: '與 y = 2x+1 垂直的斜率？', opts: ['2', '-1/2', '-2'], ans: 1 },
+            { q: '2x + y - 3 = 0 的斜率？', opts: ['2', '-2', '3'], ans: 1 }
+          ]
         },
-        {
-          id: 'ab',
-          targets: ['ab', '-3ab', '5ab'],
-          likes: ['4ab', '-2ab', 'ba', '6ba', '-ba', 'ab', '-7ab'],
-          distractors: ['4a', '2b', 'a<sup>2</sup>b', 'ab<sup>2</sup>', 'a<sup>2</sup>', '-8']
-        },
-        {
-          id: 'x2y',
-          targets: ['x<sup>2</sup>y', '2x<sup>2</sup>y'],
-          likes: ['-3x<sup>2</sup>y', '5x<sup>2</sup>y', 'yx<sup>2</sup>', '4yx<sup>2</sup>', '-x<sup>2</sup>y'],
-          distractors: ['2xy<sup>2</sup>', 'x<sup>2</sup>', '3xy', 'y<sup>2</sup>x', '5x']
+
+        equations: {
+          label: '⚖️ 方程與因式',
+          mode: 'hit_avoid',
+          hudLabel: '拍擊符合條件 TARGET',
+          ruleText: '心算移項或平方差因式分解，拍擊符合上方條件的方程或代數式！',
+          ruleExOk: '解 x=-2：拍 2x+4=0',
+          ruleExNo: '避 x-2=0',
+          families: [
+            {
+              tier: 1, targets: ['解為 x = 3'],
+              likes: [
+                { h: 'x - 3 = 0', adv: false, trick: '2x = 6', tip: 'x - 3 = 0 移項得 x = 3' },
+                { h: '2x = 6', adv: false, trick: '3x - 9 = 0', tip: '6 ÷ 2 = 3' },
+                { h: '5 - x = 2', adv: true, trick: '10 - 2x = 4', tip: '5 - 2 = x ⇒ x = 3' }
+              ],
+              distractors: [
+                { h: 'x + 3 = 0', adv: false, tip: 'x + 3 = 0 的解是 x = -3，注意移項變號！' },
+                { h: '2x = -6', adv: false, tip: '解為 x = -3，非 +3' }
+              ],
+              ultimates: [
+                { q: '解方程：3x - 5 = 4', opts: ['x = 3', 'x = -1/3', 'x = 1'], ans: 0 }
+              ]
+            },
+            {
+              tier: 2, targets: ['解為 x = -2'],
+              likes: [
+                { h: 'x + 2 = 0', adv: false, trick: '2x + 4 = 0', tip: '移項變號得 x = -2' },
+                { h: '2x + 4 = 0', adv: false, trick: '3x + 6 = 0', tip: '2x = -4 ⇒ x = -2' },
+                { h: '1 - x = 3', adv: true, trick: '-x = 2', tip: '-x = 2 ⇒ x = -2' }
+              ],
+              distractors: [
+                { h: 'x - 2 = 0', adv: false, tip: 'x - 2 = 0 解為 +2，非 -2' },
+                { h: '2x - 4 = 0', adv: false, tip: '解為 x = +2，注意正負號' }
+              ],
+              ultimates: [
+                { q: '解方程：4 - 2x = 8', opts: ['x = 2', 'x = -2', 'x = -6'], ans: 1 }
+              ]
+            },
+            {
+              tier: 3, targets: ['含因式 (x-3)'],
+              likes: [
+                { h: 'x<sup>2</sup> - 9', adv: false, trick: 'x<sup>2</sup> - 3<sup>2</sup>', tip: '平方差 x²-9 = (x-3)(x+3)' },
+                { h: '2x - 6', adv: false, trick: '3x - 9', tip: '抽公因數 2(x-3)' },
+                { h: 'x<sup>2</sup>-6x+9', adv: true, trick: '(x-3)<sup>2</sup>', tip: '完全平方 (x-3)² 含因式 (x-3)' }
+              ],
+              distractors: [
+                { h: 'x<sup>2</sup> + 9', adv: false, tip: '平方和 x²+9 在實數不能因式分解！' },
+                { h: 'x<sup>2</sup>+6x+9', adv: true, tip: '分解為 (x+3)²，不含 (x-3)' }
+              ],
+              ultimates: [
+                { q: '因式分解 x² - 16 = ?', opts: ['(x-4)²', '(x-4)(x+4)', '(x-8)(x+2)'], ans: 1 }
+              ]
+            }
+          ]
         }
+      };
+
+      const TWGHS_LYRICS = [
+        '海天一片 宏播仁風',
+        '屬校遍港九',
+        '有教無類 作育英才',
+        '歷史最悠久',
+        '晦明風雨 努力前程',
+        '良師益友 切磋砥礪',
+        '愛東華 愛母校',
+        '服務社會報恩厚'
       ];
 
       function randomItem(arr) {
@@ -1187,86 +1622,77 @@
       }
 
       /* =====================================================================
-         3. FAMOUS CLASSICAL & RHYTHM TRACKS + WEB AUDIO SYNTHESIZER
-         Includes Holst's "Jupiter" (I Vow to Thee, My Country / 木星),
-         Beethoven's "Ode to Joy" (歡樂頌), Offenbach's "Can-Can" (康康舞曲),
-         Mozart's "Eine kleine Nachtmusik" (莫札特小夜曲), and "Korobeiniki" (俄羅斯方塊).
+         3. UPBEAT J-POP / ANIME, TETRIS & TWGHs SCHOOL SONG SYNTHESIZER
+         Includes:
+         - Evangelion OP "殘酷天使的行動綱領" (A Cruel Angel's Thesis)
+         - Hatsune Miku "千本櫻" (Senbonzakura)
+         - LiSA "紅蓮華" (Gurenge - Demon Slayer OP)
+         - "俄羅斯方塊 Korobeiniki" (Retained)
+         - "東華三院學校校歌 (F大調進行曲風改編)" (Inspired by Shao Guang & Xie Fuya's
+           F-major 4/4 Moderato school song "海天一片，宏播仁風…")
          ===================================================================== */
       const NOTE_FREQ = {
         R: 0,
-        G2: 98.00, A2: 110.00, B2: 123.47,
-        C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, FS3: 185.00, G3: 196.00, GS3: 207.65, A3: 220.00, B3: 246.94,
-        C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, FS4: 369.99, G4: 392.00, GS4: 415.30, A4: 440.00, B4: 493.88,
-        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, FS5: 739.99, G5: 783.99, A5: 880.00
+        F2: 87.31, G2: 98.00, A2: 110.00, BB2: 116.54, B2: 123.47,
+        C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, FS3: 185.00, G3: 196.00, GS3: 207.65, A3: 220.00, BB3: 233.08, B3: 246.94,
+        C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, FS4: 369.99, G4: 392.00, GS4: 415.30, A4: 440.00, BB4: 466.16, B4: 493.88,
+        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, FS5: 739.99, G5: 783.99, A5: 880.00, B5: 987.77
       };
 
       // Sequenced in eighth-note steps (2 steps = 1 quarter beat)
       // null = sustain previous note cleanly; 'R' = rest
       const SONGS = {
-        jupiter: {
-          label: '🪐 木星 Jupiter (Holst)',
-          leadWave: 'triangle',
+        eva: {
+          label: '🤖 殘酷天使 (EVA 主題曲)',
+          leadWave: 'sawtooth',
           melody: [
-            // Phrase 1: E4 G4 | A4. A4 C5 B4. G4 | C5 D5 C5 B4 | A4 B4 A4 G4 | E4
-            'E4', 'G4',  'A4', null, 'A4', 'C5',  'B4', null, 'B4', 'G4',  'C5', 'D5', 'C5', 'B4',  'A4', null,
-            'B4', 'A4',  'G4', null, 'E4', null,  'E4', 'G4', 'A4', null,  'A4', 'C5', 'B4', null,  'G4', 'B4',
-            // Phrase 2: D5 E5 | E5 D5 C5 D5 | E5 C5 A4 A4 | G4 E4 D4 C4
-            'D5', 'E5',  'E5', null, 'D5', 'C5',  'D5', null, 'E5', 'C5',  'A4', null, 'A4', 'G4',  'E4', 'G4',
-            'C5', null,  'B4', 'A4', 'G4', 'A4',  'E4', null, 'D4', null,  'C4', null, null, null,  'R',  'R'
+            // Phrase 1: 6v 1 2 1 2 2 2 5 4 3 2 3 | 3 5 6 2 1 7v 7v 6v 7v 7v 1 1 (A minor / C major relative)
+            'A4', null, 'C5', null, 'D5', null, 'C5', 'D5',  null, 'D5', 'D5', 'G5', 'F5', 'E5', 'D5', 'E5',
+            null, 'E5', 'G5', 'A5', null, 'D5', 'C5', 'B4',  'B4', 'A4', 'B4', 'B4', 'C5', null, null, 'R',
+            // Phrase 2: 6v 1 2 1 2 2 2 5 4 3 2 3 | 3 5 6 2 1 5 5 3 5 5 6
+            'A4', null, 'C5', null, 'D5', null, 'C5', 'D5',  null, 'D5', 'D5', 'G5', 'F5', 'E5', 'D5', 'E5',
+            null, 'E5', 'G5', 'A5', null, 'D5', 'C5', 'G5',  'G5', 'E5', 'G5', 'G5', 'A5', null, null, 'R'
           ],
           bass: [
-            'A2', 'E3',  'F3', 'C3', 'G3', 'D3',  'E3', 'B2', 'A3', 'E3',  'F3', 'C3', 'D3', 'A2',  'E3', 'B2',
-            'F3', 'C3',  'C3', 'G2', 'A2', 'E3',  'C3', 'G2', 'F3', 'C3',  'G3', 'D3', 'E3', 'B2',  'E3', 'G3',
-            'G3', 'D3',  'C3', 'G2', 'G3', 'D3',  'A2', 'E3', 'F3', 'C3',  'D3', 'A2', 'C3', 'G2',  'C3', 'E3',
-            'F3', 'C3',  'G3', 'D3', 'E3', 'B2',  'A2', 'E3', 'F3', 'G3',  'C3', 'G2', 'C3', null,  'G2', 'B2'
+            'A2', 'A3', 'A2', 'A3', 'F2', 'F3', 'G2', 'G3',  'C3', 'G3', 'C3', 'G3', 'G2', 'D3', 'E3', 'B2',
+            'A2', 'E3', 'A2', 'E3', 'D3', 'A3', 'D3', 'A3',  'E3', 'B3', 'E3', 'B3', 'A2', 'E3', 'A3', 'E3',
+            'A2', 'A3', 'A2', 'A3', 'F2', 'F3', 'G2', 'G3',  'C3', 'G3', 'C3', 'G3', 'G2', 'D3', 'E3', 'B2',
+            'F2', 'C3', 'G2', 'D3', 'E3', 'B2', 'A2', 'E3',  'F2', 'C3', 'G2', 'D3', 'A2', 'E3', 'A3', null
           ]
         },
-        ode: {
-          label: '🎻 歡樂頌 Ode to Joy',
-          leadWave: 'triangle',
-          melody: [
-            'E4', null, 'E4', null, 'F4', null, 'G4', null,  'G4', null, 'F4', null, 'E4', null, 'D4', null,
-            'C4', null, 'C4', null, 'D4', null, 'E4', null,  'E4', null, null, 'D4', 'D4', null, null, 'R',
-            'E4', null, 'E4', null, 'F4', null, 'G4', null,  'G4', null, 'F4', null, 'E4', null, 'D4', null,
-            'C4', null, 'C4', null, 'D4', null, 'E4', null,  'D4', null, null, 'C4', 'C4', null, null, 'R'
-          ],
-          bass: [
-            'C3', 'G3', 'C3', 'G3', 'F3', 'C3', 'G3', 'D3',  'C3', 'G3', 'G3', 'D3', 'C3', 'G3', 'G2', 'D3',
-            'C3', 'G3', 'A2', 'E3', 'F3', 'C3', 'C3', 'G3',  'G2', 'D3', 'G2', 'D3', 'G2', 'D3', 'G2', 'B2',
-            'C3', 'G3', 'C3', 'G3', 'F3', 'C3', 'G3', 'D3',  'C3', 'G3', 'G3', 'D3', 'C3', 'G3', 'G2', 'D3',
-            'A2', 'E3', 'F3', 'C3', 'G3', 'D3', 'C3', 'G3',  'G2', 'D3', 'G2', 'B2', 'C3', 'G2', 'C3', null
-          ]
-        },
-        cancan: {
-          label: '💃 康康舞曲 Can-Can',
+        senbonzakura: {
+          label: '🌸 千本櫻 (輕快日系動漫)',
           leadWave: 'square',
           melody: [
-            'C4', null, 'C4', null, 'D4', 'F4', 'E4', 'D4',  'G4', null, 'G4', null, 'G4', 'A4', 'E4', 'F4',
-            'D4', null, 'D4', null, 'D4', 'F4', 'E4', 'D4',  'C4', 'C5', 'B4', 'A4', 'G4', 'F4', 'E4', 'D4',
-            'C4', null, 'C4', null, 'D4', 'F4', 'E4', 'D4',  'G4', null, 'G4', null, 'G4', 'A4', 'E4', 'F4',
-            'D4', null, 'D4', null, 'D4', 'F4', 'E4', 'D4',  'C4', null, 'G4', null, 'C5', null, 'R',  'R'
+            // D minor / F major relative: 2 2 1 2 4 4 5 2 2 1 2 1 [6] 1 | 2 2 1 2 4 4 5 6 5 4 2
+            'D5', 'D5', 'C5', 'D5', 'F5', 'F5', 'G5', 'D5',  'D5', 'C5', 'D5', 'C5', 'A4', null, 'C5', null,
+            'D5', 'D5', 'C5', 'D5', 'F5', 'F5', 'G5', 'A5',  'G5', null, 'F5', null, 'D5', null, 'R',  'R',
+            // Chorus hook: "Senbonzakura yoru ni magire"
+            'D4', 'F4', 'G4', 'G4', 'A4', 'A4', null, 'A4',  'C5', 'D5', 'G4', 'F4', 'A4', null, null, 'R',
+            'D4', 'F4', 'G4', 'G4', 'A4', 'A4', null, 'A4',  'BB4','A4', 'G4', 'F4', 'D4', null, null, 'R'
           ],
           bass: [
-            'C3', 'G3', 'C3', 'G3', 'G2', 'D3', 'C3', 'G3',  'C3', 'G3', 'E3', 'G3', 'C3', 'G3', 'A2', 'E3',
-            'G2', 'D3', 'G2', 'D3', 'G2', 'D3', 'G2', 'D3',  'C3', 'G3', 'F3', 'C3', 'G3', 'D3', 'G2', 'B2',
-            'C3', 'G3', 'C3', 'G3', 'G2', 'D3', 'C3', 'G3',  'C3', 'G3', 'E3', 'G3', 'C3', 'G3', 'A2', 'E3',
-            'G2', 'D3', 'G2', 'D3', 'G2', 'D3', 'G2', 'B2',  'C3', 'G2', 'E3', 'G3', 'C3', null, 'G2', 'C3'
+            'BB2','F3', 'BB2','F3', 'C3', 'G3', 'C3', 'G3',  'D3', 'A3', 'D3', 'A3', 'D3', 'A3', 'A2', 'E3',
+            'BB2','F3', 'BB2','F3', 'C3', 'G3', 'A2', 'E3',  'D3', 'A3', 'C3', 'G3', 'D3', 'A3', 'D3', null,
+            'BB2','F3', 'C3', 'G3', 'D3', 'A3', 'D3', 'A3',  'BB2','F3', 'C3', 'G3', 'F2', 'C3', 'F3', 'C3',
+            'BB2','F3', 'C3', 'G3', 'D3', 'A3', 'A2', 'E3',  'BB2','F3', 'C3', 'G3', 'D3', 'A2', 'D3', null
           ]
         },
-        mozart: {
-          label: '👑 莫札特小夜曲 Mozart',
-          leadWave: 'triangle',
+        gurenge: {
+          label: '🔥 紅蓮華 (熱血日系動漫)',
+          leadWave: 'sawtooth',
           melody: [
-            'G4', null, 'R',  'D4', 'G4', null, 'R',  'D4',  'G4', 'D4', 'G4', 'B4', 'D5', null, null, 'R',
-            'C5', null, 'R',  'A4', 'C5', null, 'R',  'A4',  'C5', 'A4', 'FS4','A4', 'D4', null, null, 'R',
-            'G4', null, 'G4', null, 'B4', 'A4', 'G4', 'FS4', 'G4', null, 'B4', null, 'D5', 'C5', 'B4', 'A4',
-            'B4', 'C5', 'D5', 'B4', 'G4', 'A4', 'B4', 'G4',  'A4', null, 'FS4',null, 'G4', null, null, 'R'
+            // G major / E minor: 3 5 7.. 5 5 7 7 1' 7 5 6 (5) | 5 1' 2'.. 1' 7 7 5 2 2 2 1' 5 2 4
+            'E4', 'G4', 'B4', null, 'G4', 'G4', 'B4', 'B4',  'C5', 'B4', 'G4', 'A4', 'G4', null, 'R',  'D4',
+            'G4', 'C5', 'D5', null, 'C5', 'B4', 'B4', 'G4',  'A4', 'B4', 'G4', 'E4', 'D4', null, 'R',  'D4',
+            'G4', 'C5', 'D5', null, 'C5', 'B4', 'B4', 'G4',  'E5', null, 'D5', 'B4', 'A4', null, 'G4', 'A4',
+            'B4', 'C5', 'D5', 'B4', 'G4', 'A4', 'B4', 'G4',  'A4', null, 'FS4','D4', 'E4', null, null, 'R'
           ],
           bass: [
-            'G3', null, 'D3', null, 'G3', null, 'D3', null,  'G3', 'D3', 'G3', 'B3', 'G2', 'D3', 'G3', null,
-            'D3', null, 'FS3',null, 'A3', null, 'FS3',null,  'D3', 'FS3','A3', 'FS3','D3', 'A2', 'D3', null,
-            'G3', 'D3', 'G3', 'D3', 'D3', 'A3', 'D3', 'A3',  'G3', 'D3', 'G3', 'D3', 'D3', 'FS3','G3', 'D3',
-            'G3', 'D3', 'B2', 'D3', 'E3', 'B2', 'C3', 'E3',  'D3', 'A2', 'D3', 'C3', 'G2', 'D3', 'G3', null
+            'C3', 'G3', 'D3', 'A3', 'E3', 'B3', 'E3', 'B3',  'C3', 'G3', 'D3', 'A3', 'G2', 'D3', 'G3', 'B2',
+            'C3', 'G3', 'D3', 'A3', 'E3', 'B3', 'B2', 'FS3', 'C3', 'G3', 'A2', 'E3', 'B2', 'FS3','B2', 'D3',
+            'C3', 'G3', 'D3', 'A3', 'E3', 'B3', 'E3', 'B3',  'C3', 'G3', 'D3', 'A3', 'E3', 'B3', 'E3', 'G3',
+            'C3', 'G3', 'D3', 'A3', 'B2', 'FS3','E3', 'B2',  'C3', 'G3', 'B2', 'FS3','E3', 'B2', 'E3', null
           ]
         },
         korobeiniki: {
@@ -1284,10 +1710,60 @@
             'D3', 'A3', 'D3', 'A3', 'G2', 'D3', 'G2', 'B2',  'C3', 'G3', 'C3', 'G3', 'E3', 'B3', 'E3', 'GS3',
             'E3', 'B3', 'E3', 'GS3','C3', 'G3', 'A2', 'E3',  'A2', 'E3', 'E3', 'GS3','A2', null, 'E3', null
           ]
+        },
+        twghs: {
+          label: '🏫 東華三院校歌 (進行曲風改編)',
+          leadWave: 'triangle',
+          melody: [
+            // F Major 4/4 Moderato (q=100) school march arrangement matching the 4-section lyric structure
+            // ("海天一片，宏播仁風，屬校遍港九。有教無類，作育英才，歷史最悠久…")
+            'C4', null, 'F4', null, 'A4', null, 'F4', 'G4',  'A4', null, 'C5', 'A4', 'G4', null, null, 'R',
+            'A4', null, 'BB4','A4', 'G4', null, 'F4', 'D4',  'C4', 'F4', 'A4', 'G4', 'F4', null, null, 'R',
+            'C5', null, 'A4', 'F4', 'D5', null, 'C5', 'A4',  'G4', 'A4', 'BB4','G4', 'C5', null, null, 'R',
+            'A4', null, 'C5', null, 'D5', 'C5', 'BB4','A4',  'G4', 'F4', 'G4', 'E4', 'F4', null, null, 'R'
+          ],
+          bass: [
+            'F2', 'C3', 'F3', 'C3', 'F2', 'C3', 'D3', 'A2',  'F2', 'C3', 'A2', 'F3', 'C3', 'G2', 'C3', 'E3',
+            'F2', 'C3', 'BB2','F3', 'C3', 'G3', 'D3', 'A2',  'A2', 'F3', 'C3', 'C3', 'F2', 'C3', 'F3', null,
+            'F2', 'C3', 'F3', 'C3', 'BB2','F3', 'F2', 'C3',  'G2', 'D3', 'G2', 'D3', 'C3', 'G2', 'C3', 'E3',
+            'F2', 'C3', 'A2', 'E3', 'BB2','F3', 'D3', 'F3',  'C3', 'A2', 'C3', 'C3', 'F2', 'C3', 'F3', null
+          ]
         }
       };
 
-      let selectedSongKey = 'jupiter';
+      let selectedSongKey = 'eva';
+      let selectedTopicKey = 'like_terms';
+      let battleMode = 'vs'; // 'vs' (1v1對戰) | 'coop' (合作打Boss)
+      const playerDiff = { p1: 'std', p2: 'std' }; // 'basic' | 'std' | 'adv'
+      let customJianpuRaw = '';
+
+      // Parse user-pasted numbered musical notation (簡譜 1..7, 0/-) in F Major (1=F4)
+      function applyCustomJianpu(str) {
+        customJianpuRaw = str;
+        const mapF = { '1': 'F4', '2': 'G4', '3': 'A4', '4': 'BB4', '5': 'C5', '6': 'D5', '7': 'E5' };
+        const tokens = (str || '').trim().split(/[\s,|]+/).filter(Boolean);
+        const seq = [];
+        tokens.forEach((tk) => {
+          if (tk === '-' || tk === '—') {
+            seq.push(null, null);
+          } else if (tk === '0') {
+            seq.push('R', 'R');
+          } else {
+            const d = tk.replace(/[^1-7]/g, '')[0];
+            if (mapF[d]) {
+              let n = mapF[d];
+              if (tk.includes('.') && n.endsWith('5')) n = n.replace('5', '4');
+              seq.push(n, null);
+            }
+          }
+        });
+        if (seq.length >= 8) {
+          SONGS.twghs.melody = seq;
+          SONGS.twghs.label = '🏫 東華三院校歌 (自訂簡譜)';
+          return true;
+        }
+        return false;
+      }
 
       const SoundEngine = {
         ctx: null,
@@ -1368,7 +1844,7 @@
         playSubStep(subStep, subBeatDurationSec) {
           if (this.muted || !this.ctx) return;
           const now = this.ctx.currentTime;
-          const song = SONGS[selectedSongKey] || SONGS.jupiter;
+          const song = SONGS[selectedSongKey] || SONGS.eva;
           const len = song.melody.length;
           const idx = subStep % len;
 
@@ -1380,11 +1856,11 @@
               holdSteps++;
             }
             const noteDur = Math.max(0.14, subBeatDurationSec * holdSteps * 0.92);
-            const leadGain = song.leadWave === 'square' ? 0.095 : 0.21;
+            const leadGain = song.leadWave === 'square' ? 0.095 : (song.leadWave === 'sawtooth' ? 0.135 : 0.21);
             this.playVoice(NOTE_FREQ[noteToken], now, noteDur, song.leadWave, leadGain);
-            // Warm octave harmonic for orchestral richness on Jupiter / Ode / Mozart
-            if (song.leadWave === 'triangle') {
-              this.playVoice(NOTE_FREQ[noteToken] * 2, now, noteDur * 0.75, 'sine', 0.06);
+            // Warm harmonic layer
+            if (song.leadWave === 'triangle' || song.leadWave === 'sawtooth') {
+              this.playVoice(NOTE_FREQ[noteToken] * (song.leadWave === 'triangle' ? 2 : 0.5), now, noteDur * 0.75, 'sine', 0.06);
             }
           }
 
@@ -1408,13 +1884,14 @@
         playSongPreview(songKey) {
           this.init();
           if (this.muted || !this.ctx) return;
-          const song = SONGS[songKey] || SONGS.jupiter;
-          const previewNotes = song.melody.filter((n) => n && n !== 'R').slice(0, 5);
+          const song = SONGS[songKey] || SONGS.eva;
+          const previewNotes = song.melody.filter((n) => n && n !== 'R').slice(0, 6);
           const now = this.ctx.currentTime;
           previewNotes.forEach((n, i) => {
             const f = NOTE_FREQ[n];
             if (f) {
-              this.playVoice(f, now + i * 0.13, 0.12, song.leadWave, song.leadWave === 'square' ? 0.08 : 0.17);
+              const g = song.leadWave === 'square' ? 0.08 : (song.leadWave === 'sawtooth' ? 0.12 : 0.17);
+              this.playVoice(f, now + i * 0.13, 0.12, song.leadWave, g);
             }
           });
         },
@@ -1490,6 +1967,9 @@
 
       let selectedTempoKey = 'normal';
 
+      const DIFF_LABELS = { basic: '基礎', std: '標準', adv: '進階' };
+      const BOSS_MAX_HP = 3600;
+
       const game = {
         phase: 'lobby', // 'lobby' | 'playing' | 'ended'
         ready: { p1: false, p2: false },
@@ -1499,6 +1979,7 @@
         subBeatCount: -1,
         currentFamilyIdx: 0,
         currentTargetHtml: '3x',
+        bossHp: BOSS_MAX_HP,
         nextNoteId: 1,
         players: {
           p1: createPlayerState('p1'),
@@ -1514,55 +1995,139 @@
           maxCombo: 0,
           hits: 0,
           misses: 0,
-          notes: [] // { id, lane, html, isLike, spawnMs, judged, el }
+          trickyPending: 0,
+          laneCooldownUntil: [0, 0, 0],
+          activeUlt: null, // { q, opts, ans, expireMs }
+          mistakes: [], // { termHtml, action, tip }
+          notes: [] // { id, lane, html, isLike, cat, tip, spawnMs, yPct, judged, el }
         };
+      }
+
+      function recordMistake(p, termHtml, action, tip) {
+        if (!tip) return;
+        const exists = p.mistakes.some((m) => m.termHtml === termHtml && m.action === action);
+        if (!exists && p.mistakes.length < 5) {
+          p.mistakes.push({ termHtml, action, tip });
+        }
       }
 
       /* DOM References */
       const dom = {
+        phaseLbl: document.getElementById('phase-lbl'),
         timer: document.getElementById('shared-timer'),
+        lyricTicker: document.getElementById('lyric-ticker'),
+        tugWrap: document.getElementById('tug-wrap'),
         tugP1: document.getElementById('tug-p1'),
+        bossWrap: document.getElementById('boss-wrap'),
+        bossHpTxt: document.getElementById('boss-hp-txt'),
+        bossHpFill: document.getElementById('boss-hp-fill'),
         beatOrb: document.getElementById('beat-orb'),
         btnSound: document.getElementById('btn-sound'),
         btnRestart: document.getElementById('btn-restart'),
-        p1: {
-          score: document.getElementById('score-p1'),
-          combo: document.getElementById('combo-p1'),
-          targetCard: document.getElementById('target-card-p1'),
-          targetTerm: document.getElementById('target-term-p1'),
-          track: document.getElementById('track-p1'),
-          notes: document.getElementById('notes-p1'),
-          feedback: document.getElementById('feedback-p1'),
-          switchBanner: document.getElementById('switch-banner-p1'),
-          switchTerm: document.getElementById('switch-term-p1'),
-          overlay: document.getElementById('overlay-p1'),
-          modal: document.getElementById('modal-p1')
-        },
-        p2: {
-          score: document.getElementById('score-p2'),
-          combo: document.getElementById('combo-p2'),
-          targetCard: document.getElementById('target-card-p2'),
-          targetTerm: document.getElementById('target-term-p2'),
-          track: document.getElementById('track-p2'),
-          notes: document.getElementById('notes-p2'),
-          feedback: document.getElementById('feedback-p2'),
-          switchBanner: document.getElementById('switch-banner-p2'),
-          switchTerm: document.getElementById('switch-term-p2'),
-          overlay: document.getElementById('overlay-p2'),
-          modal: document.getElementById('modal-p2')
-        }
+        p1: bindPlayerDom('p1'),
+        p2: bindPlayerDom('p2')
       };
+
+      function bindPlayerDom(pid) {
+        return {
+          avatar: document.getElementById(`avatar-${pid}`),
+          face: document.getElementById(`face-${pid}`),
+          diffPill: document.getElementById(`diff-pill-${pid}`),
+          score: document.getElementById(`score-${pid}`),
+          combo: document.getElementById(`combo-${pid}`),
+          targetCard: document.getElementById(`target-card-${pid}`),
+          targetLbl: document.getElementById(`target-lbl-${pid}`),
+          targetTerm: document.getElementById(`target-term-${pid}`),
+          track: document.getElementById(`track-${pid}`),
+          grid: document.getElementById(`grid-${pid}`),
+          notes: document.getElementById(`notes-${pid}`),
+          feedback: document.getElementById(`feedback-${pid}`),
+          switchBanner: document.getElementById(`switch-banner-${pid}`),
+          switchTerm: document.getElementById(`switch-term-${pid}`),
+          ultBanner: document.getElementById(`ult-${pid}`),
+          ultQ: document.getElementById(`ult-q-${pid}`),
+          btns: [
+            document.getElementById(`btn-${pid}-0`),
+            document.getElementById(`btn-${pid}-1`),
+            document.getElementById(`btn-${pid}-2`)
+          ],
+          btxts: [
+            document.getElementById(`btxt-${pid}-0`),
+            document.getElementById(`btxt-${pid}-1`),
+            document.getElementById(`btxt-${pid}-2`)
+          ],
+          overlay: document.getElementById(`overlay-${pid}`),
+          modal: document.getElementById(`modal-${pid}`)
+        };
+      }
+
+      function setFace(pid, emoji) {
+        const d = dom[pid];
+        d.face.textContent = emoji;
+        d.avatar.classList.remove('emote');
+        void d.avatar.offsetWidth;
+        d.avatar.classList.add('emote');
+      }
+
+      function syncLaneButtonLabels(pid) {
+        const topic = TOPICS[selectedTopicKey];
+        const p = game.players[pid];
+        const d = dom[pid];
+        if (p.activeUlt) {
+          p.activeUlt.opts.forEach((optTxt, idx) => {
+            d.btxts[idx].textContent = optTxt;
+            d.btns[idx].classList.add('ult-choice');
+          });
+        } else {
+          const labels = topic.mode === 'classify' ? topic.laneBtns : ['BEAT L', 'BEAT M', 'BEAT R'];
+          labels.forEach((lbl, idx) => {
+            d.btxts[idx].textContent = lbl;
+            d.btns[idx].classList.remove('ult-choice');
+          });
+        }
+      }
 
       /* Render Lobby Modals in Both Rotated Views */
       function renderLobbyModals() {
         game.phase = 'lobby';
+        const topic = TOPICS[selectedTopicKey];
+
         ['p1', 'p2'].forEach((pid) => {
           const isReady = game.ready[pid];
           const pLabel = pid === 'p1' ? 'PLAYER 1 (左側藍方)' : 'PLAYER 2 (右側粉紅方)';
+          dom[pid].diffPill.textContent = DIFF_LABELS[playerDiff[pid]];
+
+          const topicChips = Object.keys(TOPICS).map((k) => {
+            const sel = k === selectedTopicKey ? 'selected' : '';
+            return `<button type="button" class="opt-chip ${sel}" data-topic="${k}">${TOPICS[k].label}</button>`;
+          }).join('');
+
+          const modeChips = [
+            { k: 'vs', lbl: '⚔️ 1v1 競技對戰' },
+            { k: 'coop', lbl: '🤝 雙人合作打魔王' }
+          ].map((m) => `<button type="button" class="opt-chip ${battleMode === m.k ? 'mode-sel' : ''}" data-bmode="${m.k}">${m.lbl}</button>`).join('');
+
+          const diffChips = ['basic', 'std', 'adv'].map((d) => {
+            const sel = playerDiff[pid] === d ? 'selected' : '';
+            const names = { basic: '🌱 基礎鞏固', std: '⚡ 標準程度', adv: '🔥 進階挑戰(×1.25分)' };
+            return `<button type="button" class="opt-chip ${sel}" data-pdiff="${pid}:${d}">${names[d]}</button>`;
+          }).join('');
+
           const songButtons = Object.keys(SONGS).map((k) => {
             const sel = k === selectedSongKey ? 'selected' : '';
             return `<button type="button" class="song-chip ${sel}" data-song="${k}">${SONGS[k].label}</button>`;
           }).join('');
+
+          const jianpuHtml = selectedSongKey === 'twghs' ? `
+            <div class="jianpu-box">
+              <div style="font-size:10px;font-weight:900;color:var(--accent-gold);">🎹 東華校歌歌詞已同步！可選填自訂 F大調數字簡譜 (1-7, 0休止, -延音)：</div>
+              <div style="display:flex;gap:4px;margin-top:3px;">
+                <input type="text" class="jianpu-input" id="jianpu-${pid}" placeholder="例: 5. 1 3 1 2 3 - 5 3 2 - 0" value="${customJianpuRaw}">
+                <button type="button" class="opt-chip selected" data-apply-jianpu="${pid}">套用</button>
+              </div>
+            </div>
+          ` : '';
+
           const tempoButtons = Object.keys(TEMPOS).map((k) => {
             const sel = k === selectedTempoKey ? 'selected' : '';
             return `<button type="button" class="tempo-chip ${sel}" data-tempo="${k}">${TEMPOS[k].label}</button>`;
@@ -1570,21 +2135,25 @@
 
           dom[pid].modal.innerHTML = `
             <span class="game-badge">${pLabel}</span>
-            <h1 class="modal-title">BEAT TERMS! 同類項音遊</h1>
-            <div class="rule-pills">
-              <div>🎵 方塊隨名曲節拍落下，當<strong>同類項</strong>到達白線時拍擊！</div>
-              <div>🚫 <strong>非同類項</strong>請勿拍擊，讓它通過即可得分！</div>
+            <h1 class="modal-title" style="font-size:21px;margin-bottom:6px;">BEAT MATH! 節奏數學對戰</h1>
+            <div class="selector-label">📚 選擇數學課題 TOPIC</div>
+            <div class="chip-row">${topicChips}</div>
+            <div class="rule-pills" style="margin:6px 0 8px;padding:7px 10px;font-size:12px;">
+              <div>${topic.ruleText}</div>
               <div class="rule-example">
-                <span>例：目標 <strong>3x</strong></span>
-                <span class="chip-ok">拍 -5x ✔</span>
-                <span class="chip-no">避 3x² / 4y ✖</span>
+                <span class="chip-ok">${topic.ruleExOk}</span>
+                <span class="chip-no">${topic.ruleExNo}</span>
               </div>
             </div>
-            <div class="selector-label">🎼 選擇背景名曲 MUSIC TRACK</div>
+            <div class="selector-label">🎮 對戰模式 & 你的個人難度（照顧學習差異）</div>
+            <div class="chip-row">${modeChips}</div>
+            <div class="chip-row">${diffChips}</div>
+            <div class="selector-label">🎼 選擇背景名曲 MUSIC</div>
             <div class="song-grid">${songButtons}</div>
-            <div class="selector-label">🐢 選擇落下速度 SPEED</div>
-            <div class="tempo-row">${tempoButtons}</div>
-            <button type="button" class="ready-btn ${isReady ? 'is-ready' : ''}" data-ready="${pid}">
+            ${jianpuHtml}
+            <div class="selector-label">🐢 落下速度 SPEED</div>
+            <div class="tempo-row" style="margin-bottom:8px;">${tempoButtons}</div>
+            <button type="button" class="ready-btn ${isReady ? 'is-ready' : ''}" data-ready="${pid}" style="padding:10px 14px;font-size:16px;">
               ${isReady ? '✔ 已準備！等待對手 (再點直接開始)' : '⚡ 點擊準備 READY!'}
             </button>
           `;
@@ -1592,35 +2161,49 @@
         });
       }
 
-      /* Render End-of-Battle Modals in Both Rotated Views */
+      /* Render End-of-Battle Modals with Personalized Mistake Replay */
       function renderResultModals() {
         game.phase = 'ended';
-        const s1 = game.players.p1.score;
-        const s2 = game.players.p2.score;
 
         ['p1', 'p2'].forEach((pid) => {
           const me = game.players[pid];
           const opp = game.players[pid === 'p1' ? 'p2' : 'p1'];
+          dom[pid].ultBanner.classList.add('hidden');
+          me.activeUlt = null;
+          syncLaneButtonLabels(pid);
+
           let headline = '🤝 平手 DRAW!';
-          let badgeText = '精彩對決';
-          if (me.score > opp.score) {
+          let badgeText = TOPICS[selectedTopicKey].label;
+          if (battleMode === 'coop') {
+            if (game.bossHp <= 0) {
+              headline = '🎉 合作擊破代數魔王！';
+              badgeText = `雙人總分 ${me.score + opp.score}`;
+            } else {
+              headline = `👾 魔王剩餘 ${Math.ceil((game.bossHp / BOSS_MAX_HP) * 100)}% 血量`;
+              badgeText = '再接再厲合力破關';
+            }
+          } else if (me.score > opp.score) {
             headline = '🏆 你贏了 VICTORY!';
-            badgeText = '同類項節奏大師';
+            badgeText = '數學節奏大師';
           } else if (me.score < opp.score) {
             headline = '🔥 惜敗惜敗 GOOD TRY!';
-            badgeText = '再來一局逆轉';
+            badgeText = '看清提示下局逆轉';
           }
+
+          const mistakeItems = me.mistakes.length > 0
+            ? me.mistakes.slice(0, 3).map((m) => `<div class="mistake-item">🔸 <strong>${m.action}「${m.termHtml}」</strong>：${m.tip}</div>`).join('')
+            : `<div class="mistake-item">🌟 零失誤表現！所有同類與分類概念非常清晰！</div>`;
 
           dom[pid].modal.innerHTML = `
             <span class="game-badge">${badgeText}</span>
-            <h2 class="modal-title">${headline}</h2>
-            <div class="result-stats">
+            <h2 class="modal-title" style="font-size:22px;">${headline}</h2>
+            <div class="result-stats" style="margin:6px 0 8px;">
               <div class="stat-card">
-                <div class="stat-lbl">你的分數 SCORE</div>
+                <div class="stat-lbl">你的分數 (${DIFF_LABELS[playerDiff[pid]]})</div>
                 <div class="stat-val">${me.score}</div>
               </div>
               <div class="stat-card">
-                <div class="stat-lbl">對手分數 RIVAL</div>
+                <div class="stat-lbl">${battleMode === 'coop' ? '隊友分數 ALLY' : '對手分數 RIVAL'}</div>
                 <div class="stat-val">${opp.score}</div>
               </div>
               <div class="stat-card">
@@ -1628,40 +2211,69 @@
                 <div class="stat-val">${me.maxCombo}</div>
               </div>
               <div class="stat-card">
-                <div class="stat-lbl">成功拍擊 HITS</div>
-                <div class="stat-val">${me.hits}</div>
+                <div class="stat-lbl">命中 / 失誤</div>
+                <div class="stat-val">${me.hits} / ${me.misses}</div>
               </div>
             </div>
-            <button type="button" class="ready-btn" data-rematch="${pid}">
-              🎵 再戰一局 PLAY AGAIN
-            </button>
+            <div class="mistake-box">
+              <div class="mistake-title">📝 個人化錯題診斷回顧 MISTAKE REPLAY</div>
+              ${mistakeItems}
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="ready-btn" data-rematch="${pid}" style="flex:2;padding:10px;font-size:16px;">🎵 再戰一局</button>
+              <button type="button" class="ready-btn" data-back-lobby="${pid}" style="flex:1;padding:10px;font-size:14px;background:var(--ink-muted);">⚙ 換課題</button>
+            </div>
           `;
           dom[pid].overlay.classList.remove('hidden');
         });
       }
 
+      /* Scaffolding Tier by Elapsed Time: Tier 1 (0-24s) -> Tier 2 (24-50s) -> Tier 3 Fever (50-75s) */
+      function getCurrentMaxTier() {
+        const elapsed = (performance.now() - game.startTimeMs) / 1000;
+        if (elapsed < 23) return 1;
+        if (elapsed < 48) return 2;
+        return 3;
+      }
+
       /* Set Shared Algebraic Target so both players have fair symmetric waves */
       function pickNewTargetFamily(forceDifferent) {
-        let nextIdx = Math.floor(Math.random() * TERM_FAMILIES.length);
-        if (forceDifferent && nextIdx === game.currentFamilyIdx) {
-          nextIdx = (nextIdx + 1) % TERM_FAMILIES.length;
+        const topic = TOPICS[selectedTopicKey];
+        if (topic.mode === 'classify') {
+          ['p1', 'p2'].forEach((pid) => {
+            dom[pid].targetLbl.textContent = topic.hudLabel;
+            dom[pid].targetTerm.innerHTML = topic.targetFixed;
+            dom[pid].targetCard.classList.remove('pop');
+            void dom[pid].targetCard.offsetWidth;
+            dom[pid].targetCard.classList.add('pop');
+          });
+          SoundEngine.playTargetSwitch();
+          return;
         }
+
+        const maxTier = getCurrentMaxTier();
+        const fams = topic.families;
+        const allowedIndices = fams.map((f, idx) => (f.tier <= maxTier ? idx : -1)).filter((i) => i >= 0);
+        let pool = allowedIndices.length ? allowedIndices : [0];
+        if (forceDifferent && pool.length > 1) {
+          pool = pool.filter((i) => i !== game.currentFamilyIdx);
+        }
+        const nextIdx = randomItem(pool);
         game.currentFamilyIdx = nextIdx;
-        const fam = TERM_FAMILIES[nextIdx];
+        const fam = fams[nextIdx];
         game.currentTargetHtml = randomItem(fam.targets);
 
         ['p1', 'p2'].forEach((pid) => {
+          dom[pid].targetLbl.textContent = topic.hudLabel;
           dom[pid].targetTerm.innerHTML = game.currentTargetHtml;
 
           if (forceDifferent) {
-            // Clear any remaining unjudged old notes cleanly so players never get confused during target transition!
             const p = game.players[pid];
             p.notes.forEach((n) => {
               if (n.el && n.el.parentNode) n.el.parentNode.removeChild(n.el);
             });
             p.notes = [];
 
-            // Trigger 3D HUD flip + 3D Track Perspective Warp + Center 3D Target Shift Banner!
             dom[pid].targetCard.classList.remove('flip-3d', 'pop');
             dom[pid].track.classList.remove('switch-fx');
             dom[pid].switchBanner.classList.remove('active');
@@ -1680,53 +2292,131 @@
         SoundEngine.playTargetSwitch();
       }
 
+      function updateBossBar() {
+        const pct = Math.max(0, Math.min(100, (game.bossHp / BOSS_MAX_HP) * 100));
+        dom.bossHpFill.style.height = pct + '%';
+        dom.bossHpTxt.textContent = `👾 ${Math.ceil(pct)}%`;
+      }
+
       /* Reset & Start Match */
       function startGame() {
         SoundEngine.init();
         game.phase = 'playing';
         game.ready.p1 = false;
         game.ready.p2 = false;
+        game.bossHp = BOSS_MAX_HP;
+
+        dom.tugWrap.style.display = battleMode === 'vs' ? 'flex' : 'none';
+        dom.bossWrap.classList.toggle('active', battleMode === 'coop');
+        dom.lyricTicker.classList.toggle('active', selectedSongKey === 'twghs');
+        updateBossBar();
 
         ['p1', 'p2'].forEach((pid) => {
           dom[pid].notes.innerHTML = '';
           dom[pid].feedback.innerHTML = '';
+          dom[pid].ultBanner.classList.add('hidden');
           dom[pid].overlay.classList.add('hidden');
+          dom[pid].diffPill.textContent = DIFF_LABELS[playerDiff[pid]];
           game.players[pid] = createPlayerState(pid);
+          syncLaneButtonLabels(pid);
+          setFace(pid, pid === 'p1' ? '😎' : '😄');
           updateHud(pid);
         });
 
         updateTugBar();
         game.timeLeft = ROUND_DURATION;
         dom.timer.textContent = String(ROUND_DURATION);
+        dom.phaseLbl.textContent = 'STAGE 1';
         game.subBeatCount = -1;
-        pickNewTargetFamily(false);
-
         game.startTimeMs = performance.now();
         game.lastFrameMs = game.startTimeMs;
+        pickNewTargetFamily(false);
+
         requestAnimationFrame(gameLoop);
       }
 
-      /* Spawn Identical Challenge Wave for Both Players (Fair Head-to-Head!) */
+      function filterPoolByDiff(arr, pid) {
+        const d = playerDiff[pid];
+        if (d === 'basic') {
+          const basicOnly = arr.filter((x) => !x.adv);
+          return basicOnly.length ? basicOnly : arr;
+        }
+        return arr;
+      }
+
+      /* Spawn Challenge Wave (Tailored to Each Player's Difficulty + Tricky Attack!) */
       function spawnSymmetricBeatNotes(nowMs) {
-        const fam = TERM_FAMILIES[game.currentFamilyIdx];
-        const lane = Math.floor(Math.random() * 3);
-        // 62% chance of a true Like Term, 38% chance of a Distractor Un-like Term
-        const isLike = Math.random() < 0.62;
-        const termHtml = isLike ? randomItem(fam.likes) : randomItem(fam.distractors);
+        const topic = TOPICS[selectedTopicKey];
+        const maxTier = getCurrentMaxTier();
+        const baseLane = Math.floor(Math.random() * 3);
+
+        if (topic.mode === 'classify') {
+          // 3-Lane Classification Mode: Note falls in visual lane, player taps matching category button (0, 1, or 2)!
+          ['p1', 'p2'].forEach((pid) => {
+            const p = game.players[pid];
+            if (p.activeUlt) return;
+            const tierItems = topic.items.filter((it) => it.tier <= maxTier);
+            const pool = filterPoolByDiff(tierItems.length ? tierItems : topic.items, pid);
+            const chosen = randomItem(pool);
+
+            const noteEl = document.createElement('div');
+            noteEl.className = 'note';
+            noteEl.style.left = (baseLane * 33.333) + '%';
+            noteEl.style.top = '-8%';
+            noteEl.innerHTML = chosen.h;
+            dom[pid].notes.appendChild(noteEl);
+
+            p.notes.push({
+              id: game.nextNoteId++,
+              lane: baseLane,
+              html: chosen.h,
+              isLike: true,
+              cat: chosen.cat,
+              tip: chosen.tip,
+              spawnMs: nowMs,
+              yPct: -8,
+              judged: false,
+              el: noteEl
+            });
+          });
+          return;
+        }
+
+        // Hit / Avoid Mode (Like Terms, Index Laws, Equations)
+        const fam = topic.families[game.currentFamilyIdx] || topic.families[0];
+        const isLike = Math.random() < 0.64;
 
         ['p1', 'p2'].forEach((pid) => {
+          const p = game.players[pid];
+          if (p.activeUlt) return;
+          const srcArr = isLike ? fam.likes : fam.distractors;
+          const pool = filterPoolByDiff(srcArr, pid);
+          const item = randomItem(pool);
+
+          let displayHtml = item.h;
+          let isTricky = false;
+          if (isLike && (p.trickyPending > 0 || (playerDiff[pid] === 'adv' && Math.random() < 0.32)) && item.trick) {
+            displayHtml = item.trick;
+            if (p.trickyPending > 0) {
+              p.trickyPending--;
+              isTricky = true;
+            }
+          }
+
           const noteEl = document.createElement('div');
-          noteEl.className = 'note';
-          noteEl.style.left = (lane * 33.333) + '%';
+          noteEl.className = 'note' + (isTricky ? ' tricky-note' : '');
+          noteEl.style.left = (baseLane * 33.333) + '%';
           noteEl.style.top = '-8%';
-          noteEl.innerHTML = termHtml;
+          noteEl.innerHTML = displayHtml;
           dom[pid].notes.appendChild(noteEl);
 
-          game.players[pid].notes.push({
+          p.notes.push({
             id: game.nextNoteId++,
-            lane,
-            html: termHtml,
+            lane: baseLane,
+            html: displayHtml,
             isLike,
+            cat: null,
+            tip: item.tip,
             spawnMs: nowMs,
             yPct: -8,
             judged: false,
@@ -1734,25 +2424,30 @@
           });
         });
 
-        // Occasionally spawn a double-lane chord on strong beats (1like + 1distractor) for extra fun!
-        if (Math.random() < 0.24) {
-          const secondLane = (lane + 1 + Math.floor(Math.random() * 2)) % 3;
+        // Double-lane chord on higher tiers or standard/adv difficulty
+        if (maxTier >= 2 && Math.random() < 0.24) {
+          const secondLane = (baseLane + 1 + Math.floor(Math.random() * 2)) % 3;
           const secondIsLike = !isLike;
-          const secondHtml = secondIsLike ? randomItem(fam.likes) : randomItem(fam.distractors);
-
           ['p1', 'p2'].forEach((pid) => {
+            if (playerDiff[pid] === 'basic') return; // Keep basic difficulty single-note friendly!
+            const p = game.players[pid];
+            if (p.activeUlt) return;
+            const srcArr = secondIsLike ? fam.likes : fam.distractors;
+            const item = randomItem(srcArr);
             const noteEl = document.createElement('div');
             noteEl.className = 'note';
             noteEl.style.left = (secondLane * 33.333) + '%';
             noteEl.style.top = '-8%';
-            noteEl.innerHTML = secondHtml;
+            noteEl.innerHTML = item.h;
             dom[pid].notes.appendChild(noteEl);
 
-            game.players[pid].notes.push({
+            p.notes.push({
               id: game.nextNoteId++,
               lane: secondLane,
-              html: secondHtml,
+              html: item.h,
               isLike: secondIsLike,
+              cat: null,
+              tip: item.tip,
               spawnMs: nowMs,
               yPct: -8,
               judged: false,
@@ -1803,25 +2498,94 @@
         dom.tugP1.style.height = pct + '%';
       }
 
-      /* Handle Player Lane Tap */
+      function triggerUltimate(pid) {
+        const topic = TOPICS[selectedTopicKey];
+        const ultPool = topic.mode === 'classify'
+          ? topic.ultimates
+          : ((topic.families[game.currentFamilyIdx] && topic.families[game.currentFamilyIdx].ultimates) || topic.families[0].ultimates);
+        if (!ultPool || !ultPool.length) return;
+
+        const chosen = randomItem(ultPool);
+        const p = game.players[pid];
+        p.activeUlt = {
+          q: chosen.q,
+          opts: chosen.opts,
+          ans: chosen.ans,
+          expireMs: performance.now() + 5500
+        };
+        dom[pid].ultQ.textContent = chosen.q;
+        dom[pid].ultBanner.classList.remove('hidden');
+        syncLaneButtonLabels(pid);
+        SoundEngine.playTargetSwitch();
+      }
+
+      function applyScoreAndBoss(pid, basePts) {
+        const mult = playerDiff[pid] === 'adv' ? 1.25 : 1;
+        const pts = Math.round(basePts * mult);
+        game.players[pid].score += pts;
+        if (battleMode === 'coop') {
+          game.bossHp = Math.max(0, game.bossHp - pts);
+          updateBossBar();
+        }
+        return pts;
+      }
+
+      /* Handle Player Lane Tap (With Anti-Spam Cooldown, 10-Combo Ultimate & 3-Lane Classify!) */
       function handleLaneTap(pid, lane) {
         SoundEngine.init();
+        const nowMs = performance.now();
+        const p = game.players[pid];
+        const oppId = pid === 'p1' ? 'p2' : 'p1';
+
+        if (game.phase !== 'playing') return;
+
+        // 1. Check Active 10-Combo Ultimate Question!
+        if (p.activeUlt) {
+          const isCorrect = lane === p.activeUlt.ans;
+          const qText = p.activeUlt.q;
+          const ansText = p.activeUlt.opts[p.activeUlt.ans];
+          p.activeUlt = null;
+          dom[pid].ultBanner.classList.add('hidden');
+          syncLaneButtonLabels(pid);
+
+          if (isCorrect) {
+            const pts = applyScoreAndBoss(pid, 300);
+            SoundEngine.playTargetSwitch();
+            setFace(pid, '🤩');
+            spawnFeedback(pid, lane, `⚡ 必殺命中 +${pts}!`, 'perfect');
+          } else {
+            SoundEngine.playMiss();
+            setFace(pid, '😵');
+            recordMistake(p, qText, '必殺技答錯', `正確答案為 ${ansText}`);
+            spawnFeedback(pid, lane, `答錯! 正解 ${ansText}`, 'miss');
+          }
+          updateHud(pid);
+          updateTugBar();
+          return;
+        }
+
+        // 2. Check Anti-Spam Button Cooldown (0.26s)
+        if (nowMs < p.laneCooldownUntil[lane]) {
+          return;
+        }
+
         const ring = document.getElementById(`ring-${pid}-${lane}`);
         if (ring) {
           ring.classList.add('active');
           setTimeout(() => ring.classList.remove('active'), 110);
         }
 
-        if (game.phase !== 'playing') return;
+        const topic = TOPICS[selectedTopicKey];
 
-        const p = game.players[pid];
-        // Find closest unjudged note in this lane within GOOD_WINDOW of HIT_LINE_Y
+        // 3. Find closest unjudged note within GOOD_WINDOW of HIT_LINE_Y
+        // In 'classify' mode, note can be in ANY visual lane and button 'lane' represents Category 0/1/2!
         let bestNote = null;
         let bestDist = Infinity;
 
         for (let i = 0; i < p.notes.length; i++) {
           const n = p.notes[i];
-          if (n.judged || n.lane !== lane) continue;
+          if (n.judged) continue;
+          if (topic.mode === 'hit_avoid' && n.lane !== lane) continue;
           const dist = Math.abs(n.yPct - HIT_LINE_Y);
           if (dist <= GOOD_WINDOW && dist < bestDist) {
             bestDist = dist;
@@ -1829,42 +2593,66 @@
           }
         }
 
+        // 4. Anti-Spam Empty Tap Penalty (-10 pts + 260ms lane cooldown)
         if (!bestNote) {
-          // Empty tap: tiny rhythm click, no harsh score penalty unless spamming
+          p.score = Math.max(0, p.score - 10);
+          p.laneCooldownUntil[lane] = nowMs + 260;
+          const btnEl = dom[pid].btns[lane];
+          btnEl.classList.add('cooldown');
+          setTimeout(() => btnEl.classList.remove('cooldown'), 260);
+          spawnFeedback(pid, lane, '空拍冷卻 -10', 'miss');
+          updateHud(pid);
+          updateTugBar();
           return;
         }
 
         bestNote.judged = true;
         if (bestNote.el.parentNode) bestNote.el.parentNode.removeChild(bestNote.el);
 
-        if (bestNote.isLike) {
-          // Correct Like Term Hit!
+        const isCorrectHit = topic.mode === 'classify' ? (bestNote.cat === lane) : bestNote.isLike;
+
+        if (isCorrectHit) {
           const isPerfect = bestDist <= PERFECT_WINDOW;
           p.combo += 1;
           if (p.combo > p.maxCombo) p.maxCombo = p.combo;
           p.hits += 1;
 
           const comboBonus = Math.min(100, p.combo * 10);
-          const basePts = isPerfect ? 150 : 100;
-          const earned = basePts + comboBonus;
-          p.score += earned;
+          const basePts = (isPerfect ? 150 : 100) + comboBonus;
+          const earned = applyScoreAndBoss(pid, basePts);
 
           SoundEngine.playHit(isPerfect, p.combo, pid === 'p1');
+          setFace(pid, p.combo >= 8 ? '🔥' : '😄');
           spawnFeedback(
             pid,
-            lane,
+            bestNote.lane,
             isPerfect ? `PERFECT +${earned}` : `GOOD +${earned}`,
             isPerfect ? 'perfect' : 'good'
           );
           bumpCombo(pid);
+
+          // 15-COMBO playful counter-attack in VS mode: send 2 unsimplified tricky expressions to rival!
+          if (battleMode === 'vs' && p.combo > 0 && p.combo % 15 === 0) {
+            game.players[oppId].trickyPending += 2;
+            setFace(oppId, '💦');
+            spawnFeedback(oppId, 1, '⚠️ 對手發動括號干擾!', 'miss');
+          }
+
+          // 10-COMBO Ultimate Question Trigger!
+          if (p.combo > 0 && p.combo % 10 === 0) {
+            triggerUltimate(pid);
+          }
         } else {
-          // Tapped a non-like term! Reset combo & deduct small points
+          // Wrong tap! Record diagnostic mistake & reset combo
           p.combo = 0;
           p.misses += 1;
           p.score = Math.max(0, p.score - 50);
+          const actionLbl = topic.mode === 'classify' ? '分類錯誤' : '誤拍非同類';
+          recordMistake(p, bestNote.html, actionLbl, bestNote.tip);
           SoundEngine.playMiss();
+          setFace(pid, '😵');
           triggerHurt(pid);
-          spawnFeedback(pid, lane, '非同類項! -50', 'miss');
+          spawnFeedback(pid, bestNote.lane, `${actionLbl}! -50`, 'miss');
         }
 
         updateHud(pid);
@@ -1882,9 +2670,11 @@
         if (remain !== game.timeLeft) {
           game.timeLeft = remain;
           dom.timer.textContent = String(remain);
+          const tier = getCurrentMaxTier();
+          dom.phaseLbl.textContent = tier === 3 ? '🔥 FEVER' : `STAGE ${tier}`;
         }
 
-        if (elapsedSec >= ROUND_DURATION) {
+        if (elapsedSec >= ROUND_DURATION || (battleMode === 'coop' && game.bossHp <= 0)) {
           renderResultModals();
           return;
         }
@@ -1898,14 +2688,21 @@
           game.subBeatCount = currentSubBeat;
           SoundEngine.playSubStep(currentSubBeat, subBeatMs / 1000);
 
-          // Quarter-note beat pulse & comfortable note spawning (every 2 beats + breather before target switch)
           if (currentSubBeat % 2 === 0) {
+            // Visual Beat Flash (works even if iPad hardware mute switch is ON!)
             dom.beatOrb.classList.remove('pulse');
             void dom.beatOrb.offsetWidth;
             dom.beatOrb.classList.add('pulse');
+            ['p1', 'p2'].forEach((pid) => {
+              dom[pid].grid.classList.add('beat-flash');
+              setTimeout(() => dom[pid].grid.classList.remove('beat-flash'), 110);
+            });
 
             const beatNumber = currentSubBeat / 2;
-            // Every 24 beats (~15-18s), switch target Like Term family with a generous breather!
+            if (selectedSongKey === 'twghs' && beatNumber % 4 === 0) {
+              dom.lyricTicker.textContent = TWGHS_LYRICS[(beatNumber / 4) % TWGHS_LYRICS.length];
+            }
+
             const posInCycle = beatNumber % 24;
             if (beatNumber > 0 && posInCycle === 0) {
               pickNewTargetFamily(true);
@@ -1915,11 +2712,17 @@
           }
         }
 
-        // Update falling notes for both players
         const fallDuration = tempo.fallDurationMs;
+        const topic = TOPICS[selectedTopicKey];
 
         ['p1', 'p2'].forEach((pid) => {
           const p = game.players[pid];
+          if (p.activeUlt && nowMs > p.activeUlt.expireMs) {
+            p.activeUlt = null;
+            dom[pid].ultBanner.classList.add('hidden');
+            syncLaneButtonLabels(pid);
+          }
+
           for (let i = p.notes.length - 1; i >= 0; i--) {
             const n = p.notes[i];
             if (n.judged) {
@@ -1927,26 +2730,24 @@
               continue;
             }
 
-            // Progress 0 -> 1 maps from y = -8% to y = HIT_LINE_Y (86%)
             const progress = (nowMs - n.spawnMs) / fallDuration;
             n.yPct = -8 + progress * (HIT_LINE_Y + 8);
             n.el.style.top = n.yPct + '%';
 
-            // Passed hit window?
             if (n.yPct > HIT_LINE_Y + GOOD_WINDOW) {
               n.judged = true;
               if (n.el.parentNode) n.el.parentNode.removeChild(n.el);
               p.notes.splice(i, 1);
 
               if (n.isLike) {
-                // Missed a required Like Term! Break combo
                 p.combo = 0;
                 p.misses += 1;
-                spawnFeedback(pid, n.lane, 'MISS 同類項!', 'miss');
+                setFace(pid, '😅');
+                recordMistake(p, n.html, topic.mode === 'classify' ? '漏按分類' : '漏拍目標項', n.tip);
+                spawnFeedback(pid, n.lane, 'MISS 漏拍!', 'miss');
                 updateHud(pid);
               } else {
-                // Successfully let a distractor pass! Reward +20
-                p.score += 20;
+                applyScoreAndBoss(pid, 20);
                 updateHud(pid);
                 updateTugBar();
               }
@@ -1979,6 +2780,48 @@
 
       // Delegated clicks on Lobby / Result modals (supports multi-touch Ready)
       document.getElementById('arena').addEventListener('pointerdown', (e) => {
+        if (e.target.tagName === 'INPUT') return;
+
+        const topicBtn = e.target.closest('[data-topic]');
+        if (topicBtn) {
+          e.preventDefault();
+          SoundEngine.init();
+          selectedTopicKey = topicBtn.getAttribute('data-topic');
+          renderLobbyModals();
+          return;
+        }
+
+        const modeBtn = e.target.closest('[data-bmode]');
+        if (modeBtn) {
+          e.preventDefault();
+          SoundEngine.init();
+          battleMode = modeBtn.getAttribute('data-bmode');
+          renderLobbyModals();
+          return;
+        }
+
+        const diffBtn = e.target.closest('[data-pdiff]');
+        if (diffBtn) {
+          e.preventDefault();
+          SoundEngine.init();
+          const [pid, d] = diffBtn.getAttribute('data-pdiff').split(':');
+          playerDiff[pid] = d;
+          renderLobbyModals();
+          return;
+        }
+
+        const jianpuBtn = e.target.closest('[data-apply-jianpu]');
+        if (jianpuBtn) {
+          e.preventDefault();
+          const pid = jianpuBtn.getAttribute('data-apply-jianpu');
+          const inp = document.getElementById(`jianpu-${pid}`);
+          if (inp && applyCustomJianpu(inp.value)) {
+            SoundEngine.playSongPreview('twghs');
+          }
+          renderLobbyModals();
+          return;
+        }
+
         const songBtn = e.target.closest('[data-song]');
         if (songBtn) {
           e.preventDefault();
@@ -2003,7 +2846,6 @@
           SoundEngine.init();
           const pid = readyBtn.getAttribute('data-ready');
           if (game.ready[pid]) {
-            // Second tap starts immediately (convenient for solo teacher demo or instant start)
             startGame();
             return;
           }
@@ -2020,6 +2862,15 @@
         if (rematchBtn) {
           e.preventDefault();
           startGame();
+          return;
+        }
+
+        const lobbyBtn = e.target.closest('[data-back-lobby]');
+        if (lobbyBtn) {
+          e.preventDefault();
+          game.ready.p1 = false;
+          game.ready.p2 = false;
+          renderLobbyModals();
         }
       });
 
