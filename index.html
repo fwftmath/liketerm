@@ -1415,148 +1415,271 @@
           ruleExNo: '避 3x² / 4y ✖',
           families: [
             {
-              tier: 1, targets: ['3x', '-2x', '6x'],
+              tier: 1, targets: ['3x', '-2x', '6x', '-8x', '10x'],
               likes: [
                 { h: '7x', adv: false, trick: '2(3.5x)', tip: '係數不同但變數同為 x，屬同類項' },
                 { h: '-5x', adv: false, trick: '-(5x)', tip: '負係數不影響同類項判斷' },
                 { h: 'x', adv: false, trick: '1·x', tip: 'x 即 1x，與 3x 是同類項' },
+                { h: '-x', adv: false, trick: '-(+x)', tip: '-x 即 -1x，與 x 項屬同類項' },
                 { h: '-9x', adv: false, trick: '-3(3x)', tip: '同為 x 的一次項，屬同類項' },
+                { h: '12x', adv: false, trick: '4(3x)', tip: '正整數係數 x 項，屬同類項' },
+                { h: '15x', adv: false, trick: '3(5x)', tip: '同為一次變數 x，屬同類項' },
+                { h: '-11x', adv: false, trick: '-(11x)', tip: '負係數一次項 x，屬同類項' },
                 { h: '-(-4x)', adv: true, trick: '-(-4x)', tip: '拆括號後為 4x，屬同類項' },
                 { h: '0.5x', adv: true, trick: 'x/2', tip: '分數或小數係數仍屬同類項' },
-                { h: '3x/4', adv: true, trick: '3x÷4', tip: '除以常數 4 即係數 3/4，仍屬 x 同類項' }
+                { h: '-0.8x', adv: true, trick: '-4x/5', tip: '小數或分數係數仍屬同類項' },
+                { h: '3x/4', adv: true, trick: '3x÷4', tip: '除以常數 4 即係數 3/4，仍屬 x 同類項' },
+                { h: '-2x/3', adv: true, trick: '-(2x÷3)', tip: '分數係數 -2/3，變數仍為 x¹' },
+                { h: '2(4x)', adv: true, trick: '2(4x)', tip: '化簡後為 8x，屬同類項' }
               ],
               distractors: [
                 { h: '3y', adv: false, tip: '變數 y 與 x 不同，非同類項' },
+                { h: '-7y', adv: false, tip: '變數為 y 而非 x，非同類項' },
+                { h: '5a', adv: false, tip: '變數 a 與 x 不同，非同類項' },
                 { h: '3x<sup>2</sup>', adv: false, tip: 'x² 次方為 2，與 x¹ 非同類項' },
+                { h: '-x<sup>2</sup>', adv: false, tip: '-x² 是二次項，與一次項 x 非同類項' },
+                { h: 'x<sup>3</sup>', adv: false, tip: 'x³ 次方為 3，與 x¹ 非同類項' },
                 { h: '5xy', adv: false, tip: '多了變數 y，非同類項' },
+                { h: '-2xz', adv: false, tip: '多了變數 z，非同類項' },
                 { h: '-3', adv: false, tip: '常數項不含變數 x，非同類項' },
+                { h: '10', adv: false, tip: '純數字常數項，與 x 非同類項' },
                 { h: '2/x', adv: true, tip: 'x 在分母（x⁻¹），與 x¹ 非同類項！' },
-                { h: 'x+3', adv: true, tip: 'x+3 是兩項式，並非單一同類項' }
+                { h: '-5/x', adv: true, tip: '分母含變數 x，並非一次多項式同類項！' },
+                { h: 'x+3', adv: true, tip: 'x+3 是兩項式，並非單一同類項' },
+                { h: '2x-1', adv: true, tip: '含有常數項 -1，並非單一同類項' }
               ],
               ultimates: [
                 { q: '3x - 7x = ?', opts: ['-4x', '4x', '-10x'], ans: 0 },
                 { q: '-2x + 9x = ?', opts: ['11x', '7x', '-7x'], ans: 1 },
-                { q: '-5x - (-3x) = ?', opts: ['-8x', '-2x', '2x'], ans: 1 }
+                { q: '-5x - (-3x) = ?', opts: ['-8x', '-2x', '2x'], ans: 1 },
+                { q: '8x - 13x = ?', opts: ['5x', '-5x', '-21x'], ans: 1 },
+                { q: '-6x - 4x + x = ?', opts: ['-9x', '-10x', '-11x'], ans: 0 }
               ]
             },
             {
-              tier: 1, targets: ['-4y', '5y', '-y'],
+              tier: 1, targets: ['-4y', '5y', '-y', '9y'],
               likes: [
-                { h: '2y', adv: false, trick: '-( -2y )', tip: '變數同為 y¹，屬同類項' },
+                { h: '2y', adv: false, trick: '-(-2y)', tip: '變數同為 y¹，屬同類項' },
                 { h: '-y', adv: false, trick: '-1(y)', tip: '-y 即 -1y，屬同類項' },
+                { h: 'y', adv: false, trick: '+y', tip: 'y 即 1y，屬同類項' },
                 { h: '8y', adv: false, trick: '4(2y)', tip: '同為一次項 y，屬同類項' },
+                { h: '-7y', adv: false, trick: '-(7y)', tip: '負係數 y 項，屬同類項' },
                 { h: '11y', adv: false, trick: '5y+6y', tip: '同為 y 項，屬同類項' },
+                { h: '-14y', adv: false, trick: '-2(7y)', tip: '同為 y 的一次項，屬同類項' },
                 { h: '-(-6y)', adv: true, trick: '-(-6y)', tip: '負負得正為 6y，屬同類項' },
-                { h: '-0.2y', adv: true, trick: '-y/5', tip: '小數或分數係數仍為同類項' }
+                { h: '-0.2y', adv: true, trick: '-y/5', tip: '小數或分數係數仍為同類項' },
+                { h: '3y/2', adv: true, trick: '1.5y', tip: '分數係數 3/2 仍為 y 同類項' },
+                { h: '-5y/6', adv: true, trick: '-(5y÷6)', tip: '除以常數 6 仍屬 y 同類項' }
               ],
               distractors: [
                 { h: '4x', adv: false, tip: '變數 x 與 y 不同，非同類項' },
+                { h: '-9z', adv: false, tip: '變數 z 與 y 不同，非同類項' },
                 { h: 'y<sup>2</sup>', adv: false, tip: '次方不同（y² 與 y），非同類項' },
+                { h: '-4y<sup>2</sup>', adv: false, tip: '二次項 -4y² 與一次項 y 非同類項' },
                 { h: '-4xy', adv: true, tip: '含兩個變數 xy，與 y 非同類項' },
+                { h: '2yz', adv: true, tip: '多了變數 z，與純 y 非同類項' },
                 { h: '5', adv: false, tip: '常數項與代數項非同類項' },
-                { h: 'y<sup>3</sup>', adv: false, tip: '三次方 y³ 與一次方 y 非同類項' }
+                { h: '-12', adv: false, tip: '常數項不含變數 y，非同類項' },
+                { h: 'y<sup>3</sup>', adv: false, tip: '三次方 y³ 與一次方 y 非同類項' },
+                { h: '4/y', adv: true, tip: 'y 在分母，與一次項 y 非同類項！' },
+                { h: 'y-4', adv: true, tip: 'y-4 是兩項式，非單一同類項' }
               ],
               ultimates: [
                 { q: '-4y - 5y = ?', opts: ['9y', '-y', '-9y'], ans: 2 },
-                { q: '6y - 8y = ?', opts: ['-2y', '2y', '-14y'], ans: 0 }
+                { q: '6y - 8y = ?', opts: ['-2y', '2y', '-14y'], ans: 0 },
+                { q: '-3y + 10y - 2y = ?', opts: ['5y', '9y', '-5y'], ans: 0 },
+                { q: 'y - (-7y) = ?', opts: ['-6y', '8y', '7y²'], ans: 1 }
               ]
             },
             {
-              tier: 2, targets: ['3x<sup>2</sup>', '-x<sup>2</sup>', '5x<sup>2</sup>'],
+              tier: 1, targets: ['4m', '-7m', '11m'],
+              likes: [
+                { h: '-3m', adv: false, trick: '-(3m)', tip: '變數同為 m¹，屬同類項' },
+                { h: '9m', adv: false, trick: '3(3m)', tip: '同為 m 的一次項，屬同類項' },
+                { h: 'm', adv: false, trick: '1·m', tip: 'm 即 1m，屬同類項' },
+                { h: '-m', adv: false, trick: '-1·m', tip: '-m 即 -1m，屬同類項' },
+                { h: '13m', adv: false, trick: '26m÷2', tip: '同為一次項 m，屬同類項' },
+                { h: '-15m', adv: false, trick: '-5(3m)', tip: '同為一次項 m，屬同類項' },
+                { h: '-0.4m', adv: true, trick: '-2m/5', tip: '小數或分數係數仍屬 m 同類項' },
+                { h: '5m/2', adv: true, trick: '2.5m', tip: '分數係數 5/2 仍屬 m 同類項' },
+                { h: '-(-8m)', adv: true, trick: '-(-8m)', tip: '負負得正為 8m，屬同類項' }
+              ],
+              distractors: [
+                { h: '4n', adv: false, tip: '變數 n 與 m 不同，非同類項' },
+                { h: '-7p', adv: false, tip: '變數 p 與 m 不同，非同類項' },
+                { h: 'm<sup>2</sup>', adv: false, tip: '二次方 m² 與一次方 m 非同類項' },
+                { h: '-3m<sup>2</sup>', adv: false, tip: '二次方 -3m² 與一次方 m 非同類項' },
+                { h: '4mn', adv: false, tip: '多了變數 n，與 m 非同類項' },
+                { h: '-7', adv: false, tip: '常數項不含變數 m' },
+                { h: '3/m', adv: true, tip: '分母含 m，與 m¹ 非同類項' },
+                { h: 'm+4', adv: true, tip: 'm+4 是兩項式，非單一同類項' }
+              ],
+              ultimates: [
+                { q: '4m - 9m = ?', opts: ['-5m', '5m', '-13m'], ans: 0 },
+                { q: '-7m - (-2m) = ?', opts: ['-9m', '-5m', '5m'], ans: 1 },
+                { q: '10m - 16m + m = ?', opts: ['-5m', '-7m', '5m'], ans: 0 }
+              ]
+            },
+            {
+              tier: 2, targets: ['3x<sup>2</sup>', '-x<sup>2</sup>', '5x<sup>2</sup>', '-8x<sup>2</sup>'],
               likes: [
                 { h: '-4x<sup>2</sup>', adv: false, trick: '-2(2x<sup>2</sup>)', tip: '同為 x 的二次方，屬同類項' },
                 { h: 'x<sup>2</sup>', adv: false, trick: '+(x<sup>2</sup>)', tip: '係數 1 省略仍為 x² 同類項' },
+                { h: '-x<sup>2</sup>', adv: false, trick: '-1·x<sup>2</sup>', tip: '-x² 即係數 -1 的 x² 項' },
                 { h: '7x<sup>2</sup>', adv: false, trick: '7·x·x', tip: 'x·x 即 x²，屬同類項' },
                 { h: '-9x<sup>2</sup>', adv: false, trick: '-(9x<sup>2</sup>)', tip: '同為 x² 項，屬同類項' },
+                { h: '12x<sup>2</sup>', adv: false, trick: '3(4x<sup>2</sup>)', tip: '同為 x² 項，屬同類項' },
+                { h: '-11x<sup>2</sup>', adv: false, trick: '-(11x<sup>2</sup>)', tip: '同為 x² 項，屬同類項' },
                 { h: '-(-2x<sup>2</sup>)', adv: true, trick: '-(-2x<sup>2</sup>)', tip: '化簡後為 2x²，屬同類項' },
-                { h: 'x<sup>2</sup>/3', adv: true, trick: '0.5x<sup>2</sup>', tip: '係數為 1/3 的 x² 項，屬同類項' }
+                { h: 'x<sup>2</sup>/3', adv: true, trick: '0.5x<sup>2</sup>', tip: '係數為 1/3 的 x² 項，屬同類項' },
+                { h: '-0.6x<sup>2</sup>', adv: true, trick: '-3x<sup>2</sup>/5', tip: '小數或分數係數仍為 x² 同類項' }
               ],
               distractors: [
                 { h: '3x', adv: false, tip: '3x 次方是 1，與 x² 非同類項' },
+                { h: '-8x', adv: false, tip: '-8x 次方是 1，與 x² 非同類項' },
                 { h: 'x<sup>3</sup>', adv: false, tip: 'x³ 次方是 3，與 x² 非同類項' },
+                { h: '5x<sup>4</sup>', adv: false, tip: 'x⁴ 次方是 4，與 x² 非同類項' },
                 { h: '3y<sup>2</sup>', adv: false, tip: '底數變數 y 與 x 不同' },
+                { h: '-5a<sup>2</sup>', adv: false, tip: '底數變數 a 與 x 不同' },
                 { h: '2x<sup>2</sup>y', adv: true, tip: '多了變數 y，與純 x² 非同類項' },
-                { h: '2x', adv: false, tip: '2x 是係數 2 而非二次方 x²！' }
+                { h: '2x', adv: false, tip: '2x 是係數 2 而非二次方 x²！' },
+                { h: '3/x<sup>2</sup>', adv: true, tip: 'x² 在分母，與多項式 x² 非同類項！' }
               ],
               ultimates: [
                 { q: '5x² - 8x² = ?', opts: ['-3x²', '3x²', '-3x⁴'], ans: 0 },
-                { q: '-x² - 4x² = ?', opts: ['4x²', '-5x²', '-5x⁴'], ans: 1 }
+                { q: '-x² - 4x² = ?', opts: ['4x²', '-5x²', '-5x⁴'], ans: 1 },
+                { q: '7x² - (-2x²) = ?', opts: ['5x²', '9x²', '9x⁴'], ans: 1 },
+                { q: '-6x² + 10x² - x² = ?', opts: ['3x²', '4x²', '5x²'], ans: 0 }
               ]
             },
             {
-              tier: 2, targets: ['2xy', '-4xy', '3ab'],
+              tier: 2, targets: ['2xy', '-4xy', '7xy', '-yx'],
               likes: [
                 { h: '5xy', adv: false, trick: '5(xy)', tip: '變數同為 xy，屬同類項' },
                 { h: '-3yx', adv: false, trick: '-3(yx)', tip: '乘法交換律 yx = xy，屬同類項！' },
+                { h: 'xy', adv: false, trick: '1·xy', tip: 'xy 即 1xy，屬同類項' },
+                { h: '-xy', adv: false, trick: '-(xy)', tip: '-xy 即 -1xy，屬同類項' },
                 { h: 'yx', adv: true, trick: '1·yx', tip: 'yx 與 xy 完全相等，屬同類項！' },
                 { h: '-6xy', adv: false, trick: '-2(3xy)', tip: '同為 xy 項，屬同類項' },
-                { h: '8yx', adv: false, trick: '4(2yx)', tip: 'yx 即 xy，屬同類項！' }
+                { h: '8yx', adv: false, trick: '4(2yx)', tip: 'yx 即 xy，屬同類項！' },
+                { h: '-10yx', adv: false, trick: '-5(2yx)', tip: 'yx 即 xy，屬同類項！' },
+                { h: 'xy/2', adv: true, trick: '0.5yx', tip: '係數 1/2，變數仍為 xy' }
               ],
               distractors: [
                 { h: '2x', adv: false, tip: '缺少了變數 y，非同類項' },
+                { h: '3y', adv: false, tip: '缺少了變數 x，非同類項' },
+                { h: '-5xz', adv: false, tip: '變數 xz 與 xy 不同，非同類項' },
+                { h: '4yz', adv: false, tip: '變數 yz 與 xy 不同，非同類項' },
                 { h: 'x<sup>2</sup>y', adv: true, tip: 'x 次方為 2，與 xy 非同類項' },
                 { h: 'xy<sup>2</sup>', adv: true, tip: 'y 次方為 2，與 xy 非同類項' },
                 { h: '2x+y', adv: true, tip: '加減多項式並非乘積項 xy' },
-                { h: '3y', adv: false, tip: '缺少了變數 x，非同類項' }
+                { h: 'x-y', adv: true, tip: 'x-y 是兩項之差，非乘積 xy' },
+                { h: '2xyz', adv: true, tip: '多了變數 z，非同類項' }
               ],
               ultimates: [
                 { q: '2xy - 5yx = ?', opts: ['3xy', '-3xy', '-3x²y²'], ans: 1 },
-                { q: '-4xy + 4yx = ?', opts: ['0', '-8xy', 'xy'], ans: 0 }
+                { q: '-4xy + 4yx = ?', opts: ['0', '-8xy', 'xy'], ans: 0 },
+                { q: '-3xy - 6yx = ?', opts: ['-9xy', '9xy', '-9x²y²'], ans: 0 },
+                { q: '7yx - 2xy = ?', opts: ['5yx²', '5xy', '9xy'], ans: 1 }
               ]
             },
             {
-              tier: 2, targets: ['-3ab', '6ab'],
+              tier: 2, targets: ['-3ab', '6ab', '-ab'],
               likes: [
                 { h: '4ab', adv: false, trick: '2(2ab)', tip: '變數同為 ab，屬同類項' },
                 { h: '-2ba', adv: false, trick: '-(2ba)', tip: '交換律 ba = ab，屬同類項！' },
+                { h: 'ab', adv: false, trick: '1·ab', tip: 'ab 即 1ab，屬同類項' },
                 { h: 'ba', adv: true, trick: '-(-ba)', tip: 'ba 即 1ab，屬同類項！' },
-                { h: '-7ab', adv: false, trick: '-7·a·b', tip: '同為 ab 乘積項，屬同類項' }
+                { h: '-9ba', adv: false, trick: '-3(3ba)', tip: 'ba = ab，屬同類項！' },
+                { h: '-7ab', adv: false, trick: '-7·a·b', tip: '同為 ab 乘積項，屬同類項' },
+                { h: '11ab', adv: false, trick: '11·b·a', tip: 'b·a = ab，屬同類項' },
+                { h: '-0.5ab', adv: true, trick: '-ba/2', tip: '分數或小數係數仍為 ab 同類項' }
               ],
               distractors: [
                 { h: '3a', adv: false, tip: '缺少變數 b，非同類項' },
+                { h: '-6b', adv: false, tip: '缺少變數 a，非同類項' },
+                { h: '5bc', adv: false, tip: '變數 bc 與 ab 不同' },
                 { h: 'a<sup>2</sup>b', adv: true, tip: 'a 次方為 2，與 ab 非同類項' },
                 { h: 'ab<sup>2</sup>', adv: true, tip: 'b 次方為 2，與 ab 非同類項' },
-                { h: 'a+b', adv: false, tip: 'a+b 是和而非乘積 ab' }
+                { h: 'a+b', adv: false, tip: 'a+b 是和而非乘積 ab' },
+                { h: '3abc', adv: true, tip: '多了變數 c，與 ab 非同類項' }
               ],
               ultimates: [
-                { q: '-3ab + 7ba = ?', opts: ['4ab', '-4ab', '4a²b²'], ans: 0 }
+                { q: '-3ab + 7ba = ?', opts: ['4ab', '-4ab', '4a²b²'], ans: 0 },
+                { q: '5ab - 9ba = ?', opts: ['4ab', '-4ab', '-14ab'], ans: 1 },
+                { q: '-ab - 5ba = ?', opts: ['-6ab', '4ab', '-5a²b²'], ans: 0 }
               ]
             },
             {
-              tier: 3, targets: ['2x<sup>2</sup>y', '-x<sup>2</sup>y'],
+              tier: 3, targets: ['2x<sup>2</sup>y', '-x<sup>2</sup>y', '5yx<sup>2</sup>'],
               likes: [
                 { h: '-3x<sup>2</sup>y', adv: false, trick: '-(3x<sup>2</sup>y)', tip: 'x² 與 y¹ 次方完全相同，屬同類項' },
+                { h: 'x<sup>2</sup>y', adv: false, trick: '1·x<sup>2</sup>y', tip: 'x²y 次方完全吻合，屬同類項' },
                 { h: '4yx<sup>2</sup>', adv: true, trick: '2(2yx<sup>2</sup>)', tip: '交換次序 yx² = x²y，屬同類項！' },
                 { h: '-yx<sup>2</sup>', adv: true, trick: '-1·yx<sup>2</sup>', tip: '-yx² 即 -x²y，屬同類項！' },
-                { h: '6x<sup>2</sup>y', adv: false, trick: '6·x<sup>2</sup>·y', tip: 'x²y 次方吻合，屬同類項' }
+                { h: '8yx<sup>2</sup>', adv: true, trick: '8·y·x<sup>2</sup>', tip: 'yx² = x²y，屬同類項！' },
+                { h: '6x<sup>2</sup>y', adv: false, trick: '6·x<sup>2</sup>·y', tip: 'x²y 次方吻合，屬同類項' },
+                { h: '-9x<sup>2</sup>y', adv: false, trick: '-3(3x<sup>2</sup>y)', tip: 'x²y 次方吻合，屬同類項' }
               ],
               distractors: [
                 { h: '2xy<sup>2</sup>', adv: false, tip: '小心！xy² 是 y 二次方，與 x²y 不同！' },
+                { h: '-5xy<sup>2</sup>', adv: false, tip: 'xy² 的二次方在 y 而非 x！' },
                 { h: 'y<sup>2</sup>x', adv: true, tip: 'y²x 即 xy²，與 x²y 指數位置不同！' },
                 { h: '2x<sup>2</sup>', adv: false, tip: '缺少了 y，與 x²y 非同類項' },
                 { h: '3xy', adv: false, tip: 'x 只有一次方，與 x²y 非同類項' },
-                { h: 'x<sup>2</sup>y<sup>2</sup>', adv: true, tip: 'y 次方為 2，與 x²y¹ 非同類項' }
+                { h: 'x<sup>2</sup>y<sup>2</sup>', adv: true, tip: 'y 次方為 2，與 x²y¹ 非同類項' },
+                { h: 'x<sup>3</sup>y', adv: true, tip: 'x 次方為 3，與 x²y 非同類項' }
               ],
               ultimates: [
                 { q: '3x²y - 5yx² = ?', opts: ['-2x²y', '-2xy²', '2x²y'], ans: 0 },
-                { q: '-2x²y + 6x²y = ?', opts: ['4x⁴y²', '4x²y', '-8x²y'], ans: 1 }
+                { q: '-2x²y + 6x²y = ?', opts: ['4x⁴y²', '4x²y', '-8x²y'], ans: 1 },
+                { q: '4yx² - 4x²y = ?', opts: ['0', '8x²y', 'x²y'], ans: 0 }
               ]
             },
             {
-              tier: 3, targets: ['-5', '12 (常數項)'],
+              tier: 3, targets: ['-3xy<sup>2</sup>', '4xy<sup>2</sup>'],
+              likes: [
+                { h: '7xy<sup>2</sup>', adv: false, trick: '7·x·y<sup>2</sup>', tip: 'x¹ 與 y² 次方完全相同，屬同類項' },
+                { h: '-xy<sup>2</sup>', adv: false, trick: '-(xy<sup>2</sup>)', tip: '同為 x¹y² 項，屬同類項' },
+                { h: '5y<sup>2</sup>x', adv: true, trick: '5·y<sup>2</sup>·x', tip: '交換次序 y²x = xy²，屬同類項！' },
+                { h: '-2y<sup>2</sup>x', adv: true, trick: '-(2y<sup>2</sup>x)', tip: '-2y²x = -2xy²，屬同類項！' },
+                { h: '9xy<sup>2</sup>', adv: false, trick: '3(3xy<sup>2</sup>)', tip: '同為 xy² 項，屬同類項' }
+              ],
+              distractors: [
+                { h: '3x<sup>2</sup>y', adv: false, tip: '小心！x²y 是 x 二次方，與 xy² 不同！' },
+                { h: 'yx<sup>2</sup>', adv: true, tip: 'yx² 即 x²y，與 xy² 指數位置不同！' },
+                { h: '4y<sup>2</sup>', adv: false, tip: '缺少了變數 x，非同類項' },
+                { h: '-2xy', adv: false, tip: 'y 只有一次方，與 xy² 非同類項' },
+                { h: 'x<sup>2</sup>y<sup>2</sup>', adv: true, tip: 'x 次方為 2，與 x¹y² 非同類項' }
+              ],
+              ultimates: [
+                { q: '-3xy² + 8y²x = ?', opts: ['5xy²', '5x²y', '-11xy²'], ans: 0 },
+                { q: '2xy² - 7xy² = ?', opts: ['5xy²', '-5xy²', '-5x²y⁴'], ans: 1 }
+              ]
+            },
+            {
+              tier: 3, targets: ['-5', '12 (常數項)', '-9 (常數項)'],
               likes: [
                 { h: '8', adv: false, trick: '2<sup>3</sup>', tip: '所有不含變數的常數項彼此皆為同類項！' },
                 { h: '-3', adv: false, trick: '-(+3)', tip: '-3 與常數項屬同類項' },
+                { h: '25', adv: false, trick: '5<sup>2</sup>', tip: '純數字常數項彼此皆為同類項' },
+                { h: '-16', adv: false, trick: '-4<sup>2</sup>', tip: '純數字 -16 屬常數同類項' },
+                { h: '0', adv: false, trick: '4-4', tip: '0 亦為常數項' },
                 { h: '0.5', adv: true, trick: '1/2', tip: '小數或分數常數亦屬常數同類項' },
+                { h: '-3/4', adv: true, trick: '-0.75', tip: '負分數常數亦屬常數同類項' },
                 { h: '-(-9)', adv: true, trick: '(-3)<sup>2</sup>', tip: '化簡後為純數字 9，屬常數同類項' }
               ],
               distractors: [
                 { h: '5x', adv: false, tip: '含有變數 x，不是常數項' },
                 { h: '-y', adv: false, tip: '含有變數 y，不是常數項' },
-                { h: 'x<sup>2</sup>', adv: false, tip: '含有變數 x²，不是常數項' }
+                { h: 'x<sup>2</sup>', adv: false, tip: '含有變數 x²，不是常數項' },
+                { h: '-12a', adv: false, tip: '含有變數 a，不是常數項' },
+                { h: '5+x', adv: true, tip: '含有變數項 x，並非純常數項' },
+                { h: '1/x', adv: true, tip: '含有變數 x，並非純常數項' }
               ],
               ultimates: [
-                { q: '-7 - (-12) = ?', opts: ['-19', '5', '-5'], ans: 1 }
+                { q: '-7 - (-12) = ?', opts: ['-19', '5', '-5'], ans: 1 },
+                { q: '-14 + 6 - 3 = ?', opts: ['-11', '-5', '11'], ans: 0 }
               ]
             }
           ]
@@ -1571,68 +1694,132 @@
           ruleExNo: '避 -3² / 0 ✖',
           families: [
             {
-              tier: 1, targets: ['結果為 正數 (+)'],
+              tier: 1, targets: ['結果為 正數 (+)', '大於 0 的數 (+)'],
               likes: [
-                { h: '-(-5)', adv: false, trick: '-(-8)', tip: '負負得正：-(-5) = +5（正數）' },
-                { h: '(-2)×(-3)', adv: false, trick: '(-4)×(-2)', tip: '負負得正：(-2)×(-3) = +6（正數）' },
-                { h: '(-3)<sup>2</sup>', adv: false, trick: '(-4)<sup>2</sup>', tip: '(-3)² = (-3)×(-3) = +9（正數）' },
-                { h: '(-12)÷(-4)', adv: false, trick: '(-15)÷(-3)', tip: '同號相除得正：+3（正數）' },
-                { h: '7 - (-2)', adv: false, trick: '3 - (-6)', tip: '減負數即加正數：7+2 = +9（正數）' },
+                { h: '-(-5)', adv: false, trick: '-(-11)', tip: '負負得正：-(-5) = +5（正數）' },
+                { h: '-(-14)', adv: false, trick: '-(-20)', tip: '負負得正：+14（正數）' },
+                { h: '(-2)×(-3)', adv: false, trick: '(-4)×(-6)', tip: '負負得正：(-2)×(-3) = +6（正數）' },
+                { h: '(-5)×(-4)', adv: false, trick: '(-7)×(-2)', tip: '同號相乘得正：+20（正數）' },
+                { h: '(-3)<sup>2</sup>', adv: false, trick: '(-6)<sup>2</sup>', tip: '(-3)² = (-3)×(-3) = +9（正數）' },
+                { h: '(-5)<sup>2</sup>', adv: false, trick: '(-7)<sup>2</sup>', tip: '整個負數平方必為正數：+25' },
+                { h: '(-12)÷(-4)', adv: false, trick: '(-18)÷(-3)', tip: '同號相除得正：+3（正數）' },
+                { h: '(-24)÷(-6)', adv: false, trick: '(-30)÷(-5)', tip: '同號相除得正：+4（正數）' },
+                { h: '7 - (-2)', adv: false, trick: '4 - (-9)', tip: '減負數即加正數：7+2 = +9（正數）' },
+                { h: '-3 + 8', adv: false, trick: '-5 + 12', tip: '正數絕對值較大：-3+8 = +5（正數）' },
+                { h: '-4 - (-10)', adv: true, trick: '-6 - (-15)', tip: '-4 + 10 = +6（正數）' },
                 { h: '(-1)<sup>4</sup>', adv: true, trick: '(-2)<sup>4</sup>', tip: '負數的偶數次方必為正數！' },
-                { h: '-(-3)×2', adv: true, trick: '-(-4)÷2', tip: '-(-3)=+3，再乘 2 得 +6（正數）' }
+                { h: '(-1)<sup>6</sup>', adv: true, trick: '(-3)<sup>4</sup>', tip: '負數的偶數次方 = +1（正數）' },
+                { h: '-(-3)×2', adv: true, trick: '-(-8)÷2', tip: '-(-3)=+3，再乘 2 得 +6（正數）' },
+                { h: '(-2)<sup>3</sup>×(-1)', adv: true, trick: '-2<sup>3</sup>×(-1)', tip: '(-8)×(-1) = +8（正數）' }
               ],
               distractors: [
                 { h: '-3<sup>2</sup>', adv: false, tip: '小心！-3² 沒有括號，先算平方再加負號 = -9（負數）' },
+                { h: '-5<sup>2</sup>', adv: false, tip: '無括號 -5² = -25（負數）！' },
                 { h: '+(-4)', adv: false, tip: '正負得負：+(-4) = -4（負數）' },
+                { h: '-(+9)', adv: false, tip: '負正得負：-9（負數）' },
                 { h: '(-2)<sup>3</sup>', adv: false, tip: '負數的奇數次方 (-2)³ = -8（負數）' },
+                { h: '(-1)<sup>5</sup>', adv: false, tip: '負數的奇數次方 (-1)⁵ = -1（負數）' },
                 { h: '0 ÷ (-5)', adv: false, tip: '0 既不是正數也不是負數！' },
+                { h: '(-7) + 7', adv: false, tip: '-7 + 7 = 0（零不是正數）' },
+                { h: '3 - 8', adv: false, tip: '小減大 3 - 8 = -5（負數）' },
+                { h: '(-15)÷3', adv: false, tip: '異號相除得負：-5（負數）' },
                 { h: '-(-2)<sup>2</sup>', adv: true, tip: '先算 (-2)²=4，外層還有負號變 -4（負數）！' },
+                { h: '-(-4)<sup>2</sup>', adv: true, tip: '先算 (-4)²=16，外層負號變 -16（負數）！' },
                 { h: '(-6)÷2', adv: false, tip: '異號相除得負：-3（負數）' }
               ],
               ultimates: [
                 { q: '(-3)² - (-5) = ?', opts: ['14', '-4', '4'], ans: 0 },
-                { q: '(-4)×(-3) - 15 = ?', opts: ['3', '-3', '-27'], ans: 1 }
+                { q: '(-4)×(-3) - 15 = ?', opts: ['3', '-3', '-27'], ans: 1 },
+                { q: '-5² + 30 = ?', opts: ['55', '5', '-5'], ans: 1 },
+                { q: '(-18)÷(-3) - 10 = ?', opts: ['-4', '4', '-16'], ans: 0 },
+                { q: '-(-2)³ + 10 = ?', opts: ['18', '2', '-2'], ans: 0 }
               ]
             },
             {
-              tier: 1, targets: ['結果為 負數 (-)'],
+              tier: 1, targets: ['結果為 負數 (-)', '小於 0 的數 (-)'],
               likes: [
                 { h: '+(-6)', adv: false, trick: '-(+6)', tip: '正負得負：-6（負數）' },
+                { h: '-(+11)', adv: false, trick: '+(-11)', tip: '負正得負：-11（負數）' },
                 { h: '-3<sup>2</sup>', adv: false, trick: '-4<sup>2</sup>', tip: '無括號先算次方：-3² = -9（負數）！' },
+                { h: '-6<sup>2</sup>', adv: false, trick: '-2<sup>4</sup>', tip: '無括號先算次方：-36（負數）！' },
                 { h: '(-3)×4', adv: false, trick: '5×(-2)', tip: '異號相乘得負：-12（負數）' },
+                { h: '7×(-3)', adv: false, trick: '(-8)×2', tip: '正乘負得負：-21（負數）' },
+                { h: '(-20)÷5', adv: false, trick: '16÷(-4)', tip: '異號相除得負：-4（負數）' },
                 { h: '2 - 7', adv: false, trick: '-4 - 3', tip: '小減大：2 - 7 = -5（負數）' },
+                { h: '-8 + 3', adv: false, trick: '-12 + 5', tip: '-8 + 3 = -5（負數）' },
+                { h: '-2 - 6', adv: false, trick: '-5 - 9', tip: '負數再減正數：-8（負數）' },
                 { h: '(-2)<sup>3</sup>', adv: true, trick: '(-1)<sup>5</sup>', tip: '負數奇數次方仍為負數！' },
-                { h: '-(-3)<sup>2</sup>', adv: true, trick: '-(-4)<sup>2</sup>', tip: '(-3)²=9，加上外層負號 = -9（負數）！' }
+                { h: '(-3)<sup>3</sup>', adv: true, trick: '(-1)<sup>7</sup>', tip: '(-3)³ = -27（負數）！' },
+                { h: '-(-3)<sup>2</sup>', adv: true, trick: '-(-5)<sup>2</sup>', tip: '(-3)²=9，加上外層負號 = -9（負數）！' },
+                { h: '(-2)×(-3)×(-1)', adv: true, trick: '(-1)<sup>3</sup>×4', tip: '三個負數相乘結果為負數！' }
               ],
               distractors: [
                 { h: '(-3)<sup>2</sup>', adv: false, tip: '整個 (-3) 平方 = +9（正數），不是負數！' },
+                { h: '(-4)<sup>2</sup>', adv: false, tip: '(-4)² = +16（正數），不是負數！' },
                 { h: '-(-7)', adv: false, tip: '負負得正 = +7（正數）' },
+                { h: '-(-12)', adv: false, tip: '負負得正 = +12（正數）' },
                 { h: '(-2)×(-5)', adv: false, tip: '負乘負得正 = +10（正數）' },
+                { h: '(-14)÷(-2)', adv: false, tip: '負除負得正 = +7（正數）' },
+                { h: '3 - (-4)', adv: false, tip: '3 + 4 = +7（正數）' },
                 { h: '(-4) + 4', adv: false, tip: '-4 + 4 = 0（零不是負數）' },
-                { h: '0 × (-9)', adv: true, tip: '0 乘任何數皆為 0（非負數）' }
+                { h: '0 × (-9)', adv: true, tip: '0 乘任何數皆為 0（非負數）' },
+                { h: '-(-2)<sup>3</sup>', adv: true, tip: '(-2)³=-8，外層負號負負得正 = +8！' }
               ],
               ultimates: [
                 { q: '-4² + 10 = ?', opts: ['26', '-6', '6'], ans: 1 },
-                { q: '-2³ × (-1) = ?', opts: ['-8', '8', '-6'], ans: 1 }
+                { q: '-2³ × (-1) = ?', opts: ['-8', '8', '-6'], ans: 1 },
+                { q: '(-3)×4 - (-5) = ?', opts: ['-17', '-7', '7'], ans: 1 },
+                { q: '-(-3)² - 1 = ?', opts: ['8', '-10', '-8'], ans: 1 },
+                { q: '12 ÷ (-3) + 4 = ?', opts: ['0', '-8', '8'], ans: 0 }
               ]
             },
             {
               tier: 2, targets: ['結果等於 0'],
               likes: [
-                { h: '(-5) + 5', adv: false, trick: '6 + (-6)', tip: '互為相反數相加等於 0' },
+                { h: '(-5) + 5', adv: false, trick: '9 + (-9)', tip: '互為相反數相加等於 0' },
+                { h: '8 + (-8)', adv: false, trick: '-11 + 11', tip: '正負抵消等於 0' },
                 { h: '0 ÷ (-8)', adv: false, trick: '0 × (-9)', tip: '0 除以非零數等於 0' },
+                { h: '(-15) × 0', adv: false, trick: '0 ÷ 12', tip: '任何數乘以 0 皆等於 0' },
                 { h: '-4 - (-4)', adv: false, trick: '-7 - (-7)', tip: '-4 + 4 = 0' },
+                { h: '-9 - (-9)', adv: false, trick: '-12 - (-12)', tip: '-9 + 9 = 0' },
                 { h: '(-1)<sup>2</sup> - 1', adv: true, trick: '(-2)<sup>2</sup> - 4', tip: '1 - 1 = 0' },
-                { h: '3<sup>2</sup> - 9', adv: false, trick: '(-3)<sup>2</sup> - 9', tip: '9 - 9 = 0' }
+                { h: '(-3)<sup>2</sup> - 9', adv: true, trick: '4<sup>2</sup> - 16', tip: '9 - 9 = 0' },
+                { h: '(-1)<sup>3</sup> + 1', adv: true, trick: '-2<sup>2</sup> + 4', tip: '-1 + 1 = 0' }
               ],
               distractors: [
                 { h: '-4 - 4', adv: false, tip: '小心！-4 - 4 = -8，不等於 0！' },
+                { h: '-7 - 7', adv: false, tip: '-7 - 7 = -14，不等於 0！' },
                 { h: '(-3)<sup>2</sup> + 9', adv: true, tip: '9 + 9 = 18，不等於 0' },
+                { h: '-3<sup>2</sup> - 9', adv: true, tip: '-9 - 9 = -18，不等於 0！' },
                 { h: '-2<sup>2</sup> + 2', adv: true, tip: '-4 + 2 = -2，不等於 0' },
-                { h: '(-1) ÷ (-1)', adv: false, tip: '相同數相除等於 +1，不是 0！' }
+                { h: '(-1) ÷ (-1)', adv: false, tip: '相同數相除等於 +1，不是 0！' },
+                { h: '(-5) × (-1)', adv: false, tip: '結果是 +5，不是 0' }
               ],
               ultimates: [
-                { q: '-5 - (-5) + (-2) = ?', opts: ['-12', '-2', '2'], ans: 1 }
+                { q: '-5 - (-5) + (-2) = ?', opts: ['-12', '-2', '2'], ans: 1 },
+                { q: '-3² + (-3)² = ?', opts: ['0', '18', '-18'], ans: 0 },
+                { q: '0 ÷ (-6) - (-4) = ?', opts: ['-4', '4', '0'], ans: 1 }
+              ]
+            },
+            {
+              tier: 3, targets: ['結果為 +16 或 -16？拍 +16'],
+              likes: [
+                { h: '(-4)<sup>2</sup>', adv: false, trick: '4<sup>2</sup>', tip: '(-4)² = +16' },
+                { h: '(-2)<sup>4</sup>', adv: true, trick: '2<sup>4</sup>', tip: '(-2)⁴ = +16' },
+                { h: '(-8)×(-2)', adv: false, trick: '(-4)×(-4)', tip: '負乘負 = +16' },
+                { h: '-(-16)', adv: false, trick: '10 - (-6)', tip: '負負得正 = +16' },
+                { h: '(-32)÷(-2)', adv: true, trick: '(-48)÷(-3)', tip: '同號相除 = +16' }
+              ],
+              distractors: [
+                { h: '-4<sup>2</sup>', adv: false, tip: '-4² = -16，不是 +16！' },
+                { h: '-2<sup>4</sup>', adv: true, tip: '-2⁴ = -16，不是 +16！' },
+                { h: '-(-4)<sup>2</sup>', adv: true, tip: '-(-4)² = -16，不是 +16！' },
+                { h: '(-8)×2', adv: false, tip: '(-8)×2 = -16' },
+                { h: '(-2)<sup>3</sup>', adv: false, tip: '(-2)³ = -8' }
+              ],
+              ultimates: [
+                { q: '(-2)⁴ - (-4)² = ?', opts: ['0', '32', '-32'], ans: 0 },
+                { q: '(-4)² + (-4²) = ?', opts: ['32', '0', '-32'], ans: 1 }
               ]
             }
           ]
@@ -1650,32 +1837,87 @@
               tier: 1, targets: ['x<sup>5</sup>'],
               likes: [
                 { h: 'x<sup>2</sup>·x<sup>3</sup>', adv: false, trick: 'x·x<sup>4</sup>', tip: '同底相乘指數相加：2+3=5' },
+                { h: 'x·x<sup>4</sup>', adv: false, trick: 'x<sup>4</sup>·x', tip: 'x 即 x¹，1+4=5' },
                 { h: 'x<sup>7</sup>÷x<sup>2</sup>', adv: false, trick: 'x<sup>8</sup>÷x<sup>3</sup>', tip: '同底相除指數相減：7-2=5' },
-                { h: 'x·x<sup>4</sup>', adv: false, trick: 'x<sup>1</sup>·x<sup>4</sup>', tip: 'x 即 x¹，1+4=5' }
+                { h: 'x<sup>9</sup>÷x<sup>4</sup>', adv: false, trick: 'x<sup>10</sup>÷x<sup>5</sup>', tip: '同底相除：9-4=5' },
+                { h: 'x·x<sup>2</sup>·x<sup>2</sup>', adv: true, trick: '(x<sup>2</sup>)<sup>2</sup>·x', tip: '1+2+2 = 5' },
+                { h: 'x<sup>5</sup>·x<sup>0</sup>', adv: true, trick: '(x<sup>5</sup>)<sup>1</sup>', tip: 'x⁰=1，x⁵·1 = x⁵' }
               ],
               distractors: [
                 { h: 'x<sup>2</sup>+x<sup>3</sup>', adv: false, tip: '不同類項相加不能合併成 x⁵！' },
                 { h: '(x<sup>2</sup>)<sup>3</sup>', adv: false, tip: '(x²)³ 指數相乘等於 x⁶，非 x⁵' },
-                { h: 'x<sup>10</sup>÷x<sup>2</sup>', adv: true, tip: '相除是指數相減 10-2=8，不是相除！' }
+                { h: 'x<sup>10</sup>÷x<sup>2</sup>', adv: true, tip: '相除是指數相減 10-2=8，不是相除！' },
+                { h: '5x', adv: false, tip: '5x 是係數 5，不是五次方 x⁵' },
+                { h: 'x<sup>6</sup>-x', adv: false, tip: '加減法不能直接相減指數' },
+                { h: 'x<sup>5</sup>÷x', adv: false, tip: 'x⁵÷x¹ = x⁴，不是 x⁵' }
               ],
               ultimates: [
-                { q: 'x³ · x⁴ = ?', opts: ['x¹²', 'x⁷', '2x⁷'], ans: 1 }
+                { q: 'x³ · x⁴ = ?', opts: ['x¹²', 'x⁷', '2x⁷'], ans: 1 },
+                { q: 'x⁹ ÷ x³ = ?', opts: ['x³', 'x⁶', 'x¹²'], ans: 1 },
+                { q: 'x · x⁵ = ?', opts: ['x⁵', 'x⁶', '2x⁵'], ans: 1 }
+              ]
+            },
+            {
+              tier: 1, targets: ['a<sup>4</sup>'],
+              likes: [
+                { h: 'a<sup>2</sup>·a<sup>2</sup>', adv: false, trick: '(a<sup>2</sup>)<sup>2</sup>', tip: '2+2 = 4' },
+                { h: 'a·a<sup>3</sup>', adv: false, trick: 'a<sup>3</sup>·a', tip: '1+3 = 4' },
+                { h: 'a<sup>6</sup>÷a<sup>2</sup>', adv: false, trick: 'a<sup>7</sup>÷a<sup>3</sup>', tip: '6-2 = 4' },
+                { h: '(a<sup>2</sup>)<sup>2</sup>', adv: false, trick: 'a<sup>8</sup>÷a<sup>4</sup>', tip: '冪的乘方 2×2 = 4' },
+                { h: '(-a)<sup>4</sup>', adv: true, trick: '(-a<sup>2</sup>)<sup>2</sup>', tip: '偶數次方消去負號 = a⁴' }
+              ],
+              distractors: [
+                { h: 'a<sup>2</sup>+a<sup>2</sup>', adv: false, tip: 'a²+a² = 2a²，不是 a⁴！' },
+                { h: '4a', adv: false, tip: '4a 與 a⁴ 不同' },
+                { h: 'a<sup>8</sup>÷a<sup>2</sup>', adv: true, tip: 'a⁸÷a² = a⁶，指數相減而非相除！' },
+                { h: '-a<sup>4</sup>', adv: true, tip: '-a⁴ 帶有負號，不等於 +a⁴' },
+                { h: '(a<sup>2</sup>)<sup>3</sup>', adv: false, tip: '(a²)³ = a⁶' }
+              ],
+              ultimates: [
+                { q: 'a² + a² = ?', opts: ['a⁴', '2a²', '2a⁴'], ans: 1 },
+                { q: 'a⁸ ÷ a² = ?', opts: ['a⁴', 'a⁶', 'a¹⁰'], ans: 1 }
               ]
             },
             {
               tier: 2, targets: ['x<sup>6</sup>'],
               likes: [
                 { h: '(x<sup>2</sup>)<sup>3</sup>', adv: false, trick: '(x<sup>3</sup>)<sup>2</sup>', tip: '冪的乘方指數相乘：2×3=6' },
-                { h: 'x<sup>2</sup>·x<sup>4</sup>', adv: false, trick: 'x<sup>3</sup>·x<sup>3</sup>', tip: '同底相乘：2+4=6' },
-                { h: 'x<sup>9</sup>÷x<sup>3</sup>', adv: true, trick: 'x<sup>10</sup>÷x<sup>4</sup>', tip: '同底相除：9-3=6' }
+                { h: '(x<sup>3</sup>)<sup>2</sup>', adv: false, trick: '(-x<sup>3</sup>)<sup>2</sup>', tip: '3×2 = 6' },
+                { h: 'x<sup>2</sup>·x<sup>4</sup>', adv: false, trick: 'x·x<sup>5</sup>', tip: '同底相乘：2+4=6' },
+                { h: 'x<sup>3</sup>·x<sup>3</sup>', adv: false, trick: 'x<sup>2</sup>·x<sup>2</sup>·x<sup>2</sup>', tip: '同底相乘：3+3=6' },
+                { h: 'x<sup>9</sup>÷x<sup>3</sup>', adv: true, trick: 'x<sup>10</sup>÷x<sup>4</sup>', tip: '同底相除：9-3=6' },
+                { h: '(-x<sup>2</sup>)<sup>3</sup>×(-1)', adv: true, trick: '(-x)<sup>6</sup>', tip: '偶數次方或負負得正 = x⁶' }
               ],
               distractors: [
                 { h: 'x<sup>2</sup>·x<sup>3</sup>', adv: false, tip: 'x²·x³ 指數相加是 x⁵，不是 x⁶！' },
                 { h: '(x<sup>3</sup>)<sup>3</sup>', adv: false, tip: '(x³)³ = x⁹，不是 x⁶' },
-                { h: 'x<sup>12</sup>÷x<sup>2</sup>', adv: true, tip: 'x¹²÷x² = x¹⁰，指數是相減而非相除！' }
+                { h: 'x<sup>12</sup>÷x<sup>2</sup>', adv: true, tip: 'x¹²÷x² = x¹⁰，指數是相減而非相除！' },
+                { h: 'x<sup>3</sup>+x<sup>3</sup>', adv: false, tip: 'x³+x³ = 2x³，不是 x⁶！' },
+                { h: '(2x<sup>3</sup>)<sup>2</sup>', adv: true, tip: '係數 2²=4，結果為 4x⁶ 而非 x⁶' }
               ],
               ultimates: [
-                { q: '(2x²)³ = ?', opts: ['6x⁶', '8x⁶', '8x⁵'], ans: 1 }
+                { q: '(2x²)³ = ?', opts: ['6x⁶', '8x⁶', '8x⁵'], ans: 1 },
+                { q: '(x⁴)² ÷ x² = ?', opts: ['x⁶', 'x⁴', 'x³'], ans: 0 },
+                { q: '(-3x³)² = ?', opts: ['-9x⁶', '9x⁶', '6x⁵'], ans: 1 }
+              ]
+            },
+            {
+              tier: 2, targets: ['4x<sup>2</sup>'],
+              likes: [
+                { h: '(2x)<sup>2</sup>', adv: false, trick: '(-2x)<sup>2</sup>', tip: '(2x)² = 2²·x² = 4x²' },
+                { h: '(-2x)<sup>2</sup>', adv: true, trick: '2x·2x', tip: '(-2)²·x² = 4x²' },
+                { h: '2x·2x', adv: false, trick: '4x·x', tip: '係數相乘 2×2=4，x·x=x²' },
+                { h: '8x<sup>3</sup>÷2x', adv: true, trick: '12x<sup>4</sup>÷3x<sup>2</sup>', tip: '8÷2=4，x³÷x¹=x²' }
+              ],
+              distractors: [
+                { h: '2x<sup>2</sup>', adv: false, tip: '缺少括號，係數未平方，只是 2x²' },
+                { h: '-4x<sup>2</sup>', adv: false, tip: '正負號相反' },
+                { h: '(4x)<sup>2</sup>', adv: false, tip: '(4x)² = 16x²，不是 4x²' },
+                { h: '2x+2x', adv: false, tip: '2x+2x = 4x（一次項），不是 4x²！' }
+              ],
+              ultimates: [
+                { q: '(-2x)³ = ?', opts: ['-8x³', '8x³', '-6x³'], ans: 0 },
+                { q: '12x⁵ ÷ 3x = ?', opts: ['4x⁵', '4x⁴', '9x⁴'], ans: 1 }
               ]
             },
             {
@@ -1683,15 +1925,20 @@
               likes: [
                 { h: 'x<sup>0</sup>', adv: false, trick: '(3x)<sup>0</sup>', tip: '任何非零數的 0 次方皆等於 1' },
                 { h: 'x<sup>4</sup>÷x<sup>4</sup>', adv: false, trick: 'a<sup>3</sup>÷a<sup>3</sup>', tip: '相同非零項相除等於 1' },
-                { h: '(5y)<sup>0</sup>', adv: true, trick: '(-2)<sup>0</sup>', tip: '整個括號 0 次方等於 1' }
+                { h: '(5y)<sup>0</sup>', adv: true, trick: '(-7)<sup>0</sup>', tip: '整個括號 0 次方等於 1' },
+                { h: 'x<sup>2</sup>·x<sup>-2</sup>', adv: true, trick: 'a<sup>5</sup>·a<sup>-5</sup>', tip: '指數 2+(-2)=0，x⁰=1' },
+                { h: '(a<sup>3</sup>)<sup>0</sup>', adv: false, trick: '(xy)<sup>0</sup>', tip: '3×0=0，a⁰=1' }
               ],
               distractors: [
                 { h: '5x<sup>0</sup>', adv: true, tip: '小心！5x⁰ = 5×1 = 5，不等於 1！' },
                 { h: '-x<sup>0</sup>', adv: true, tip: '-x⁰ = -1，負號不在括號內！' },
-                { h: 'x<sup>1</sup>', adv: false, tip: 'x¹ = x，不等於 1' }
+                { h: 'x<sup>1</sup>', adv: false, tip: 'x¹ = x，不等於 1' },
+                { h: 'x - x', adv: false, tip: 'x - x = 0，不是 1！' },
+                { h: '2x<sup>0</sup>', adv: false, tip: '2×1 = 2，不是 1' }
               ],
               ultimates: [
-                { q: '3x⁰ + (3x)⁰ = ?', opts: ['2', '4', '6'], ans: 1 }
+                { q: '3x⁰ + (3x)⁰ = ?', opts: ['2', '4', '6'], ans: 1 },
+                { q: '5a⁰ - (-2)⁰ = ?', opts: ['4', '6', '0'], ans: 0 }
               ]
             }
           ]
@@ -1710,20 +1957,30 @@
               likes: [
                 { h: 'y = 3x - 2', adv: false, trick: 'y - 3x = -2', tip: 'm = 3 > 0，屬正斜率' },
                 { h: 'y = x + 4', adv: false, trick: 'y = 4 + x', tip: 'x 係數為 +1 > 0，屬正斜率' },
+                { h: 'y = 2x + 7', adv: false, trick: 'y = 7 + 2x', tip: 'm = 2 > 0，屬正斜率' },
                 { h: 'y = 0.5x', adv: false, trick: 'y = x ÷ 2', tip: 'm = 0.5 > 0，屬正斜率' },
+                { h: 'y = 4x', adv: false, trick: 'y ÷ 4 = x', tip: '通過原點且 m = 4 > 0，屬正斜率' },
+                { h: 'y = x - 9', adv: false, trick: 'y + 9 = x', tip: 'm = 1 > 0，屬正斜率' },
                 { h: 'x - y = 4', adv: true, trick: '2x - y = 1', tip: '移項得 y = x - 4，斜率為 +1 > 0（正斜率）' },
-                { h: 'y = 5 + 2x', adv: true, trick: '2x - y + 5 = 0', tip: 'x 係數為 +2 > 0，屬正斜率' }
+                { h: '3x - y + 2 = 0', adv: true, trick: '3x - y = -2', tip: '移項得 y = 3x + 2，m = 3 > 0' },
+                { h: 'y = 5 + 2x', adv: true, trick: '2x - 2y = -6', tip: 'x 係數為正數，屬正斜率' }
               ],
               distractors: [
                 { h: 'y = -2x + 5', adv: false, tip: 'm = -2 < 0，屬負斜率（非正斜率）' },
+                { h: 'y = -x + 3', adv: false, tip: 'm = -1 < 0，屬負斜率' },
+                { h: 'y = -4x', adv: false, tip: 'm = -4 < 0，屬負斜率' },
                 { h: 'y = 4', adv: false, tip: '水平線 y = 4 斜率為 0（非正斜率）' },
-                { h: 'x = -3', adv: false, tip: '鉛垂線 x = -3 斜率無定義（非正斜率）' },
+                { h: 'y = -2', adv: false, tip: '水平線 y = -2 斜率為 0（非正斜率）' },
+                { h: 'x = 3', adv: false, tip: '鉛垂線 x = 3 斜率無定義（非正斜率）' },
+                { h: 'x = -5', adv: false, tip: '鉛垂線斜率無定義（非正斜率）' },
                 { h: 'y = 5 - x', adv: true, tip: '小心次序！x 係數為 -1，屬負斜率' },
+                { h: 'y = 8 - 3x', adv: true, tip: '小心次序！m = -3 < 0，屬負斜率' },
                 { h: '2x + y = 1', adv: true, tip: '移項得 y = -2x + 1，斜率為 -2（負斜率）' }
               ],
               ultimates: [
                 { q: '與 y = 2x+1 平行的斜率？', opts: ['2', '-1/2', '-2'], ans: 0 },
-                { q: 'x - 2y + 6 = 0 的斜率？', opts: ['-1/2', '1/2', '2'], ans: 1 }
+                { q: 'x - 2y + 6 = 0 的斜率？', opts: ['-1/2', '1/2', '2'], ans: 1 },
+                { q: '通過 (0,0) 及 (2,6) 的斜率？', opts: ['1/3', '3', '-3'], ans: 1 }
               ]
             },
             {
@@ -1731,18 +1988,26 @@
               likes: [
                 { h: 'y = -2x + 5', adv: false, trick: 'y + 2x = 5', tip: 'm = -2 < 0，屬負斜率' },
                 { h: 'y = -x - 1', adv: false, trick: 'y = -1 - x', tip: 'm = -1 < 0，屬負斜率' },
+                { h: 'y = -3x', adv: false, trick: 'y + 3x = 0', tip: 'm = -3 < 0，屬負斜率' },
+                { h: 'y = -0.5x + 2', adv: false, trick: 'y = 2 - x/2', tip: 'm = -0.5 < 0，屬負斜率' },
                 { h: 'y = 5 - x', adv: false, trick: 'y = 8 - 3x', tip: 'x 係數為負數，屬負斜率！' },
-                { h: '2x + y = 1', adv: true, trick: '3x + y - 4 = 0', tip: '移項得 y = -2x + 1，斜率為 -2 < 0' }
+                { h: 'y = 1 - 4x', adv: false, trick: '4x + y = 1', tip: 'm = -4 < 0，屬負斜率' },
+                { h: '2x + y = 1', adv: true, trick: '3x + y - 4 = 0', tip: '移項得 y = -2x + 1，斜率為 -2 < 0' },
+                { h: 'x + 2y = 6', adv: true, trick: 'x + y + 5 = 0', tip: '移項得 y = -0.5x + 3，斜率為負' }
               ],
               distractors: [
                 { h: 'y = 3x - 5', adv: false, tip: '常數項 -5 是截距，斜率 m = +3 仍是正數！' },
+                { h: 'y = x - 8', adv: false, tip: '截距 -8 為負，但斜率 m = +1 是正數！' },
                 { h: 'y = -4', adv: false, tip: '水平線 y = -4 斜率等於 0，不是負斜率！' },
+                { h: 'y = 0', adv: false, tip: '水平線斜率等於 0，不是負斜率' },
                 { h: 'x = -2', adv: false, tip: '鉛垂線斜率無定義，不是負斜率' },
-                { h: 'x - y = 3', adv: true, tip: '移項得 y = x - 3，斜率為 +1（正斜率）' }
+                { h: 'x - y = 3', adv: true, tip: '移項得 y = x - 3，斜率為 +1（正斜率）' },
+                { h: '2x - y = 5', adv: true, tip: '移項得 y = 2x - 5，斜率為 +2（正斜率）' }
               ],
               ultimates: [
                 { q: '與 y = 2x+1 垂直的斜率？', opts: ['2', '-1/2', '-2'], ans: 1 },
-                { q: '2x + y - 3 = 0 的斜率？', opts: ['2', '-2', '3'], ans: 1 }
+                { q: '2x + y - 3 = 0 的斜率？', opts: ['2', '-2', '3'], ans: 1 },
+                { q: '與 y = -3x 垂直的斜率？', opts: ['1/3', '-1/3', '3'], ans: 0 }
               ]
             },
             {
@@ -1750,17 +2015,41 @@
               likes: [
                 { h: 'y = 4', adv: false, trick: 'y - 4 = 0', tip: '水平線 y = 常數，斜率為 0' },
                 { h: 'y = -3', adv: false, trick: 'y + 3 = 0', tip: '水平線 y = -3，斜率為 0' },
-                { h: 'y = 0', adv: false, trick: '2y = 6', tip: 'x 軸（y = 0）是水平線，斜率為 0' },
-                { h: '2y + 8 = 0', adv: true, trick: '3y - 9 = 0', tip: '化簡為 y = -4 水平線，斜率為 0' }
+                { h: 'y = 7', adv: false, trick: 'y - 7 = 0', tip: '水平線 y = 7，斜率為 0' },
+                { h: 'y = 0', adv: false, trick: '2y = 0', tip: 'x 軸（y = 0）是水平線，斜率為 0' },
+                { h: '2y + 8 = 0', adv: true, trick: '3y - 9 = 0', tip: '化簡為 y = -4 水平線，斜率為 0' },
+                { h: '5y = 15', adv: true, trick: '-2y = 10', tip: '化簡為 y = 常數，斜率為 0' }
               ],
               distractors: [
                 { h: 'x = 4', adv: false, tip: '小心！x = 4 是鉛垂線，斜率「無定義」而非 0！' },
+                { h: 'x = -6', adv: false, tip: '鉛垂線 x = -6 斜率無定義！' },
                 { h: 'x = 0', adv: false, tip: 'y 軸（x = 0）是鉛垂線，斜率無定義！' },
                 { h: 'y = x', adv: false, tip: 'y = x 斜率為 1，不是 0' },
+                { h: 'y = -x', adv: false, tip: 'y = -x 斜率為 -1，不是 0' },
                 { h: 'x + y = 0', adv: true, tip: 'y = -x 斜率為 -1，不是 0' }
               ],
               ultimates: [
-                { q: '通過 (2, 5) 的水平線方程？', opts: ['x = 2', 'y = 5', 'y = 2x'], ans: 1 }
+                { q: '通過 (2, 5) 的水平線方程？', opts: ['x = 2', 'y = 5', 'y = 2x'], ans: 1 },
+                { q: '通過 (-3, 4) 的鉛垂線方程？', opts: ['x = -3', 'y = 4', 'y = -3x'], ans: 0 }
+              ]
+            },
+            {
+              tier: 3, targets: ['斜率 = 2 的直線'],
+              likes: [
+                { h: 'y = 2x - 5', adv: false, trick: 'y - 2x = -5', tip: 'm = 2' },
+                { h: 'y = 2x + 3', adv: false, trick: 'y = 3 + 2x', tip: 'm = 2' },
+                { h: 'y = 2x', adv: false, trick: 'y ÷ 2 = x', tip: 'm = 2' },
+                { h: '2x - y + 1 = 0', adv: true, trick: '4x - 2y = 6', tip: '移項得 y = 2x + 1，m = 2' },
+                { h: '2y = 4x - 8', adv: true, trick: '3y = 6x + 3', tip: '兩邊除以係數後 m = 2' }
+              ],
+              distractors: [
+                { h: 'y = -2x + 1', adv: false, tip: '斜率是 -2 而非 +2' },
+                { h: 'y = x + 2', adv: false, tip: '+2 是 y 軸截距，斜率其實是 1！' },
+                { h: 'y = 2', adv: false, tip: 'y = 2 斜率為 0，不是 2！' },
+                { h: '2x + y = 4', adv: true, tip: '移項得 y = -2x + 4，斜率為 -2！' }
+              ],
+              ultimates: [
+                { q: '與 4x - 2y + 5 = 0 平行的斜率？', opts: ['-2', '2', '1/2'], ans: 1 }
               ]
             }
           ]
@@ -1779,44 +2068,104 @@
               likes: [
                 { h: 'x - 3 = 0', adv: false, trick: '2x = 6', tip: 'x - 3 = 0 移項得 x = 3' },
                 { h: '2x = 6', adv: false, trick: '3x - 9 = 0', tip: '6 ÷ 2 = 3' },
-                { h: '5 - x = 2', adv: true, trick: '10 - 2x = 4', tip: '5 - 2 = x ⇒ x = 3' }
+                { h: 'x + 4 = 7', adv: false, trick: 'x - 1 = 2', tip: '7 - 4 = 3' },
+                { h: '4x = 12', adv: false, trick: '5x = 15', tip: '12 ÷ 4 = 3' },
+                { h: '2x + 1 = 7', adv: false, trick: '3x - 2 = 7', tip: '2x = 6 ⇒ x = 3' },
+                { h: '5 - x = 2', adv: true, trick: '10 - 2x = 4', tip: '5 - 2 = x ⇒ x = 3' },
+                { h: 'x/3 = 1', adv: true, trick: '2x/3 = 2', tip: '兩邊乘 3 得 x = 3' }
               ],
               distractors: [
                 { h: 'x + 3 = 0', adv: false, tip: 'x + 3 = 0 的解是 x = -3，注意移項變號！' },
-                { h: '2x = -6', adv: false, tip: '解為 x = -3，非 +3' }
+                { h: '2x = -6', adv: false, tip: '解為 x = -3，非 +3' },
+                { h: '3x = 6', adv: false, tip: '6 ÷ 3 = 2，不是 3！' },
+                { h: 'x - 4 = 7', adv: false, tip: '解為 x = 11，不是 3' },
+                { h: '2x - 1 = 7', adv: true, tip: '2x = 8 ⇒ x = 4，不是 3' },
+                { h: 'x - 5 = 2', adv: false, tip: '解為 x = 7，不是 3' }
               ],
               ultimates: [
-                { q: '解方程：3x - 5 = 4', opts: ['x = 3', 'x = -1/3', 'x = 1'], ans: 0 }
+                { q: '解方程：3x - 5 = 4', opts: ['x = 3', 'x = -1/3', 'x = 1'], ans: 0 },
+                { q: '解方程：2(x + 1) = 8', opts: ['x = 3', 'x = 3.5', 'x = 4'], ans: 0 }
               ]
             },
             {
-              tier: 2, targets: ['解為 x = -2'],
+              tier: 1, targets: ['解為 x = -2'],
               likes: [
                 { h: 'x + 2 = 0', adv: false, trick: '2x + 4 = 0', tip: '移項變號得 x = -2' },
                 { h: '2x + 4 = 0', adv: false, trick: '3x + 6 = 0', tip: '2x = -4 ⇒ x = -2' },
+                { h: '-3x = 6', adv: false, trick: '-4x = 8', tip: '6 ÷ (-3) = -2' },
+                { h: 'x + 5 = 3', adv: false, trick: 'x + 7 = 5', tip: '3 - 5 = -2' },
+                { h: '2x - 1 = -5', adv: true, trick: '3x + 10 = 4', tip: '2x = -4 ⇒ x = -2' },
                 { h: '1 - x = 3', adv: true, trick: '-x = 2', tip: '-x = 2 ⇒ x = -2' }
               ],
               distractors: [
                 { h: 'x - 2 = 0', adv: false, tip: 'x - 2 = 0 解為 +2，非 -2' },
-                { h: '2x - 4 = 0', adv: false, tip: '解為 x = +2，注意正負號' }
+                { h: '2x - 4 = 0', adv: false, tip: '解為 x = +2，注意正負號' },
+                { h: '-3x = -6', adv: false, tip: '負除負得 +2，非 -2！' },
+                { h: 'x - 5 = -3', adv: true, tip: '-3 + 5 = +2，非 -2' },
+                { h: '2x + 1 = 5', adv: false, tip: '解為 x = +2' }
               ],
               ultimates: [
-                { q: '解方程：4 - 2x = 8', opts: ['x = 2', 'x = -2', 'x = -6'], ans: 1 }
+                { q: '解方程：4 - 2x = 8', opts: ['x = 2', 'x = -2', 'x = -6'], ans: 1 },
+                { q: '解方程：5x + 12 = 2', opts: ['x = 2', 'x = -2', 'x = -14/5'], ans: 1 }
               ]
             },
             {
-              tier: 3, targets: ['含因式 (x-3)'],
+              tier: 2, targets: ['解為 x = 4'],
+              likes: [
+                { h: 'x - 4 = 0', adv: false, trick: '2x = 8', tip: '移項得 x = 4' },
+                { h: '3x = 12', adv: false, trick: '5x = 20', tip: '12 ÷ 3 = 4' },
+                { h: '2x - 3 = 5', adv: false, trick: '3x - 2 = 10', tip: '2x = 8 ⇒ x = 4' },
+                { h: 'x/2 = 2', adv: true, trick: 'x/4 = 1', tip: '兩邊乘分母得 x = 4' },
+                { h: '10 - x = 6', adv: true, trick: '12 - 2x = 4', tip: 'x = 4' }
+              ],
+              distractors: [
+                { h: 'x + 4 = 0', adv: false, tip: '解為 x = -4，非 +4' },
+                { h: '4x = 8', adv: false, tip: '8 ÷ 4 = 2，不是 4！' },
+                { h: 'x/2 = 8', adv: true, tip: '兩邊乘 2 得 x = 16，不是 4！' },
+                { h: '2x + 3 = 5', adv: false, tip: '2x = 2 ⇒ x = 1，不是 4' }
+              ],
+              ultimates: [
+                { q: '解方程：3(x - 2) = 6', opts: ['x = 4', 'x = 8/3', 'x = 2'], ans: 0 }
+              ]
+            },
+            {
+              tier: 3, targets: ['含因式 (x - 3)'],
               likes: [
                 { h: 'x<sup>2</sup> - 9', adv: false, trick: 'x<sup>2</sup> - 3<sup>2</sup>', tip: '平方差 x²-9 = (x-3)(x+3)' },
                 { h: '2x - 6', adv: false, trick: '3x - 9', tip: '抽公因數 2(x-3)' },
-                { h: 'x<sup>2</sup>-6x+9', adv: true, trick: '(x-3)<sup>2</sup>', tip: '完全平方 (x-3)² 含因式 (x-3)' }
+                { h: '5x - 15', adv: false, trick: '-2x + 6', tip: '抽公因數 5(x-3)' },
+                { h: 'x<sup>2</sup> - 3x', adv: false, trick: '2x<sup>2</sup> - 6x', tip: '抽公因數 x(x-3)' },
+                { h: 'x<sup>2</sup>-6x+9', adv: true, trick: '(x-3)<sup>2</sup>', tip: '完全平方 (x-3)² 含因式 (x-3)' },
+                { h: 'ax - 3a', adv: true, trick: 'xy - 3y', tip: '抽公因數 a(x-3)' }
               ],
               distractors: [
                 { h: 'x<sup>2</sup> + 9', adv: false, tip: '平方和 x²+9 在實數不能因式分解！' },
+                { h: '2x + 6', adv: false, tip: '分解為 2(x+3)，不含 (x-3)' },
+                { h: 'x<sup>2</sup> + 3x', adv: false, tip: '分解為 x(x+3)，不含 (x-3)' },
+                { h: 'x<sup>2</sup> - 6', adv: false, tip: '6 不是 3 的平方，不含整係數 (x-3)！' },
                 { h: 'x<sup>2</sup>+6x+9', adv: true, tip: '分解為 (x+3)²，不含 (x-3)' }
               ],
               ultimates: [
-                { q: '因式分解 x² - 16 = ?', opts: ['(x-4)²', '(x-4)(x+4)', '(x-8)(x+2)'], ans: 1 }
+                { q: '因式分解 x² - 16 = ?', opts: ['(x-4)²', '(x-4)(x+4)', '(x-8)(x+2)'], ans: 1 },
+                { q: '因式分解 3x² - 12 = ?', opts: ['3(x-2)(x+2)', '3(x-4)(x+4)', '3(x-2)²'], ans: 0 }
+              ]
+            },
+            {
+              tier: 3, targets: ['含因式 (x + 2)'],
+              likes: [
+                { h: 'x<sup>2</sup> - 4', adv: false, trick: 'x<sup>2</sup> - 2<sup>2</sup>', tip: '平方差 x²-4 = (x-2)(x+2)，含 (x+2)！' },
+                { h: '3x + 6', adv: false, trick: '4x + 8', tip: '抽公因數 3(x+2)' },
+                { h: 'x<sup>2</sup> + 2x', adv: false, trick: '2x<sup>2</sup> + 4x', tip: '抽公因數 x(x+2)' },
+                { h: 'x<sup>2</sup>+4x+4', adv: true, trick: '(x+2)<sup>2</sup>', tip: '完全平方 (x+2)² 含因式 (x+2)' }
+              ],
+              distractors: [
+                { h: 'x<sup>2</sup> + 4', adv: false, tip: '平方和 x²+4 不能因式分解為 (x+2)！' },
+                { h: '3x - 6', adv: false, tip: '分解為 3(x-2)，不含 (x+2)' },
+                { h: 'x<sup>2</sup>-4x+4', adv: true, tip: '分解為 (x-2)²，不含 (x+2)' },
+                { h: 'x<sup>2</sup> - 2', adv: false, tip: '不含整係數因式 (x+2)' }
+              ],
+              ultimates: [
+                { q: '因式分解 x² - 25 = ?', opts: ['(x-5)(x+5)', '(x+5)²', '(x-5)²'], ans: 0 }
               ]
             }
           ]
@@ -1831,6 +2180,8 @@
         '晦明風雨 努力前程',
         '良機莫辜負',
         '愛東華 愛母校',
+        '他日成材 服務社會報恩厚',
+        '愛東華 愛母校',
         '他日成材 服務社會報恩厚'
       ];
 
@@ -1839,15 +2190,17 @@
       }
 
       /* =====================================================================
-         3. VERIFIED SHEET-MUSIC SEQUENCER
+         3. VERIFIED CHORUS-FOCUSED SHEET-MUSIC SEQUENCER
+         Every track jumps straight into its iconic CHORUS / MAIN HOOK!
          Curated Tracklist:
-         - ✨ Golden (KPop Demon Hunters - HUNTR/X) [G Major / E Minor, 123 BPM]
-         - 🫧 Soda Pop (KPop Demon Hunters - Saja Boys) [C Major / A Minor, 126 BPM]
-         - 🎤 Bling-Bang-Bang-Born (Creepy Nuts) [A Minor / E Major, 132 BPM]
-         - 🤖 殘酷天使 (EVA 主題曲)
-         - 🕹️ 俄羅斯方塊 Korobeiniki
-         - 🏀 男兒當入樽 (好想大聲說愛你)
-         - 🔔 多啦A夢 (ドラえもんのうた)
+         - 🍄 超級瑪利歐 Super Mario Bros. (Main Overworld Hook)
+         - ✨ Golden (KPop Demon Hunters - HUNTR/X Chorus)
+         - 🌸 千本櫻 Senbonzakura (初音未來 副歌サビ)
+         - 🌃 夜に駆ける Racing into the Night (YOASOBI 副歌サビ)
+         - 🤖 殘酷天使的行動綱領 (EVA 副歌サビ)
+         - 🕹️ 俄羅斯方塊 Korobeiniki (Main Hook)
+         - 🏀 男兒當入樽 (好想大聲說愛你 副歌サビ)
+         - 🔔 多啦A夢 (ドラえもんのうた 副歌サビ「そらをじゆうに…」)
          ===================================================================== */
       const NOTE_FREQ = {
         R: 0,
@@ -1858,87 +2211,109 @@
       };
 
       const CHORD_VOICES = {
-        C2: ['E3', 'G3', 'C4'], D2: ['FS3', 'A3', 'D4'], E2: ['G3', 'B3', 'E4'], F2: ['A3', 'C4', 'F4'],
-        FS2: ['A3', 'CS4', 'FS4'], G2: ['B3', 'D4', 'G4'], GS2: ['B3', 'E4', 'GS4'], A2: ['C4', 'E4', 'A4'],
-        BB2: ['D4', 'F4', 'BB4'], B2: ['D4', 'FS4', 'B4'],
+        C2: ['E3', 'G3', 'C4'], D2: ['F3', 'A3', 'D4'], E2: ['G3', 'C4', 'E4'], F2: ['A3', 'C4', 'F4'],
+        FS2: ['A3', 'CS4', 'FS4'], G2: ['B3', 'D4', 'G4'], GS2: ['B3', 'E4', 'GS4'], A2: ['C4', 'F4', 'A4'],
+        BB2: ['D4', 'F4', 'BB4'], B2: ['D4', 'G4', 'B4'],
         C3: ['E3', 'G3', 'C4'], CS3: ['E3', 'A3', 'CS4'], D3: ['F3', 'A3', 'D4'], E3: ['GS3', 'B3', 'E4'],
         F3: ['A3', 'C4', 'F4'], FS3: ['A3', 'CS4', 'FS4'], G3: ['B3', 'D4', 'G4'], A3: ['C4', 'E4', 'A4'], BB3: ['D4', 'F4', 'BB4']
       };
 
       const SONGS = {
+        mario: {
+          label: '🍄 超級瑪利歐 Super Mario',
+          midiPatch: 'epiano',
+          previewBpm: 132,
+          melody: [
+            // Koji Kondo Overworld Intro + Main Chorus Hook (E5 E5 R E5 R C5 E5 R | G5 - - - G4 - - -):
+            'E5', 'E5', 'R',  'E5', 'R',  'C5', 'E5', null,  'G5', null, null, 'R',  'G4', null, null, 'R',
+            // Main Chorus A1: C5 . . G4 . . E4 . | . A4 . B4 . BB4 A4 . | G4 E5 G5 A5 . F5 G5 | R E5 . C5 D5 B4 . R
+            'C5', null, 'R',  'G4', null, 'R',  'E4', null,  'R',  'A4', 'R',  'B4', 'R',  'BB4','A4', null,
+            'G4', 'E5', 'G5', 'A5', null, 'F5', 'G5', 'R',   'E5', null, 'C5', 'D5', 'B4', null, null, 'R',
+            // Repeat Main Chorus A2:
+            'C5', null, 'R',  'G4', null, 'R',  'E4', null,  'R',  'A4', 'R',  'B4', 'R',  'BB4','A4', null,
+            'G4', 'E5', 'G5', 'A5', null, 'F5', 'G5', 'R',   'E5', null, 'C5', 'D5', 'B4', null, null, 'R'
+          ],
+          bass: [
+            'D3', 'D3', 'R',  'D3', 'R',  'D3', 'D3', null,  'G2', null, 'D3', 'R',  'G2', null, null, 'R',
+            'G3', null, 'R',  'E3', null, 'R',  'C3', null,  'R',  'F3', 'R',  'G3', 'R',  'FS3','F3', null,
+            'E3', 'C3', 'E3', 'F3', null, 'D3', 'E3', 'R',   'C3', null, 'A2', 'B2', 'G2', null, null, 'R',
+            'G3', null, 'R',  'E3', null, 'R',  'C3', null,  'R',  'F3', 'R',  'G3', 'R',  'FS3','F3', null,
+            'E3', 'C3', 'E3', 'F3', null, 'D3', 'E3', 'R',   'C3', null, 'G2', 'G2', 'C3', null, null, 'R'
+          ]
+        },
         golden: {
-          label: '✨ Golden (KPop Demon Hunters)',
+          label: '✨ Golden (副歌 Chorus)',
           midiPatch: 'synthbrass',
           previewBpm: 123,
           melody: [
-            // Verified HUNTR/X "Golden" Chorus & Hook (Key of G / Em, 123 BPM, IV-V-I-vi = C - D - G - Em):
-            // Intro/Pre-chorus hook: E4 G4 C5 B4 | D4 G4 E5 D5 | F#4 A4 D5 C5 B4 | G4 A4 B4 B4
-            'E4', 'G4', 'C5', null, 'B4', null, 'D4', 'G4',  'E5', null, 'D5', null, 'FS4','A4', 'D5', 'C5',
-            'B4', null, 'G4', 'A4', 'B4', null, 'B4', null,  'G4', 'G4', 'A4', 'D5', 'G4', 'FS4','E4', null,
-            // Chorus ("We're goin' up, up, up, it's our moment... gonna be Golden!"):
-            // B4 B4 E5 E5 E5 | B4 D5 D5 A4 | D5 D5 D5 C5 C5 B4 | A4 B4 G4 -
+            // Starts DIRECTLY at HUNTR/X "Golden" Chorus ("We're goin' up, up, up, it's our moment... gonna be Golden!"):
             'B4', 'B4', 'E5', null, 'E5', 'E5', 'B4', 'D5',  'D5', null, 'A4', null, 'R',  'B4', 'C5', 'D5',
-            'D5', 'D5', 'C5', 'C5', 'B4', null, 'A4', 'B4',  'G4', null, null, null, 'R',  null, 'R',  'R'
+            'D5', 'D5', 'C5', 'C5', 'B4', null, 'A4', 'B4',  'G4', null, null, 'R',  'E4', 'G4', 'A4', 'B4',
+            // Second soaring Chorus phrase ("Gonna be, gonna be Golden! Oh up, up, up with our voices..."):
+            'B4', 'B4', 'E5', null, 'FS5','G5', 'FS5','D5',  'D5', null, 'A4', null, 'R',  'B4', 'C5', 'D5',
+            'E5', 'D5', 'C5', 'B4', 'D5', null, 'B4', 'A4',  'G4', null, null, null, 'R',  null, 'R',  'R'
           ],
           bass: [
-            'C2', 'C3', 'C2', 'C3', 'D2', 'D3', 'D2', 'D3',  'G2', 'G3', 'G2', 'G3', 'E2', 'E3', 'E2', 'E3',
-            'C2', 'C3', 'D2', 'D3', 'G2', 'G3', 'B2', 'G3',  'C2', 'C3', 'D2', 'D3', 'E2', 'E3', 'E2', 'B2',
-            'C2', 'C3', 'C2', 'C3', 'D2', 'D3', 'D2', 'D3',  'G2', 'G3', 'D2', 'F3', 'E2', 'E3', 'D2', 'D3',
-            'C2', 'C3', 'D2', 'D3', 'E2', 'E3', 'D2', 'D3',  'G2', 'D3', 'G3', 'D3', 'G2', null, 'D3', null
+            'C2', 'C3', 'C2', 'C3', 'D2', 'D3', 'D2', 'D3',  'G2', 'G3', 'D2', 'FS3','E2', 'E3', 'D2', 'D3',
+            'C2', 'C3', 'D2', 'D3', 'E2', 'E3', 'D2', 'D3',  'G2', 'D3', 'G3', 'D3', 'E2', 'B2', 'E3', 'G3',
+            'C2', 'C3', 'C2', 'C3', 'D2', 'D3', 'D2', 'D3',  'G2', 'G3', 'D2', 'FS3','E2', 'E3', 'D2', 'D3',
+            'C2', 'C3', 'D2', 'D3', 'E2', 'E3', 'D2', 'D3',  'G2', 'D3', 'G3', 'D3', 'G2', null, 'G2', null
           ]
         },
-        sodapop: {
-          label: '🫧 Soda Pop (熱門同類 K-Pop)',
+        senbonzakura: {
+          label: '🌸 千本櫻 (初音 副歌サビ)',
+          midiPatch: 'piano',
+          previewBpm: 134,
+          melody: [
+            // Starts DIRECTLY at Chorus (サビ): 千本桜(D5 F5 G5- G5- A5 A5-) 夜ニ紛レ(A5 C5 D5 G4 F4 A4-)
+            'D4', 'F4', 'G4', null, 'G4', null, 'A4', 'A4',  null, 'A4', 'C5', 'D5', 'G4', 'F4', 'A4', null,
+            // 君ノ声モ(D4 F4 G4- G4- A4 A4-) 届カナイヨ(A4 BB4 A4 G4 F4 F4-)
+            'D4', 'F4', 'G4', null, 'G4', null, 'A4', 'A4',  null, 'A4', 'BB4','A4', 'G4', 'F4', 'F4', null,
+            // 此処は宴(D4 F4 G4- G4- A4 A4-) 鋼の檻(A4 C5 D5 G4 F4 A4-)
+            'D4', 'F4', 'G4', null, 'G4', null, 'A4', 'A4',  null, 'A4', 'C5', 'D5', 'G4', 'F4', 'A4', null,
+            // その断頭台で見下ろして / 打ち抜いて！(D4 F4 BB4- A4- G4- F4 | G4 F4 A4 C5 D5 -)
+            'D4', 'F4', 'BB4',null, 'A4', null, 'G4', 'F4',  'G4', 'F4', 'A4', 'C5', 'D5', null, null, 'R'
+          ],
+          bass: [
+            'BB2','F3', 'C3', 'G3', 'D3', 'A3', 'D3', 'A3',  'BB2','F3', 'C3', 'G3', 'F2', 'C3', 'F3', 'A2',
+            'BB2','F3', 'C3', 'G3', 'D3', 'A3', 'A2', 'E3',  'BB2','F3', 'C3', 'G3', 'D3', 'A3', 'D3', 'A2',
+            'BB2','F3', 'C3', 'G3', 'D3', 'A3', 'D3', 'A3',  'BB2','F3', 'C3', 'G3', 'F2', 'C3', 'F3', 'A2',
+            'BB2','F3', 'C3', 'G3', 'A2', 'E3', 'D3', 'A3',  'G2', 'D3', 'A2', 'E3', 'D3', 'A2', 'D3', null
+          ]
+        },
+        yorunikakeru: {
+          label: '🌃 夜に駆ける (YOASOBI 副歌)',
           midiPatch: 'epiano',
-          previewBpm: 126,
+          previewBpm: 130,
           melody: [
-            // Verified Saja Boys "Soda Pop" (KPop Demon Hunters OST):
-            // "You're all I can think of (E5 G5 E5 D5 C5 A4) / Every drop I drink up (E5 G5 E5 D5 C5 A4)"
-            'E5', 'G5', 'E5', 'D5', 'C5', null, 'A4', null,  'E5', 'G5', 'E5', 'D5', 'C5', null, 'A4', null,
-            // "You're my soda pop (E5 E5 C5 C5 D5 -) / My little soda pop (E5 E5 E5 C5 C5 C5)"
-            'E5', null, 'E5', 'C5', 'C5', 'D5', null, 'R',   'E5', 'E5', 'E5', 'C5', 'C5', 'C5', null, 'R',
-            // "Cool me down you're so hot / Pour me up I won't stop"
-            'E5', 'G5', 'E5', 'D5', 'C5', null, 'A4', 'C5',  'E5', 'G5', 'E5', 'D5', 'C5', null, 'A4', 'G4',
-            // "You're my soda pop / My little soda pop!"
-            'E5', null, 'E5', 'C5', 'D5', 'E5', null, 'D5',  'C5', null, 'A4', 'C5', 'C5', null, null, 'R'
+            // Starts DIRECTLY at YOASOBI Chorus ("騒がしい日々に笑えない君に 思い付く限り眩しい明日を"):
+            // Transposed cleanly to F Major / D Minor (Bb -> C -> Am -> Dm):
+            // C4 D4 F4 G4 A4 G4 F4 D4 C4 D4 F4 | A4 G4 F4 G4 A4 C5 G4 F4 D4 C4 D4 -
+            'C4', 'D4', 'F4', 'G4', 'A4', 'G4', 'F4', 'D4',  'C4', 'D4', 'F4', 'A4', 'G4', 'F4', 'D4', 'C4',
+            'D4', 'F4', 'G4', 'A4', 'C5', 'A4', 'G4', 'F4',  'G4', 'A4', 'F4', 'D4', 'F4', null, 'R',  'C4',
+            // "明けない夜に落ちてゆく前に 僕の手を掴んでほら":
+            'C4', 'D4', 'F4', 'G4', 'A4', 'G4', 'F4', 'D4',  'A4', 'C5', 'D5', 'C5', 'A4', 'G4', 'F4', 'D4',
+            'F4', 'G4', 'A4', 'C5', 'D5', 'C5', 'A4', 'G4',  'F4', null, 'G4', 'F4', 'F4', null, null, 'R'
           ],
           bass: [
-            'F2', 'C3', 'F2', 'C3', 'G2', 'D3', 'G2', 'D3',  'A2', 'E3', 'A2', 'E3', 'C3', 'G3', 'C3', 'G3',
-            'F2', 'C3', 'G2', 'D3', 'E2', 'B2', 'A2', 'E3',  'F2', 'C3', 'G2', 'D3', 'C3', 'G3', 'C3', 'E3',
-            'F2', 'C3', 'F2', 'C3', 'G2', 'D3', 'G2', 'D3',  'A2', 'E3', 'A2', 'E3', 'C3', 'G3', 'C3', 'E3',
-            'F2', 'C3', 'G2', 'D3', 'E2', 'B2', 'A2', 'E3',  'F2', 'C3', 'G2', 'D3', 'C3', null, 'G2', null
-          ]
-        },
-        blingbang: {
-          label: '🎤 Bling-Bang-Bang-Born (熱門洗腦)',
-          midiPatch: 'synthbrass',
-          previewBpm: 132,
-          melody: [
-            // Verified Creepy Nuts Hook (A minor / E major):
-            // Lead-in A4 B4 C5 -> E5 C5 C5 D5 B4 | B4 B4 B4 C5 C5 A4 A4 B4
-            'A4', 'B4', 'C5', 'E5', null, 'C5', 'C5', 'D5',  'B4', null, 'B4', 'C5', 'C5', 'A4', 'A4', 'B4',
-            // Repeat hook: E5 C5 C5 D5 B4 | B4 B4 C5 C5 A4 A4 B4
-            'E5', null, 'C5', 'C5', 'D5', 'B4', null, 'B4',  'B4', 'C5', 'C5', 'A4', 'A4', 'B4', null, 'R',
-            // Third phrase: E5 C5 C5 D5 B4 | B4 C5 D5 E5 D5 C5 B4
-            'E5', null, 'C5', 'C5', 'D5', 'B4', null, 'B4',  'C5', 'C5', 'A4', 'A4', 'B4', null, 'C5', 'D5',
-            // Closing phrase: E5 D5 C5 E5 D5 C5 B4 A4!
-            'E5', 'D5', 'C5', 'E5', 'D5', 'C5', 'B4', 'A4',  'A4', null, 'E4', 'A4', 'A4', null, null, 'R'
-          ],
-          bass: [
-            'A2', 'E3', 'A2', 'E3', 'A2', 'E3', 'A2', 'E3',  'E2', 'E3', 'GS2','E3', 'A2', 'E3', 'E2', 'E3',
-            'A2', 'E3', 'A2', 'E3', 'E2', 'E3', 'GS2','E3',  'A2', 'E3', 'A2', 'E3', 'E2', 'E3', 'E2', 'GS2',
-            'A2', 'E3', 'A2', 'E3', 'E2', 'E3', 'GS2','E3',  'A2', 'E3', 'F2', 'C3', 'E2', 'B2', 'E3', 'GS3',
-            'A2', 'E3', 'F2', 'C3', 'D2', 'A2', 'E2', 'B2',  'A2', 'E3', 'E2', 'E3', 'A2', null, 'A2', null
+            'BB2','F3', 'BB2','F3', 'C3', 'G3', 'C3', 'G3',  'A2', 'E3', 'A2', 'E3', 'D3', 'A3', 'D3', 'A3',
+            'BB2','F3', 'G2', 'D3', 'C3', 'G3', 'A2', 'E3',  'BB2','F3', 'C3', 'G3', 'F2', 'C3', 'F3', 'C3',
+            'BB2','F3', 'BB2','F3', 'C3', 'G3', 'C3', 'G3',  'A2', 'E3', 'A2', 'E3', 'D3', 'A3', 'C3', 'G3',
+            'BB2','F3', 'C3', 'G3', 'A2', 'E3', 'D3', 'A3',  'G2', 'D3', 'C3', 'G3', 'F2', 'C3', 'F3', null
           ]
         },
         eva: {
-          label: '🤖 殘酷天使 (EVA 主題曲)',
+          label: '🤖 殘酷天使 (EVA 副歌サビ)',
           midiPatch: 'synthbrass',
-          previewBpm: 124,
+          previewBpm: 126,
           melody: [
+            // Chorus (サビ): 残酷な天使のテーゼ (A4 C5 D5 C5 D5 D5 D5 G5 F5 E5 D5 E5 -)
             'A4', null, 'C5', null, 'D5', null, 'C5', 'D5',  null, 'D5', 'D5', 'G5', 'F5', 'E5', 'D5', 'E5',
+            // 窓辺からやがて飛び立つ (E5 G5 A5 D5 C5 B4 B4 A4 B4 B4 C5 -)
             null, 'E5', 'G5', 'A5', null, 'D5', 'C5', 'B4',  'B4', 'A4', 'B4', 'B4', 'C5', null, null, 'R',
+            // ほとばしる熱いパトスで (A4 C5 D5 C5 D5 D5 D5 G5 F5 E5 D5 E5 -)
             'A4', null, 'C5', null, 'D5', null, 'C5', 'D5',  null, 'D5', 'D5', 'G5', 'F5', 'E5', 'D5', 'E5',
+            // 思い出を裏切るなら / 少年よ神話になれ！(E5 G5 A5 D5 C5 G5 G5 E5 G5 G5 A5 -)
             null, 'E5', 'G5', 'A5', null, 'D5', 'C5', 'G5',  'G5', 'E5', 'G5', 'G5', 'A5', null, null, 'R'
           ],
           bass: [
@@ -1949,7 +2324,7 @@
           ]
         },
         korobeiniki: {
-          label: '🕹️ 俄羅斯方塊 Korobeiniki',
+          label: '🕹️ 俄羅斯方塊 (經典主旋律)',
           midiPatch: 'epiano',
           previewBpm: 128,
           melody: [
@@ -1966,10 +2341,11 @@
           ]
         },
         slamdunk: {
-          label: '🏀 男兒當入樽 (好想大聲說愛你)',
+          label: '🏀 男兒當入樽 (副歌サビ)',
           midiPatch: 'synthbrass',
           previewBpm: 128,
           melody: [
+            // Directly at Chorus: 君が好きだと叫びたい！
             'C4', 'C4', 'D4', 'F4', 'G4', 'G4', 'A4', null,  'G4', 'G4', 'G4', 'A4', null, null, 'R',  'F4',
             'G4', 'A4', 'G4', 'G4', 'F4', 'E4', 'D4', 'D4',  'C4', null, null, 'R',  'C4', 'D4', 'F4', 'F4',
             'F4', 'D4', 'F4', 'A4', 'A4', 'G4', null, 'E4',  'F4', 'E4', 'F4', 'G4', 'A4', 'A4', null, 'R',
@@ -1983,30 +2359,99 @@
           ]
         },
         doraemon: {
-          label: '🔔 多啦A夢 (ドラえもんのうた)',
+          label: '🔔 多啦A夢 (副歌サビ)',
           midiPatch: 'epiano',
-          previewBpm: 118,
+          previewBpm: 120,
           melody: [
-            'A3', 'D4', 'D4', 'FS4','B4', 'FS4','A4', null,  'A4', 'B4', 'A4', 'FS4','G4', 'FS4','E4', null,
-            'B3', 'E4', 'E4', 'G4', 'CS5','B4', 'A4', null,  'G4', 'G4', 'FS4','B3', 'CS4','D4', 'E4', null,
-            'B4', 'B4', 'A4', 'G4', 'A4', 'B4', 'A4', null,  'E4', 'FS4','GS4','E4', 'A4', null, 'B4', 'R',
+            // Starts DIRECTLY at the famous Chorus ("そらをじゆうに とびたいな ハイ!タケコプター アンアンアン とってもだいすきドラえもん"):
+            'B4', 'B4', 'A4', 'G4', 'A4', 'B4', 'A4', null,  'E4', 'FS4','GS4','E4', 'A4', null, 'R',  'B4',
+            'R',  'E4', 'FS4','GS4','E4', 'A4', null, 'R',   'B4', null, 'A4', null, 'G4', null, 'R',  'E4',
+            'CS4','B3', 'A3', 'B3', 'A3', 'G3', 'R',  'A3',  'B3', 'FS4','E4', 'D4', null, null, 'R',  'R',
+            // Loops smoothly with second celebratory "アンアンアン とってもだいすきドラえもん!" climax:
             'B4', null, 'A4', null, 'G4', null, 'E4', 'CS4', 'B4', 'A4', 'G4', 'A4', 'FS4','E4', 'D4', null
           ],
           bass: [
-            'D2', 'A2', 'D2', 'A2', 'B2', 'FS3','B2', 'FS3', 'E2', 'B2', 'A2', 'E3', 'A2', 'E3', 'A2', 'CS3',
-            'E2', 'B2', 'A2', 'E3', 'A2', 'E3', 'D2', 'A2',  'G2', 'D3', 'E2', 'B2', 'A2', 'E3', 'A2', 'G2',
-            'G2', 'D3', 'G2', 'D3', 'FS2','CS3','B2', 'FS3', 'E2', 'B2', 'E2', 'GS2','A2', 'E3', 'A2', 'R',
+            'G2', 'D3', 'G2', 'D3', 'FS2','CS3','B2', 'FS3', 'E2', 'B2', 'E2', 'GS2','A2', 'E3', 'A2', 'E3',
+            'E2', 'B2', 'E2', 'GS2','A2', 'E3', 'A2', 'CS3', 'G2', 'D3', 'FS2','CS3','E2', 'B2', 'A2', 'E3',
+            'A2', 'E3', 'A2', 'E3', 'G2', 'D3', 'G2', 'D3',  'A2', 'E3', 'A2', 'CS3','D2', 'A2', 'D3', null,
             'G2', 'D3', 'FS2','CS3','E2', 'B2', 'A2', 'E3',  'G2', 'D3', 'A2', 'E3', 'D2', 'A2', 'D3', null
+          ]
+        },
+        twghs: {
+          label: '🏫 東華三院校歌 (鋼琴伴奏譜版)',
+          midiPatch: 'grandpiano',
+          isHymn: true,
+          previewBpm: 96,
+          melody: [
+            // Verified from eama.edu.hk《東華三院校歌 - 鋼琴伴奏譜.pdf》(4/4, Key sig 1 flat = F Major, 3-bar piano intro + pickup '海' on beat 4)
+            // & HK music educator solfege record ("s, s, l, s, d t, d | r m r r d"):
+            // Phrase 1: 海(s,=C4) | 天(s,=C4) 一(l,=D4) 片(s,=C4) 宏(d=F4) | 播(t,=E4) 仁(d=F4) 風(r=G4-) | 屬(m=A4) 校(r=G4) 遍(r=G4) 港(d=F4-) 九(G4 - | R 海/有)
+            'C4', null, 'C4', null, 'D4', null, 'C4', null,  'F4', null, null, 'E4', 'F4', null, 'G4', null,
+            'A4', null, 'G4', null, 'G4', null, 'F4', null,  'G4', null, null, null, 'R',  null, 'C4', null,
+            // Phrase 2 (Bar 5): 有(s,=C4) | 教(s,=C4) 無(l,=D4) 類(s,=C4) 作(d=F4) | 育(r=G4) 英(m=A4) 才(f=BB4) | 歷(m=A4) 史(r=G4) 最(s=C5) 悠(t,=E4) | 久(d=F4 - - 晦=A4)
+            'C4', null, 'D4', null, 'C4', null, 'F4', null,  'G4', null, null, 'A4', 'BB4',null, 'A4', null,
+            'G4', null, 'C5', null, 'A4', null, 'G4', null,  'F4', null, null, null, 'R',  null, 'A4', null,
+            // Phrase 3 (Bar 10 mf): 晦 | 明(A4) 風(G4) 雨(F4) 努(G4) | 力(A4) 前(BB4) 程(A4-) | 良(G4) 機(F4) 莫(E4) 辜(D4) | 負(15: G4 - - ff)
+            'A4', null, 'G4', null, 'F4', null, 'G4', null,  'A4', null, null, 'BB4','A4', null, 'G4', null,
+            'F4', null, 'G4', null, 'A4', null, 'F4', null,  'G4', null, null, null, 'C4', null, 'R',  null,
+            // Phrase 4 (Bar 16 ff): 愛(C5.) 東(A4) 華(F4) | 愛(D5.) 母(BB4) 校(G4) | 他(C5) 日(A4) 成(F4) 材(G4) | 服務(A4 BB4) 社會(C5 A4) 報(G4) 恩(E4) 厚(F4 -)
+            'C5', null, null, 'A4', 'F4', null, 'R',  null,  'D5', null, null, 'BB4','G4', null, 'R',  null,
+            'C5', 'A4', 'F4', 'G4', 'A4', 'BB4','C5', 'A4',  'G4', null, 'E4', null, 'F4', null, 'C4', null,
+            // Phrase 5 (Repeat Climax + rit. per Piano Score): 愛東華，愛母校，他日成材，服務社會報恩厚 (rit.)!
+            'C5', null, null, 'A4', 'F4', null, 'R',  null,  'D5', null, null, 'BB4','G4', null, 'R',  null,
+            'C5', 'A4', 'F4', 'G4', 'A4', 'BB4','C5', 'A4',  'G4', null, 'C5', null, 'F4', null, null, null
+          ],
+          bass: [
+            // Authentic F-major Piano Accompaniment Left-Hand + Chromatic B-natural (G7/C) & Eb7/Bb passing harmony from PDF!
+            'C3', null, 'F2', 'C3', 'BB2','F3', 'F2', 'C3',  'A2', 'F3', 'C3', 'G3', 'F2', 'C3', 'G2', 'D3',
+            'F2', 'C3', 'G2', 'B2', 'C3', 'G3', 'A2', 'F3',  'G2', 'D3', 'C3', 'G3', 'C2', null, 'C3', null,
+            'F2', 'C3', 'BB2','F3', 'F2', 'C3', 'A2', 'F3',  'BB2','F3', 'F2', 'C3', 'G2', 'D3', 'A2', 'F3',
+            'BB2','F3', 'A2', 'F3', 'G2', 'C3', 'C2', 'G2',  'F2', 'C3', 'A2', 'C3', 'F2', null, 'F3', null,
+            'F2', 'C3', 'C3', 'G3', 'D3', 'A3', 'BB2','F3',  'F2', 'C3', 'G2', 'D3', 'A2', 'E3', 'BB2','F3',
+            'A2', 'F3', 'G2', 'D3', 'G2', 'B2', 'D3', 'F3',  'C3', 'G3', 'G2', 'D3', 'C3', null, 'C2', null,
+            'F2', 'C3', 'A2', 'F3', 'F2', 'C3', 'F3', 'A2',  'BB2','F3', 'G2', 'D3', 'C3', 'G3', 'E2', 'C3',
+            'F2', 'C3', 'D3', 'A3', 'F2', 'C3', 'BB2','F3',  'C3', 'G3', 'C2', 'G2', 'F2', 'C3', 'C3', 'G2',
+            'F2', 'C3', 'A2', 'F3', 'F2', 'C3', 'F3', 'E3',  'D3', 'A3', 'BB2','F3', 'G2', 'D3', 'C3', 'BB2',
+            'A2', 'F3', 'D3', 'A3', 'G2', 'D3', 'BB2','F3',  'C3', null, 'C2', null, 'F2', 'C3', 'F2', null
           ]
         }
       };
 
-      let selectedSongKey = 'golden';
+      let selectedSongKey = 'twghs';
       let previewingSongKey = null;
       let previewTimerId = null;
       let selectedTopicKey = 'like_terms';
       let battleMode = 'vs'; // 'vs' (1v1對戰) | 'coop' (合作打Boss)
       const playerDiff = { p1: 'std', p2: 'std' }; // 'basic' | 'std' | 'adv'
+      let customJianpuRaw = '';
+
+      // Parse user-pasted numbered musical notation (簡譜 1..7, 0/-) in F Major (1=F4) for instant pitch fine-tuning
+      function applyCustomJianpu(str) {
+        customJianpuRaw = str;
+        const mapF = { '1': 'F4', '2': 'G4', '3': 'A4', '4': 'BB4', '5': 'C5', '6': 'D5', '7': 'E5' };
+        const mapLowF = { '1': 'F3', '2': 'G3', '3': 'A3', '4': 'BB3', '5': 'C4', '6': 'D4', '7': 'E4' };
+        const tokens = (str || '').trim().split(/[\s,|]+/).filter(Boolean);
+        const seq = [];
+        tokens.forEach((tk) => {
+          if (tk === '-' || tk === '—') {
+            seq.push(null, null);
+          } else if (tk === '0') {
+            seq.push('R', 'R');
+          } else {
+            const d = tk.replace(/[^1-7]/g, '')[0];
+            if (d) {
+              const n = tk.endsWith('.') ? mapLowF[d] : mapF[d];
+              if (n) seq.push(n, null);
+            }
+          }
+        });
+        if (seq.length >= 8) {
+          SONGS.twghs.melody = seq;
+          SONGS.twghs.label = '🏫 東華三院校歌 (自訂簡譜已套用)';
+          return true;
+        }
+        return false;
+      }
 
       const SoundEngine = {
         ctx: null,
@@ -2384,10 +2829,97 @@
           misses: 0,
           trickyPending: 0,
           laneCooldownUntil: [0, 0, 0],
+          recentHtmls: [],
+          recentUltQs: [],
           activeUlt: null, // { q, opts, ans, expireMs }
           mistakes: [], // { termHtml, action, tip }
           notes: [] // { id, lane, html, isLike, cat, tip, spawnMs, yPct, judged, el }
         };
+      }
+
+      // Non-repeating smart picker: avoids recently seen expressions/questions AND dynamically generates fresh coefficients when applicable!
+      function pickFreshItem(pool, historyArr, maxHistory) {
+        if (!pool || !pool.length) return null;
+        const fresh = pool.filter((item) => !historyArr.includes(item.h || item.q));
+        const chosen = randomItem(fresh.length ? fresh : pool);
+        const key = chosen.h || chosen.q;
+        if (key) {
+          historyArr.push(key);
+          if (historyArr.length > maxHistory) historyArr.shift();
+        }
+        return chosen;
+      }
+
+      // Procedural variation helper: occasionally generates fresh randomized coefficients so numbers never feel static!
+      function maybeProceduralizeItem(baseItem, topicKey, famIdx, isLike, pid) {
+        if (Math.random() > 0.42) return baseItem; // Mix curated conceptual traps (58%) with procedural number variety (42%)
+        const rndNonZero = (min, max) => {
+          let v = 0;
+          while (v === 0) v = Math.floor(Math.random() * (max - min + 1)) + min;
+          return v;
+        };
+        const c = rndNonZero(-19, 19);
+        const pos = Math.floor(Math.random() * 14) + 2;
+
+        if (topicKey === 'like_terms') {
+          const fam = TOPICS.like_terms.families[famIdx];
+          const t0 = (fam && fam.targets[0]) || '3x';
+          if (isLike) {
+            if (t0 === '3x') return { h: `${c === 1 ? '' : c === -1 ? '-' : c}x`, adv: false, trick: `-(${-c}x)`, tip: '同為一次變數 x，屬同類項' };
+            if (t0 === '-4y') return { h: `${c === 1 ? '' : c === -1 ? '-' : c}y`, adv: false, trick: `2(${c}y)÷2`, tip: '同為一次變數 y，屬同類項' };
+            if (t0 === '4m') return { h: `${c === 1 ? '' : c === -1 ? '-' : c}m`, adv: false, trick: `-(${-c}m)`, tip: '同為一次變數 m，屬同類項' };
+            if (t0.includes('x<sup>2</sup>') && !t0.includes('y')) return { h: `${c === 1 ? '' : c === -1 ? '-' : c}x<sup>2</sup>`, adv: false, trick: `${c}·x·x`, tip: '同為 x² 二次項，屬同類項' };
+            if (t0 === '2xy') {
+              const vPart = Math.random() < 0.5 ? 'xy' : 'yx';
+              return { h: `${c === 1 ? '' : c === -1 ? '-' : c}${vPart}`, adv: false, trick: `${c}(${vPart})`, tip: '乘法交換律 xy = yx，屬同類項' };
+            }
+            if (t0 === '-3ab') {
+              const vPart = Math.random() < 0.5 ? 'ab' : 'ba';
+              return { h: `${c === 1 ? '' : c === -1 ? '-' : c}${vPart}`, adv: false, trick: `${c}(${vPart})`, tip: '乘法交換律 ab = ba，屬同類項' };
+            }
+            if (t0 === '-5') return { h: `${c}`, adv: false, trick: `-(-${c})`, tip: '純數字常數項彼此皆為同類項' };
+          }
+        } else if (topicKey === 'directed_nums') {
+          const a = Math.floor(Math.random() * 9) + 2;
+          const b = Math.floor(Math.random() * 8) + 2;
+          if (famIdx === 0) { // Target: Positive (+)
+            if (isLike) {
+              const forms = [
+                { h: `-(-${pos})`, tip: `負負得正 = +${pos}（正數）` },
+                { h: `(-${a})×(-${b})`, tip: `同號相乘得正 = +${a * b}（正數）` },
+                { h: `(-${a})<sup>2</sup>`, tip: `整個負數平方 = +${a * a}（正數）` },
+                { h: `${a} - (-${b})`, tip: `減負數即加正數 = +${a + b}（正數）` }
+              ];
+              return Object.assign({ adv: false, trick: `-(-${pos + 3})` }, randomItem(forms));
+            } else {
+              const forms = [
+                { h: `-${a}<sup>2</sup>`, tip: `無括號先算次方：-${a}² = -${a * a}（負數）` },
+                { h: `(-${a})×${b}`, tip: `異號相乘得負 = -${a * b}（負數）` },
+                { h: `${a} - ${a + b}`, tip: `小減大 = -${b}（負數）` },
+                { h: `(-${pos}) + ${pos}`, tip: `結果為 0（零既非正數亦非負數）` }
+              ];
+              return Object.assign({ adv: false }, randomItem(forms));
+            }
+          } else if (famIdx === 1) { // Target: Negative (-)
+            if (isLike) {
+              const forms = [
+                { h: `-${a}<sup>2</sup>`, tip: `無括號先算次方：-${a}² = -${a * a}（負數）` },
+                { h: `+( -${pos} )`, tip: `正負得負 = -${pos}（負數）` },
+                { h: `${a} - ${a + b}`, tip: `小減大 = -${b}（負數）` },
+                { h: `(-${a * b})÷${a}`, tip: `異號相除得負 = -${b}（負數）` }
+              ];
+              return Object.assign({ adv: false, trick: `-(+${pos})` }, randomItem(forms));
+            } else {
+              const forms = [
+                { h: `(-${a})<sup>2</sup>`, tip: `整個負數平方 = +${a * a}（正數，非負數）` },
+                { h: `-(-${pos})`, tip: `負負得正 = +${pos}（正數）` },
+                { h: `(-${a})×(-${b})`, tip: `負乘負得正 = +${a * b}（正數）` }
+              ];
+              return Object.assign({ adv: false }, randomItem(forms));
+            }
+          }
+        }
+        return baseItem;
       }
 
       function recordMistake(p, termHtml, action, tip) {
