@@ -2173,6 +2173,18 @@
       };
 
       const TWGHS_LYRICS = [
+        '🎹 鋼琴前奏 Piano Intro',
+        '海天一片 宏播仁風',
+        '屬校遍港九',
+        '有教無類 作育英才',
+        '歷史最悠久',
+        '晦明風雨 努力前程',
+        '良機莫辜負',
+        '愛東華 愛母校',
+        '他日成材 服務社會報恩厚',
+        '愛東華 愛母校',
+        '他日成材 服務社會報恩厚',
+        '🎹 鋼琴間奏 Interlude',
         '海天一片 宏播仁風',
         '屬校遍港九',
         '有教無類 作育英才',
@@ -2378,41 +2390,76 @@
           ]
         },
         twghs: {
-          label: '🏫 東華三院校歌 (鋼琴伴奏譜版)',
+          label: '🏫 東華三院校歌 (完整全曲鋼琴版)',
           midiPatch: 'grandpiano',
           isHymn: true,
           previewBpm: 96,
+          previewSteps: 176,
           melody: [
-            // Verified from eama.edu.hk《東華三院校歌 - 鋼琴伴奏譜.pdf》(4/4, Key sig 1 flat = F Major, 3-bar piano intro + pickup '海' on beat 4)
-            // & HK music educator solfege record ("s, s, l, s, d t, d | r m r r d"):
-            // Phrase 1: 海(s,=C4) | 天(s,=C4) 一(l,=D4) 片(s,=C4) 宏(d=F4) | 播(t,=E4) 仁(d=F4) 風(r=G4-) | 屬(m=A4) 校(r=G4) 遍(r=G4) 港(d=F4-) 九(G4 - | R 海/有)
-            'C4', null, 'C4', null, 'D4', null, 'C4', null,  'F4', null, null, 'E4', 'F4', null, 'G4', null,
+            // === 3-Bar Official Piano Intro (前奏：取自尾句莊嚴旋律動機 + 第 4 小節第 4 拍弱起「海」) ===
+            'C5', null, 'A4', null, 'F4', null, 'G4', null,  'A4', null, 'BB4',null, 'C5', null, 'A4', null,
+            'G4', null, 'C5', null, 'F4', null, null, null,  'R',  null, 'R',  null, 'R',  null, 'C4', null,
+            // === Stanza 1 ===
+            // Phrase 1: 海(s,=C4) | 天(s,=C4) 一(l,=D4) 片(s,=C4) 宏(d=F4) | 播(t,=E4) 仁(d=F4) 風(r=G4-) | 屬(m=A4) 校(r=G4) 遍(r=G4) 港(d=F4-) 九(G4 - | R 有=C4)
+            'C4', null, 'D4', null, 'C4', null, 'F4', null,  'E4', null, 'F4', null, 'G4', null, null, null,
             'A4', null, 'G4', null, 'G4', null, 'F4', null,  'G4', null, null, null, 'R',  null, 'C4', null,
             // Phrase 2 (Bar 5): 有(s,=C4) | 教(s,=C4) 無(l,=D4) 類(s,=C4) 作(d=F4) | 育(r=G4) 英(m=A4) 才(f=BB4) | 歷(m=A4) 史(r=G4) 最(s=C5) 悠(t,=E4) | 久(d=F4 - - 晦=A4)
             'C4', null, 'D4', null, 'C4', null, 'F4', null,  'G4', null, null, 'A4', 'BB4',null, 'A4', null,
-            'G4', null, 'C5', null, 'A4', null, 'G4', null,  'F4', null, null, null, 'R',  null, 'A4', null,
+            'G4', null, 'C5', null, 'A4', null, 'E4', null,  'F4', null, null, null, 'R',  null, 'A4', null,
             // Phrase 3 (Bar 10 mf): 晦 | 明(A4) 風(G4) 雨(F4) 努(G4) | 力(A4) 前(BB4) 程(A4-) | 良(G4) 機(F4) 莫(E4) 辜(D4) | 負(15: G4 - - ff)
-            'A4', null, 'G4', null, 'F4', null, 'G4', null,  'A4', null, null, 'BB4','A4', null, 'G4', null,
-            'F4', null, 'G4', null, 'A4', null, 'F4', null,  'G4', null, null, null, 'C4', null, 'R',  null,
+            'A4', null, 'G4', null, 'F4', null, 'G4', null,  'A4', null, null, 'BB4','A4', null, null, null,
+            'G4', null, 'F4', null, 'E4', null, 'D4', null,  'G4', null, null, null, 'C4', null, 'R',  null,
             // Phrase 4 (Bar 16 ff): 愛(C5.) 東(A4) 華(F4) | 愛(D5.) 母(BB4) 校(G4) | 他(C5) 日(A4) 成(F4) 材(G4) | 服務(A4 BB4) 社會(C5 A4) 報(G4) 恩(E4) 厚(F4 -)
             'C5', null, null, 'A4', 'F4', null, 'R',  null,  'D5', null, null, 'BB4','G4', null, 'R',  null,
             'C5', 'A4', 'F4', 'G4', 'A4', 'BB4','C5', 'A4',  'G4', null, 'E4', null, 'F4', null, 'C4', null,
-            // Phrase 5 (Repeat Climax + rit. per Piano Score): 愛東華，愛母校，他日成材，服務社會報恩厚 (rit.)!
+            // Phrase 5 (Refrain Repeat): 愛東華，愛母校，他日成材，服務社會報恩厚！
             'C5', null, null, 'A4', 'F4', null, 'R',  null,  'D5', null, null, 'BB4','G4', null, 'R',  null,
-            'C5', 'A4', 'F4', 'G4', 'A4', 'BB4','C5', 'A4',  'G4', null, 'C5', null, 'F4', null, null, null
+            'C5', 'A4', 'F4', 'G4', 'A4', 'BB4','C5', 'A4',  'G4', null, 'C5', null, 'F4', null, null, null,
+            // === 2-Bar Grand Piano Interlude (間奏過門 + 弱起「海」進入全曲第二遍重唱) ===
+            'A4', null, 'BB4',null, 'C5', null, 'A4', null,  'G4', null, 'C5', null, 'F4', null, 'C4', null,
+            // === Stanza 2 (Full Assembly Repeat 全體重唱 + Grand Finale Coda) ===
+            'C4', null, 'D4', null, 'C4', null, 'F4', null,  'E4', null, 'F4', null, 'G4', null, null, null,
+            'A4', null, 'G4', null, 'G4', null, 'F4', null,  'G4', null, null, null, 'R',  null, 'C4', null,
+            'C4', null, 'D4', null, 'C4', null, 'F4', null,  'G4', null, null, 'A4', 'BB4',null, 'A4', null,
+            'G4', null, 'C5', null, 'A4', null, 'E4', null,  'F4', null, null, null, 'R',  null, 'A4', null,
+            'A4', null, 'G4', null, 'F4', null, 'G4', null,  'A4', null, null, 'BB4','A4', null, null, null,
+            'G4', null, 'F4', null, 'E4', null, 'D4', null,  'G4', null, null, null, 'C4', null, 'R',  null,
+            'C5', null, null, 'A4', 'F4', null, 'R',  null,  'D5', null, null, 'BB4','G4', null, 'R',  null,
+            'C5', 'A4', 'F4', 'G4', 'A4', 'BB4','C5', 'A4',  'G4', null, 'E4', null, 'F4', null, 'C4', null,
+            // Grand Ritardando Finale Coda (莊嚴結尾漸慢長音收束):
+            'C5', null, null, 'A4', 'F4', null, 'R',  null,  'D5', null, null, 'BB4','G4', null, 'R',  null,
+            'C5', 'A4', 'F4', 'G4', 'A4', 'BB4','C5', 'D5',  'C5', null, null, 'E4', 'F4', null, null, null,
+            'A4', null, 'C5', null, 'F5', null, null, null,  null, null, null, null, 'R',  null, 'R',  null
           ],
           bass: [
-            // Authentic F-major Piano Accompaniment Left-Hand + Chromatic B-natural (G7/C) & Eb7/Bb passing harmony from PDF!
-            'C3', null, 'F2', 'C3', 'BB2','F3', 'F2', 'C3',  'A2', 'F3', 'C3', 'G3', 'F2', 'C3', 'G2', 'D3',
-            'F2', 'C3', 'G2', 'B2', 'C3', 'G3', 'A2', 'F3',  'G2', 'D3', 'C3', 'G3', 'C2', null, 'C3', null,
+            // Intro Piano Accompaniment
+            'F2', 'C3', 'A2', 'F3', 'D3', 'A3', 'BB2','F3',  'F2', 'C3', 'G2', 'D3', 'C3', 'G3', 'F2', 'C3',
+            'C3', 'G3', 'C2', 'G2', 'F2', 'C3', 'F3', null,  'C3', null, 'G2', null, 'C2', null, 'R',  null,
+            // Stanza 1 Accompaniment
+            'F2', 'C3', 'BB2','F3', 'F2', 'C3', 'A2', 'F3',  'C3', 'G3', 'F2', 'C3', 'G2', 'D3', 'G2', 'B2',
+            'F2', 'C3', 'G2', 'D3', 'C3', 'G3', 'A2', 'F3',  'G2', 'D3', 'C3', 'G3', 'C2', null, 'C3', null,
             'F2', 'C3', 'BB2','F3', 'F2', 'C3', 'A2', 'F3',  'BB2','F3', 'F2', 'C3', 'G2', 'D3', 'A2', 'F3',
             'BB2','F3', 'A2', 'F3', 'G2', 'C3', 'C2', 'G2',  'F2', 'C3', 'A2', 'C3', 'F2', null, 'F3', null,
-            'F2', 'C3', 'C3', 'G3', 'D3', 'A3', 'BB2','F3',  'F2', 'C3', 'G2', 'D3', 'A2', 'E3', 'BB2','F3',
-            'A2', 'F3', 'G2', 'D3', 'G2', 'B2', 'D3', 'F3',  'C3', 'G3', 'G2', 'D3', 'C3', null, 'C2', null,
+            'F2', 'C3', 'C3', 'G3', 'D3', 'A3', 'BB2','F3',  'F2', 'C3', 'G2', 'D3', 'A2', 'E3', 'D3', 'A3',
+            'G2', 'D3', 'G2', 'B2', 'C3', 'G3', 'F2', 'D3',  'G2', 'D3', 'C3', 'G3', 'C2', null, 'R',  null,
             'F2', 'C3', 'A2', 'F3', 'F2', 'C3', 'F3', 'A2',  'BB2','F3', 'G2', 'D3', 'C3', 'G3', 'E2', 'C3',
             'F2', 'C3', 'D3', 'A3', 'F2', 'C3', 'BB2','F3',  'C3', 'G3', 'C2', 'G2', 'F2', 'C3', 'C3', 'G2',
             'F2', 'C3', 'A2', 'F3', 'F2', 'C3', 'F3', 'E3',  'D3', 'A3', 'BB2','F3', 'G2', 'D3', 'C3', 'BB2',
-            'A2', 'F3', 'D3', 'A3', 'G2', 'D3', 'BB2','F3',  'C3', null, 'C2', null, 'F2', 'C3', 'F2', null
+            'A2', 'F3', 'D3', 'A3', 'G2', 'D3', 'BB2','F3',  'C3', null, 'C2', null, 'F2', 'C3', 'F2', null,
+            // Interlude Accompaniment
+            'F2', 'C3', 'G2', 'D3', 'A2', 'F3', 'BB2','F3',  'C3', 'G3', 'C2', 'G2', 'F2', 'C3', 'C3', null,
+            // Stanza 2 Full Rich Accompaniment + Coda
+            'F2', 'C3', 'BB2','F3', 'F2', 'C3', 'A2', 'F3',  'C3', 'G3', 'F2', 'C3', 'G2', 'D3', 'G2', 'B2',
+            'F2', 'C3', 'G2', 'D3', 'C3', 'G3', 'A2', 'F3',  'G2', 'D3', 'C3', 'G3', 'C2', null, 'C3', null,
+            'F2', 'C3', 'BB2','F3', 'F2', 'C3', 'A2', 'F3',  'BB2','F3', 'F2', 'C3', 'G2', 'D3', 'A2', 'F3',
+            'BB2','F3', 'A2', 'F3', 'G2', 'C3', 'C2', 'G2',  'F2', 'C3', 'A2', 'C3', 'F2', null, 'F3', null,
+            'F2', 'C3', 'C3', 'G3', 'D3', 'A3', 'BB2','F3',  'F2', 'C3', 'G2', 'D3', 'A2', 'E3', 'D3', 'A3',
+            'G2', 'D3', 'G2', 'B2', 'C3', 'G3', 'F2', 'D3',  'G2', 'D3', 'C3', 'G3', 'C2', null, 'R',  null,
+            'F2', 'C3', 'A2', 'F3', 'F2', 'C3', 'F3', 'A2',  'BB2','F3', 'G2', 'D3', 'C3', 'G3', 'E2', 'C3',
+            'F2', 'C3', 'D3', 'A3', 'F2', 'C3', 'BB2','F3',  'C3', 'G3', 'C2', 'G2', 'F2', 'C3', 'C3', 'G2',
+            'F2', 'C3', 'A2', 'F3', 'F2', 'C3', 'F3', 'E3',  'D3', 'A3', 'BB2','F3', 'G2', 'D3', 'C3', 'BB2',
+            'A2', 'F3', 'D3', 'A3', 'G2', 'D3', 'BB2','F3',  'C3', null, 'C2', null, 'F2', 'C3', 'C3', 'A2',
+            'F2', 'C3', 'A2', 'C3', 'F2', null, null, null,  'F2', null, null, null, 'R',  null, 'R',  null
           ]
         }
       };
@@ -2712,11 +2759,11 @@
           this.init();
           this.stopPreview();
           if (this.muted || !this.ctx) return;
-          const song = SONGS[songKey] || SONGS.lalala;
+          const song = SONGS[songKey] || SONGS.twghs;
           previewingSongKey = songKey;
           const stepSec = (60 / (song.previewBpm || 112)) / 2;
           let step = 0;
-          const maxSteps = 24; // Rich ~6.5-second polyphonic MIDI excerpt!
+          const maxSteps = song.previewSteps || 32; // Full stanza (~55s) preview for TWGHs School Song, ~8s for pop choruses!
           this.playStepAtTime(song, step++, stepSec, this.ctx.currentTime);
           previewTimerId = setInterval(() => {
             if (this.muted || game.phase === 'playing' || step >= maxSteps) {
