@@ -1612,9 +1612,9 @@
         '有教無類 作育英才',
         '歷史最悠久',
         '晦明風雨 努力前程',
-        '良師益友 切磋砥礪',
+        '良機莫辜負',
         '愛東華 愛母校',
-        '服務社會報恩厚'
+        '他日成材 服務社會報恩厚'
       ];
 
       function randomItem(arr) {
@@ -1622,18 +1622,19 @@
       }
 
       /* =====================================================================
-         3. UPBEAT J-POP / ANIME, TETRIS & TWGHs SCHOOL SONG SYNTHESIZER
+         3. HONG KONG CANTOPOP, J-ANIME, TETRIS & TWGHs SCHOOL SONG SYNTHESIZER
          Includes:
-         - Evangelion OP "殘酷天使的行動綱領" (A Cruel Angel's Thesis)
-         - Hatsune Miku "千本櫻" (Senbonzakura)
-         - LiSA "紅蓮華" (Gurenge - Demon Slayer OP)
-         - "俄羅斯方塊 Korobeiniki" (Retained)
-         - "東華三院學校校歌 (F大調進行曲風改編)" (Inspired by Shao Guang & Xie Fuya's
-           F-major 4/4 Moderato school song "海天一片，宏播仁風…")
+         - 李克勤《紅日》(Red Sun - Classic upbeat HK Cantopop)
+         - Beyond《海闊天空》(Boundless Oceans, Vast Skies)
+         - Beyond《光輝歲月》(Glorious Years)
+         - 羅文《獅子山下》(Below the Lion Rock)
+         - EVA《殘酷天使的行動綱領》& 初音《千本櫻》
+         - 《俄羅斯方塊 Korobeiniki》
+         - 《東華三院校歌》(F大調莊嚴合唱風重新整理 + 支援貼上簡譜微調)
          ===================================================================== */
       const NOTE_FREQ = {
         R: 0,
-        F2: 87.31, G2: 98.00, A2: 110.00, BB2: 116.54, B2: 123.47,
+        C2: 65.41, E2: 82.41, F2: 87.31, G2: 98.00, A2: 110.00, BB2: 116.54, B2: 123.47,
         C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, FS3: 185.00, G3: 196.00, GS3: 207.65, A3: 220.00, BB3: 233.08, B3: 246.94,
         C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, FS4: 369.99, G4: 392.00, GS4: 415.30, A4: 440.00, BB4: 466.16, B4: 493.88,
         C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, FS5: 739.99, G5: 783.99, A5: 880.00, B5: 987.77
@@ -1642,14 +1643,92 @@
       // Sequenced in eighth-note steps (2 steps = 1 quarter beat)
       // null = sustain previous note cleanly; 'R' = rest
       const SONGS = {
+        redsun: {
+          label: '☀️ 紅日 (李克勤 港樂經典)',
+          leadWave: 'sawtooth',
+          melody: [
+            // 命運就算顛沛流離 (5 5 6 5 | 3 3 2 1) 命運就算曲折離奇 (2 2 3 2 | 1 - - 5.)
+            'G4', 'G4', 'A4', 'G4', 'E4', 'E4', 'D4', 'C4',  'D4', 'D4', 'E4', 'D4', 'C4', null, null, 'G3',
+            // 命運就算恐嚇著你做人沒趣味 (5 5 6 5 | 3 3 2 1 | 2 3 4 3 | 2 - - -)
+            'G4', 'G4', 'A4', 'G4', 'E4', 'E4', 'D4', 'C4',  'D4', 'E4', 'F4', 'E4', 'D4', null, null, 'R',
+            // 別流淚心酸更不應捨棄 (4 4 4 6 | 5 5 3 1 | 6. 1 2 3 | 2 - - -)
+            'F4', 'F4', 'F4', 'A4', 'G4', 'G4', 'E4', 'C4',  'A3', 'C4', 'D4', 'E4', 'D4', null, 'G4', 'R',
+            // 我願能一生永遠陪伴你 (5 5 6 5 | 3 2 1 2 | 3 2 1 - | - - R R)
+            'G4', 'G4', 'A4', 'G4', 'E4', 'D4', 'C4', 'D4',  'E4', 'D4', 'C4', null, null, null, 'R', 'R'
+          ],
+          bass: [
+            'C3', 'G3', 'C3', 'G3', 'B2', 'G3', 'B2', 'G3',  'A2', 'E3', 'G2', 'D3', 'C3', 'G3', 'C3', 'G2',
+            'C3', 'G3', 'C3', 'G3', 'A2', 'E3', 'A2', 'E3',  'F2', 'C3', 'D3', 'A3', 'G2', 'D3', 'G3', 'D3',
+            'F2', 'C3', 'G2', 'D3', 'C3', 'G3', 'A2', 'E3',  'F2', 'C3', 'D3', 'A3', 'G2', 'D3', 'G2', 'B2',
+            'C3', 'G3', 'B2', 'G3', 'A2', 'E3', 'F2', 'C3',  'G2', 'D3', 'C3', 'G2', 'C3', null, 'G2', 'C3'
+          ]
+        },
+        haikuo: {
+          label: '🌊 海闊天空 (Beyond 港樂)',
+          leadWave: 'triangle',
+          melody: [
+            // 原諒我這一生不羈放縱愛自由 (6 7 1' 1' 1' 1' 7 6 5 5 5 3 2 1)
+            'A4', 'B4', 'C5', null, 'C5', 'C5', 'B4', 'A4',  'G4', null, 'G4', 'E4', 'D4', 'C4', null, 'R',
+            // 也會怕有一天會跌倒 (1 1 1 1 2 2 1 2 3 - 3 2 1)
+            'F4', 'F4', 'F4', 'A4', 'G4', null, 'G4', 'A4',  'E4', null, 'D4', 'C4', 'D4', null, null, 'R',
+            // 背棄了理想 誰人都可以 (4 4 4 6 5 - 5 5 3 2 1)
+            'F4', 'F4', 'F4', 'A4', 'G4', null, 'G4', 'E4',  'D4', 'C4', 'A4', null, 'G4', null, null, 'R',
+            // 那會怕有一天只你共我 (4 4 4 6 5 5 3 2 1 7. 1)
+            'F4', 'F4', 'G4', 'A4', 'G4', 'E4', 'D4', 'C4',  'D4', 'E4', 'C4', null, null, null, 'R', 'R'
+          ],
+          bass: [
+            'F2', 'C3', 'G2', 'D3', 'C3', 'G3', 'C3', 'E3',  'A2', 'E3', 'G2', 'D3', 'F2', 'C3', 'F3', 'C3',
+            'F2', 'C3', 'F2', 'C3', 'G2', 'D3', 'G2', 'D3',  'C3', 'G3', 'A2', 'E3', 'G2', 'D3', 'G3', 'B2',
+            'F2', 'C3', 'G2', 'D3', 'C3', 'G3', 'B2', 'G3',  'A2', 'E3', 'E3', 'B2', 'F2', 'C3', 'G2', 'D3',
+            'F2', 'C3', 'G2', 'D3', 'A2', 'E3', 'F2', 'C3',  'G2', 'D3', 'C3', 'G2', 'C3', null, 'G2', 'C3'
+          ]
+        },
+        glorious: {
+          label: '🎸 光輝歲月 (Beyond 港樂)',
+          leadWave: 'sawtooth',
+          melody: [
+            // 今天只有殘留的軀殼 (3' 3' 3' 1' 2' 2' 4' 3' 1') 迎接光輝歲月 (6 1' 3' 2' 1' 7 6)
+            'E5', null, 'E5', 'C5', 'D5', null, 'F5', 'E5',  'C5', null, 'A4', 'C5', 'E5', 'D5', 'C5', 'A4',
+            // 風雨中抱緊自由 (6 5 6 5 6 3 2 -> G4 A4 G4 E4 D4 C4 D4)
+            'G4', 'A4', 'G4', 'E4', 'D4', null, 'C4', 'D4',  'E4', null, null, null, 'D4', null, 'R', 'R',
+            // 一生經過彷徨的掙扎 (3' 3' 3' 1' 2' 2' 4' 3' 1') 自信可改變未來 (6 1' 3' 2' 1' 7 6)
+            'E5', null, 'E5', 'C5', 'D5', null, 'F5', 'E5',  'C5', null, 'A4', 'C5', 'E5', 'D5', 'C5', 'A4',
+            // 問誰又能做到 (6 5 6 5 6 1')
+            'G4', 'A4', 'G4', 'A4', 'C5', null, 'D5', 'B4',  'C5', null, null, null, null, null, 'R', 'R'
+          ],
+          bass: [
+            'C3', 'G3', 'G2', 'D3', 'A2', 'E3', 'E3', 'B2',  'F2', 'C3', 'F2', 'C3', 'D3', 'A3', 'F2', 'C3',
+            'G2', 'D3', 'G2', 'D3', 'C3', 'G3', 'C3', 'G3',  'C3', 'G3', 'F2', 'C3', 'G2', 'D3', 'G2', 'B2',
+            'C3', 'G3', 'G2', 'D3', 'A2', 'E3', 'E3', 'B2',  'F2', 'C3', 'F2', 'C3', 'D3', 'A3', 'F2', 'C3',
+            'G2', 'D3', 'G2', 'B2', 'F2', 'C3', 'G2', 'D3',  'C3', 'G2', 'F2', 'G2', 'C3', null, 'C3', null
+          ]
+        },
+        lionrock: {
+          label: '🦁 獅子山下 (香港經典金曲)',
+          leadWave: 'triangle',
+          melody: [
+            // 人生中有歡喜 (5. 1 3 2 1 5.) 難免亦常有淚 (6. 1 4 3 2 3)
+            'G3', 'C4', 'E4', null, 'D4', 'C4', 'G3', null,  'A3', 'C4', 'F4', null, 'E4', 'D4', 'E4', null,
+            // 我地大家在獅子山下相遇上 (3 4 5 1' 6 5 3 1 2 3 2 1 6.) 總算是歡笑多於唏噓
+            'E4', 'G4', 'C5', 'A4', 'G4', 'E4', 'C4', 'D4',  'E4', 'D4', 'C4', 'A3', 'D4', null, 'G4', 'R',
+            // 放開彼此心中矛盾 理想一起去追
+            'E4', null, 'G4', 'A4', 'G4', 'E4', 'D4', 'C4',  'D4', 'E4', 'G4', 'A4', 'G4', null, null, 'R',
+            // 我地大家用艱辛努力 寫下那不朽香江名句
+            'C5', 'A4', 'G4', 'E4', 'F4', 'A4', 'G4', 'E4',  'D4', 'C4', 'D4', 'B3', 'C4', null, null, 'R'
+          ],
+          bass: [
+            'C3', 'G3', 'C3', 'G3', 'G2', 'D3', 'G2', 'D3',  'F2', 'C3', 'F2', 'C3', 'A2', 'E3', 'A2', 'E3',
+            'F2', 'C3', 'C3', 'G3', 'A2', 'E3', 'F2', 'C3',  'D3', 'A3', 'D3', 'A2', 'G2', 'D3', 'G2', 'B2',
+            'C3', 'G3', 'E3', 'B3', 'A2', 'E3', 'C3', 'G3',  'F2', 'C3', 'D3', 'A3', 'G2', 'D3', 'G3', 'D3',
+            'F2', 'C3', 'C3', 'G3', 'D3', 'A3', 'A2', 'E3',  'F2', 'C3', 'G2', 'D3', 'C3', 'G2', 'C3', null
+          ]
+        },
         eva: {
           label: '🤖 殘酷天使 (EVA 主題曲)',
           leadWave: 'sawtooth',
           melody: [
-            // Phrase 1: 6v 1 2 1 2 2 2 5 4 3 2 3 | 3 5 6 2 1 7v 7v 6v 7v 7v 1 1 (A minor / C major relative)
             'A4', null, 'C5', null, 'D5', null, 'C5', 'D5',  null, 'D5', 'D5', 'G5', 'F5', 'E5', 'D5', 'E5',
             null, 'E5', 'G5', 'A5', null, 'D5', 'C5', 'B4',  'B4', 'A4', 'B4', 'B4', 'C5', null, null, 'R',
-            // Phrase 2: 6v 1 2 1 2 2 2 5 4 3 2 3 | 3 5 6 2 1 5 5 3 5 5 6
             'A4', null, 'C5', null, 'D5', null, 'C5', 'D5',  null, 'D5', 'D5', 'G5', 'F5', 'E5', 'D5', 'E5',
             null, 'E5', 'G5', 'A5', null, 'D5', 'C5', 'G5',  'G5', 'E5', 'G5', 'G5', 'A5', null, null, 'R'
           ],
@@ -1664,10 +1743,8 @@
           label: '🌸 千本櫻 (輕快日系動漫)',
           leadWave: 'square',
           melody: [
-            // D minor / F major relative: 2 2 1 2 4 4 5 2 2 1 2 1 [6] 1 | 2 2 1 2 4 4 5 6 5 4 2
             'D5', 'D5', 'C5', 'D5', 'F5', 'F5', 'G5', 'D5',  'D5', 'C5', 'D5', 'C5', 'A4', null, 'C5', null,
             'D5', 'D5', 'C5', 'D5', 'F5', 'F5', 'G5', 'A5',  'G5', null, 'F5', null, 'D5', null, 'R',  'R',
-            // Chorus hook: "Senbonzakura yoru ni magire"
             'D4', 'F4', 'G4', 'G4', 'A4', 'A4', null, 'A4',  'C5', 'D5', 'G4', 'F4', 'A4', null, null, 'R',
             'D4', 'F4', 'G4', 'G4', 'A4', 'A4', null, 'A4',  'BB4','A4', 'G4', 'F4', 'D4', null, null, 'R'
           ],
@@ -1676,23 +1753,6 @@
             'BB2','F3', 'BB2','F3', 'C3', 'G3', 'A2', 'E3',  'D3', 'A3', 'C3', 'G3', 'D3', 'A3', 'D3', null,
             'BB2','F3', 'C3', 'G3', 'D3', 'A3', 'D3', 'A3',  'BB2','F3', 'C3', 'G3', 'F2', 'C3', 'F3', 'C3',
             'BB2','F3', 'C3', 'G3', 'D3', 'A3', 'A2', 'E3',  'BB2','F3', 'C3', 'G3', 'D3', 'A2', 'D3', null
-          ]
-        },
-        gurenge: {
-          label: '🔥 紅蓮華 (熱血日系動漫)',
-          leadWave: 'sawtooth',
-          melody: [
-            // G major / E minor: 3 5 7.. 5 5 7 7 1' 7 5 6 (5) | 5 1' 2'.. 1' 7 7 5 2 2 2 1' 5 2 4
-            'E4', 'G4', 'B4', null, 'G4', 'G4', 'B4', 'B4',  'C5', 'B4', 'G4', 'A4', 'G4', null, 'R',  'D4',
-            'G4', 'C5', 'D5', null, 'C5', 'B4', 'B4', 'G4',  'A4', 'B4', 'G4', 'E4', 'D4', null, 'R',  'D4',
-            'G4', 'C5', 'D5', null, 'C5', 'B4', 'B4', 'G4',  'E5', null, 'D5', 'B4', 'A4', null, 'G4', 'A4',
-            'B4', 'C5', 'D5', 'B4', 'G4', 'A4', 'B4', 'G4',  'A4', null, 'FS4','D4', 'E4', null, null, 'R'
-          ],
-          bass: [
-            'C3', 'G3', 'D3', 'A3', 'E3', 'B3', 'E3', 'B3',  'C3', 'G3', 'D3', 'A3', 'G2', 'D3', 'G3', 'B2',
-            'C3', 'G3', 'D3', 'A3', 'E3', 'B3', 'B2', 'FS3', 'C3', 'G3', 'A2', 'E3', 'B2', 'FS3','B2', 'D3',
-            'C3', 'G3', 'D3', 'A3', 'E3', 'B3', 'E3', 'B3',  'C3', 'G3', 'D3', 'A3', 'E3', 'B3', 'E3', 'G3',
-            'C3', 'G3', 'D3', 'A3', 'B2', 'FS3','E3', 'B2',  'C3', 'G3', 'B2', 'FS3','E3', 'B2', 'E3', null
           ]
         },
         korobeiniki: {
@@ -1712,26 +1772,39 @@
           ]
         },
         twghs: {
-          label: '🏫 東華三院校歌 (進行曲風改編)',
-          leadWave: 'triangle',
+          label: '🏫 東華三院校歌 (莊嚴禮堂管風琴版)',
+          leadWave: 'sine',
+          isHymn: true,
           melody: [
-            // F Major 4/4 Moderato (q=100) school march arrangement matching the 4-section lyric structure
-            // ("海天一片，宏播仁風，屬校遍港九。有教無類，作育英才，歷史最悠久…")
-            'C4', null, 'F4', null, 'A4', null, 'F4', 'G4',  'A4', null, 'C5', 'A4', 'G4', null, null, 'R',
-            'A4', null, 'BB4','A4', 'G4', null, 'F4', 'D4',  'C4', 'F4', 'A4', 'G4', 'F4', null, null, 'R',
-            'C5', null, 'A4', 'F4', 'D5', null, 'C5', 'A4',  'G4', 'A4', 'BB4','G4', 'C5', null, null, 'R',
-            'A4', null, 'C5', null, 'D5', 'C5', 'BB4','A4',  'G4', 'F4', 'G4', 'E4', 'F4', null, null, 'R'
+            // Re-arranged in dignified F-Major 4/4 (1=F, Moderato) matching the exact 4+4+5 syllable cadence & piano score rhythm:
+            // 1. 海天一片(4)，宏播仁風(4)，屬校遍港九(5)
+            'F4', null, 'A4', 'G4', 'F4', null, null, 'C4',   'D4', null, 'F4', 'G4', 'A4', null, null, 'R',
+            'C5', null, 'A4', 'F4', 'G4', null, 'A4', null,   'G4', null, null, null, 'R',  null, 'R',  'R',
+            // 2. 有教無類(4)，作育英才(4)，歷史最悠久(5)
+            'A4', null, 'C5', 'A4', 'BB4',null, 'A4', 'G4',   'F4', null, 'A4', 'C5', 'D5', null, null, 'R',
+            'C5', null, 'A4', 'F4', 'G4', null, 'E4', null,   'F4', null, null, null, 'R',  null, 'R',  'R',
+            // 3. 晦明風雨(4)，努力前程(4)，良機莫辜負(5)
+            'C5', null, 'C5', 'A4', 'D5', null, 'C5', null,   'BB4',null, 'A4', 'G4', 'A4', null, null, 'R',
+            'G4', null, 'A4', 'BB4','C5', null, 'B4', null,   'C5', null, null, null, 'R',  null, 'R',  'R',
+            // 4. 愛東華(3)，愛母校(3)，他日成材(4)，服務社會報恩厚(7)
+            'C5', null, 'A4', null, 'F4', null, null, 'R',    'D5', null, 'BB4',null, 'G4', null, null, 'R',
+            'C5', 'C5', 'A4', 'F4', 'BB4','A4', 'G4', 'F4',   'G4', null, 'E4', null, 'F4', null, null, 'R'
           ],
           bass: [
-            'F2', 'C3', 'F3', 'C3', 'F2', 'C3', 'D3', 'A2',  'F2', 'C3', 'A2', 'F3', 'C3', 'G2', 'C3', 'E3',
-            'F2', 'C3', 'BB2','F3', 'C3', 'G3', 'D3', 'A2',  'A2', 'F3', 'C3', 'C3', 'F2', 'C3', 'F3', null,
-            'F2', 'C3', 'F3', 'C3', 'BB2','F3', 'F2', 'C3',  'G2', 'D3', 'G2', 'D3', 'C3', 'G2', 'C3', 'E3',
-            'F2', 'C3', 'A2', 'E3', 'BB2','F3', 'D3', 'F3',  'C3', 'A2', 'C3', 'C3', 'F2', 'C3', 'F3', null
+            // Steady choral piano block-chord bass (no techno drumbeat when isHymn=true!)
+            'F2', null, 'C3', null, 'F2', null, 'A2', null,   'BB2',null, 'D3', null, 'F2', null, 'C3', null,
+            'A2', null, 'F2', null, 'C3', null, 'D3', null,   'C3', null, 'G2', null, 'C3', null, null, 'R',
+            'F2', null, 'F3', null, 'G2', null, 'C3', null,   'F2', null, 'A2', null, 'BB2',null, 'D3', null,
+            'C3', null, 'A2', null, 'C3', null, 'C2', null,   'F2', null, 'C3', null, 'F2', null, null, 'R',
+            'F2', null, 'A2', null, 'BB2',null, 'F3', null,   'G2', null, 'C3', null, 'F2', null, 'A2', null,
+            'E2', null, 'C3', null, 'G2', null, 'D3', null,   'C3', null, 'G2', null, 'C3', null, null, 'R',
+            'F2', null, 'C3', null, 'F2', null, 'A2', null,   'BB2',null, 'F3', null, 'G2', null, 'D3', null,
+            'A2', null, 'F2', null, 'BB2',null, 'B2', null,   'C3', null, 'C2', null, 'F2', null, null, 'R'
           ]
         }
       };
 
-      let selectedSongKey = 'eva';
+      let selectedSongKey = 'redsun';
       let selectedTopicKey = 'like_terms';
       let battleMode = 'vs'; // 'vs' (1v1對戰) | 'coop' (合作打Boss)
       const playerDiff = { p1: 'std', p2: 'std' }; // 'basic' | 'std' | 'adv'
@@ -1844,7 +1917,7 @@
         playSubStep(subStep, subBeatDurationSec) {
           if (this.muted || !this.ctx) return;
           const now = this.ctx.currentTime;
-          const song = SONGS[selectedSongKey] || SONGS.eva;
+          const song = SONGS[selectedSongKey] || SONGS.redsun;
           const len = song.melody.length;
           const idx = subStep % len;
 
@@ -1852,32 +1925,40 @@
           const noteToken = song.melody[idx];
           if (noteToken && noteToken !== 'R' && NOTE_FREQ[noteToken]) {
             let holdSteps = 1;
-            while (holdSteps < 6 && song.melody[(idx + holdSteps) % len] === null) {
+            while (holdSteps < 8 && song.melody[(idx + holdSteps) % len] === null) {
               holdSteps++;
             }
-            const noteDur = Math.max(0.14, subBeatDurationSec * holdSteps * 0.92);
-            const leadGain = song.leadWave === 'square' ? 0.095 : (song.leadWave === 'sawtooth' ? 0.135 : 0.21);
-            this.playVoice(NOTE_FREQ[noteToken], now, noteDur, song.leadWave, leadGain);
-            // Warm harmonic layer
-            if (song.leadWave === 'triangle' || song.leadWave === 'sawtooth') {
-              this.playVoice(NOTE_FREQ[noteToken] * (song.leadWave === 'triangle' ? 2 : 0.5), now, noteDur * 0.75, 'sine', 0.06);
+            const noteDur = Math.max(0.16, subBeatDurationSec * holdSteps * 0.94);
+            if (song.isHymn) {
+              // Dignified School Hall Piano + Organ Choral Voicing (No Electronic Drum Kit!)
+              this.playVoice(NOTE_FREQ[noteToken], now, noteDur, 'triangle', 0.24);
+              this.playVoice(NOTE_FREQ[noteToken] * 2, now, noteDur * 0.85, 'sine', 0.08);
+              this.playVoice(NOTE_FREQ[noteToken] * 0.5, now, noteDur * 0.9, 'sine', 0.10);
+            } else {
+              const leadGain = song.leadWave === 'square' ? 0.095 : (song.leadWave === 'sawtooth' ? 0.13 : 0.21);
+              this.playVoice(NOTE_FREQ[noteToken], now, noteDur, song.leadWave, leadGain);
+              if (song.leadWave === 'triangle' || song.leadWave === 'sawtooth') {
+                this.playVoice(NOTE_FREQ[noteToken] * (song.leadWave === 'triangle' ? 2 : 0.5), now, noteDur * 0.75, 'sine', 0.06);
+              }
             }
           }
 
           // Bass accompaniment
           const bassToken = song.bass[idx % song.bass.length];
           if (bassToken && bassToken !== 'R' && NOTE_FREQ[bassToken]) {
-            this.playVoice(NOTE_FREQ[bassToken], now, subBeatDurationSec * 0.85, 'triangle', 0.14);
+            this.playVoice(NOTE_FREQ[bassToken], now, subBeatDurationSec * (song.isHymn ? 1.7 : 0.85), 'triangle', 0.15);
           }
 
-          // Light Rhythm Percussion Pulse
-          if (subStep % 2 === 0) {
-            this.playKick(now);
-          } else {
-            this.playHat(now);
-          }
-          if (subStep % 4 === 2) {
-            this.playSnare(now);
+          // Light Rhythm Percussion Pulse (Disabled on School Song so it sounds like a true assembly hymn!)
+          if (!song.isHymn) {
+            if (subStep % 2 === 0) {
+              this.playKick(now);
+            } else {
+              this.playHat(now);
+            }
+            if (subStep % 4 === 2) {
+              this.playSnare(now);
+            }
           }
         },
 
@@ -1958,11 +2039,11 @@
       const GOOD_WINDOW = 16.0;   // Generous +-16.0% around 86%
       const ROUND_DURATION = 75;  // 75 seconds so slower pace gets multiple full question waves
 
-      // Slower, comfortable falling speeds & spacing so students can read algebraic exponents clearly!
+      // Well-spaced, comfortable falling speeds (1 note every 3 or 4 beats so blocks NEVER crowd!)
       const TEMPOS = {
-        easy: { label: '悠閒慢速 (初學)', bpm: 78, fallDurationMs: 4200, spawnEveryBeats: 2 },
-        normal: { label: '標準適中 (推薦)', bpm: 92, fallDurationMs: 3400, spawnEveryBeats: 2 },
-        hyper: { label: '進階挑戰 (熟練)', bpm: 108, fallDurationMs: 2700, spawnEveryBeats: 2 }
+        easy: { label: '悠閒慢速 (初學)', bpm: 78, fallDurationMs: 4600, spawnEveryBeats: 4 },
+        normal: { label: '標準適中 (推薦)', bpm: 92, fallDurationMs: 3800, spawnEveryBeats: 3 },
+        hyper: { label: '進階挑戰 (熟練)', bpm: 108, fallDurationMs: 3100, spawnEveryBeats: 3 }
       };
 
       let selectedTempoKey = 'normal';
@@ -2344,11 +2425,26 @@
         return arr;
       }
 
-      /* Spawn Challenge Wave (Tailored to Each Player's Difficulty + Tricky Attack!) */
+      /* Spawn Challenge Wave (Single clean block per wave + Anti-Overlap Guard so notes NEVER crowd!) */
       function spawnSymmetricBeatNotes(nowMs) {
         const topic = TOPICS[selectedTopicKey];
         const maxTier = getCurrentMaxTier();
-        const baseLane = Math.floor(Math.random() * 3);
+
+        // Anti-overlap & anti-crowding guard: pick a lane where top 36% of track is completely clear, and max 3 active notes on screen
+        const busyLanes = new Set();
+        let maxActiveCount = 0;
+        ['p1', 'p2'].forEach((pid) => {
+          const active = game.players[pid].notes.filter((n) => !n.judged);
+          if (active.length > maxActiveCount) maxActiveCount = active.length;
+          active.forEach((n) => {
+            if (n.yPct < 36) busyLanes.add(n.lane);
+          });
+        });
+
+        if (maxActiveCount >= 3) return; // Keep screen clean & readable!
+        const freeLanes = [0, 1, 2].filter((l) => !busyLanes.has(l));
+        if (!freeLanes.length) return;
+        const baseLane = randomItem(freeLanes);
 
         if (topic.mode === 'classify') {
           // 3-Lane Classification Mode: Note falls in visual lane, player taps matching category button (0, 1, or 2)!
@@ -2371,6 +2467,7 @@
               lane: baseLane,
               html: chosen.h,
               isLike: true,
+              modeSnapshot: 'classify',
               cat: chosen.cat,
               tip: chosen.tip,
               spawnMs: nowMs,
@@ -2382,9 +2479,9 @@
           return;
         }
 
-        // Hit / Avoid Mode (Like Terms, Index Laws, Equations)
+        // Hit / Avoid Mode (Like Terms, Index Laws, Equations) — strictly 1 clear block per spawn so nothing overlaps!
         const fam = topic.families[game.currentFamilyIdx] || topic.families[0];
-        const isLike = Math.random() < 0.64;
+        const isLike = Math.random() < 0.62;
 
         ['p1', 'p2'].forEach((pid) => {
           const p = game.players[pid];
@@ -2395,7 +2492,7 @@
 
           let displayHtml = item.h;
           let isTricky = false;
-          if (isLike && (p.trickyPending > 0 || (playerDiff[pid] === 'adv' && Math.random() < 0.32)) && item.trick) {
+          if (isLike && (p.trickyPending > 0 || (playerDiff[pid] === 'adv' && Math.random() < 0.30)) && item.trick) {
             displayHtml = item.trick;
             if (p.trickyPending > 0) {
               p.trickyPending--;
@@ -2414,7 +2511,8 @@
             id: game.nextNoteId++,
             lane: baseLane,
             html: displayHtml,
-            isLike,
+            isLike: Boolean(isLike),
+            modeSnapshot: 'hit_avoid',
             cat: null,
             tip: item.tip,
             spawnMs: nowMs,
@@ -2423,38 +2521,6 @@
             el: noteEl
           });
         });
-
-        // Double-lane chord on higher tiers or standard/adv difficulty
-        if (maxTier >= 2 && Math.random() < 0.24) {
-          const secondLane = (baseLane + 1 + Math.floor(Math.random() * 2)) % 3;
-          const secondIsLike = !isLike;
-          ['p1', 'p2'].forEach((pid) => {
-            if (playerDiff[pid] === 'basic') return; // Keep basic difficulty single-note friendly!
-            const p = game.players[pid];
-            if (p.activeUlt) return;
-            const srcArr = secondIsLike ? fam.likes : fam.distractors;
-            const item = randomItem(srcArr);
-            const noteEl = document.createElement('div');
-            noteEl.className = 'note';
-            noteEl.style.left = (secondLane * 33.333) + '%';
-            noteEl.style.top = '-8%';
-            noteEl.innerHTML = item.h;
-            dom[pid].notes.appendChild(noteEl);
-
-            p.notes.push({
-              id: game.nextNoteId++,
-              lane: secondLane,
-              html: item.h,
-              isLike: secondIsLike,
-              cat: null,
-              tip: item.tip,
-              spawnMs: nowMs,
-              yPct: -8,
-              judged: false,
-              el: noteEl
-            });
-          });
-        }
       }
 
       /* Floating Judgement Popup */
@@ -2739,15 +2805,37 @@
               if (n.el.parentNode) n.el.parentNode.removeChild(n.el);
               p.notes.splice(i, 1);
 
-              if (n.isLike) {
+              // Pause miss penalties while player is answering a 10-Combo Ultimate!
+              if (p.activeUlt) {
+                continue;
+              }
+
+              if (n.modeSnapshot === 'classify') {
+                // In 3-lane classify mode every item must be sorted into its category
                 p.combo = 0;
                 p.misses += 1;
                 setFace(pid, '😅');
-                recordMistake(p, n.html, topic.mode === 'classify' ? '漏按分類' : '漏拍目標項', n.tip);
+                recordMistake(p, n.html, '漏按分類', n.tip);
+                spawnFeedback(pid, n.lane, 'MISS 漏分類!', 'miss');
+                updateHud(pid);
+              } else if (n.isLike === true) {
+                // Only TRUE target/like-term items break combo when missed!
+                p.combo = 0;
+                p.misses += 1;
+                setFace(pid, '😅');
+                recordMistake(p, n.html, '漏拍目標項', n.tip);
                 spawnFeedback(pid, n.lane, 'MISS 漏拍!', 'miss');
                 updateHud(pid);
               } else {
-                applyScoreAndBoss(pid, 20);
+                // Non-like / wrong answer item safely avoided! NEVER breaks combo — rewards +30 & +1 COMBO!
+                p.combo += 1;
+                if (p.combo > p.maxCombo) p.maxCombo = p.combo;
+                const avoidPts = applyScoreAndBoss(pid, 30);
+                bumpCombo(pid);
+                spawnFeedback(pid, n.lane, `✔ 成功避開 +${avoidPts}`, 'good');
+                if (p.combo > 0 && p.combo % 10 === 0) {
+                  triggerUltimate(pid);
+                }
                 updateHud(pid);
                 updateTugBar();
               }
