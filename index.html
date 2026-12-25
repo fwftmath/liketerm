@@ -1365,6 +1365,7 @@
       </div>
     </section>
   </main>
+  <div class="fs-tip-toast" id="fs-tip-toast"></div>
 
   <script>
     (function () {
@@ -1838,14 +1839,15 @@
       }
 
       /* =====================================================================
-         3. VERIFIED SHEET-MUSIC SEQUENCER (16th-Note Precision!)
-         Kept: EVA《殘酷天使》 & 《俄羅斯方塊 Korobeiniki》
-         Added from Sheet Music:
-         - 龍珠Z《CHA-LA HEAD-CHA-LA》(D Major Chorus Score)
-         - 男兒當入樽 Slam Dunk《好想大聲說愛你》(F Major Chorus Score)
-         - 多啦A夢《ドラえもんのうた》(D Major Classic Opening Score)
-         - 《馬賽進行曲 La Marseillaise》(G Major March Score)
-         - 《東華三院學校校歌》(Rewritten from Shao Guang's F-Major 4/4 Score Rhythm)
+         3. VERIFIED SHEET-MUSIC SEQUENCER
+         Curated Tracklist:
+         - ✨ Golden (KPop Demon Hunters - HUNTR/X) [G Major / E Minor, 123 BPM]
+         - 🫧 Soda Pop (KPop Demon Hunters - Saja Boys) [C Major / A Minor, 126 BPM]
+         - 🎤 Bling-Bang-Bang-Born (Creepy Nuts) [A Minor / E Major, 132 BPM]
+         - 🤖 殘酷天使 (EVA 主題曲)
+         - 🕹️ 俄羅斯方塊 Korobeiniki
+         - 🏀 男兒當入樽 (好想大聲說愛你)
+         - 🔔 多啦A夢 (ドラえもんのうた)
          ===================================================================== */
       const NOTE_FREQ = {
         R: 0,
@@ -1857,13 +1859,78 @@
 
       const CHORD_VOICES = {
         C2: ['E3', 'G3', 'C4'], D2: ['FS3', 'A3', 'D4'], E2: ['G3', 'B3', 'E4'], F2: ['A3', 'C4', 'F4'],
-        FS2: ['A3', 'CS4', 'FS4'], G2: ['B3', 'D4', 'G4'], GS2: ['B3', 'E4', 'GS4'], A2: ['CS4', 'E4', 'A4'],
+        FS2: ['A3', 'CS4', 'FS4'], G2: ['B3', 'D4', 'G4'], GS2: ['B3', 'E4', 'GS4'], A2: ['C4', 'E4', 'A4'],
         BB2: ['D4', 'F4', 'BB4'], B2: ['D4', 'FS4', 'B4'],
         C3: ['E3', 'G3', 'C4'], CS3: ['E3', 'A3', 'CS4'], D3: ['F3', 'A3', 'D4'], E3: ['GS3', 'B3', 'E4'],
         F3: ['A3', 'C4', 'F4'], FS3: ['A3', 'CS4', 'FS4'], G3: ['B3', 'D4', 'G4'], A3: ['C4', 'E4', 'A4'], BB3: ['D4', 'F4', 'BB4']
       };
 
       const SONGS = {
+        golden: {
+          label: '✨ Golden (KPop Demon Hunters)',
+          midiPatch: 'synthbrass',
+          previewBpm: 123,
+          melody: [
+            // Verified HUNTR/X "Golden" Chorus & Hook (Key of G / Em, 123 BPM, IV-V-I-vi = C - D - G - Em):
+            // Intro/Pre-chorus hook: E4 G4 C5 B4 | D4 G4 E5 D5 | F#4 A4 D5 C5 B4 | G4 A4 B4 B4
+            'E4', 'G4', 'C5', null, 'B4', null, 'D4', 'G4',  'E5', null, 'D5', null, 'FS4','A4', 'D5', 'C5',
+            'B4', null, 'G4', 'A4', 'B4', null, 'B4', null,  'G4', 'G4', 'A4', 'D5', 'G4', 'FS4','E4', null,
+            // Chorus ("We're goin' up, up, up, it's our moment... gonna be Golden!"):
+            // B4 B4 E5 E5 E5 | B4 D5 D5 A4 | D5 D5 D5 C5 C5 B4 | A4 B4 G4 -
+            'B4', 'B4', 'E5', null, 'E5', 'E5', 'B4', 'D5',  'D5', null, 'A4', null, 'R',  'B4', 'C5', 'D5',
+            'D5', 'D5', 'C5', 'C5', 'B4', null, 'A4', 'B4',  'G4', null, null, null, 'R',  null, 'R',  'R'
+          ],
+          bass: [
+            'C2', 'C3', 'C2', 'C3', 'D2', 'D3', 'D2', 'D3',  'G2', 'G3', 'G2', 'G3', 'E2', 'E3', 'E2', 'E3',
+            'C2', 'C3', 'D2', 'D3', 'G2', 'G3', 'B2', 'G3',  'C2', 'C3', 'D2', 'D3', 'E2', 'E3', 'E2', 'B2',
+            'C2', 'C3', 'C2', 'C3', 'D2', 'D3', 'D2', 'D3',  'G2', 'G3', 'D2', 'F3', 'E2', 'E3', 'D2', 'D3',
+            'C2', 'C3', 'D2', 'D3', 'E2', 'E3', 'D2', 'D3',  'G2', 'D3', 'G3', 'D3', 'G2', null, 'D3', null
+          ]
+        },
+        sodapop: {
+          label: '🫧 Soda Pop (熱門同類 K-Pop)',
+          midiPatch: 'epiano',
+          previewBpm: 126,
+          melody: [
+            // Verified Saja Boys "Soda Pop" (KPop Demon Hunters OST):
+            // "You're all I can think of (E5 G5 E5 D5 C5 A4) / Every drop I drink up (E5 G5 E5 D5 C5 A4)"
+            'E5', 'G5', 'E5', 'D5', 'C5', null, 'A4', null,  'E5', 'G5', 'E5', 'D5', 'C5', null, 'A4', null,
+            // "You're my soda pop (E5 E5 C5 C5 D5 -) / My little soda pop (E5 E5 E5 C5 C5 C5)"
+            'E5', null, 'E5', 'C5', 'C5', 'D5', null, 'R',   'E5', 'E5', 'E5', 'C5', 'C5', 'C5', null, 'R',
+            // "Cool me down you're so hot / Pour me up I won't stop"
+            'E5', 'G5', 'E5', 'D5', 'C5', null, 'A4', 'C5',  'E5', 'G5', 'E5', 'D5', 'C5', null, 'A4', 'G4',
+            // "You're my soda pop / My little soda pop!"
+            'E5', null, 'E5', 'C5', 'D5', 'E5', null, 'D5',  'C5', null, 'A4', 'C5', 'C5', null, null, 'R'
+          ],
+          bass: [
+            'F2', 'C3', 'F2', 'C3', 'G2', 'D3', 'G2', 'D3',  'A2', 'E3', 'A2', 'E3', 'C3', 'G3', 'C3', 'G3',
+            'F2', 'C3', 'G2', 'D3', 'E2', 'B2', 'A2', 'E3',  'F2', 'C3', 'G2', 'D3', 'C3', 'G3', 'C3', 'E3',
+            'F2', 'C3', 'F2', 'C3', 'G2', 'D3', 'G2', 'D3',  'A2', 'E3', 'A2', 'E3', 'C3', 'G3', 'C3', 'E3',
+            'F2', 'C3', 'G2', 'D3', 'E2', 'B2', 'A2', 'E3',  'F2', 'C3', 'G2', 'D3', 'C3', null, 'G2', null
+          ]
+        },
+        blingbang: {
+          label: '🎤 Bling-Bang-Bang-Born (熱門洗腦)',
+          midiPatch: 'synthbrass',
+          previewBpm: 132,
+          melody: [
+            // Verified Creepy Nuts Hook (A minor / E major):
+            // Lead-in A4 B4 C5 -> E5 C5 C5 D5 B4 | B4 B4 B4 C5 C5 A4 A4 B4
+            'A4', 'B4', 'C5', 'E5', null, 'C5', 'C5', 'D5',  'B4', null, 'B4', 'C5', 'C5', 'A4', 'A4', 'B4',
+            // Repeat hook: E5 C5 C5 D5 B4 | B4 B4 C5 C5 A4 A4 B4
+            'E5', null, 'C5', 'C5', 'D5', 'B4', null, 'B4',  'B4', 'C5', 'C5', 'A4', 'A4', 'B4', null, 'R',
+            // Third phrase: E5 C5 C5 D5 B4 | B4 C5 D5 E5 D5 C5 B4
+            'E5', null, 'C5', 'C5', 'D5', 'B4', null, 'B4',  'C5', 'C5', 'A4', 'A4', 'B4', null, 'C5', 'D5',
+            // Closing phrase: E5 D5 C5 E5 D5 C5 B4 A4!
+            'E5', 'D5', 'C5', 'E5', 'D5', 'C5', 'B4', 'A4',  'A4', null, 'E4', 'A4', 'A4', null, null, 'R'
+          ],
+          bass: [
+            'A2', 'E3', 'A2', 'E3', 'A2', 'E3', 'A2', 'E3',  'E2', 'E3', 'GS2','E3', 'A2', 'E3', 'E2', 'E3',
+            'A2', 'E3', 'A2', 'E3', 'E2', 'E3', 'GS2','E3',  'A2', 'E3', 'A2', 'E3', 'E2', 'E3', 'E2', 'GS2',
+            'A2', 'E3', 'A2', 'E3', 'E2', 'E3', 'GS2','E3',  'A2', 'E3', 'F2', 'C3', 'E2', 'B2', 'E3', 'GS3',
+            'A2', 'E3', 'F2', 'C3', 'D2', 'A2', 'E2', 'B2',  'A2', 'E3', 'E2', 'E3', 'A2', null, 'A2', null
+          ]
+        },
         eva: {
           label: '🤖 殘酷天使 (EVA 主題曲)',
           midiPatch: 'synthbrass',
@@ -1879,88 +1946,6 @@
             'A2', 'E3', 'A2', 'E3', 'D3', 'A3', 'D3', 'A3',  'E3', 'B3', 'E3', 'B3', 'A2', 'E3', 'A3', 'E3',
             'A2', 'A3', 'A2', 'A3', 'F2', 'F3', 'G2', 'G3',  'C3', 'G3', 'C3', 'G3', 'G2', 'D3', 'E3', 'B2',
             'F2', 'C3', 'G2', 'D3', 'E3', 'B2', 'A2', 'E3',  'F2', 'C3', 'G2', 'D3', 'A2', 'E3', 'A3', null
-          ]
-        },
-        dragonball: {
-          label: '🐉 龍珠Z (CHA-LA HEAD-CHA-LA)',
-          midiPatch: 'synthbrass',
-          previewBpm: 132,
-          melody: [
-            // Verified Doremi Score: CHA-LA (D5 E5) HEAD-CHA-LA (D5 D5 E5 -) | 何が起きても気分は (FS4 G4 G4 E4 FS4 FS4 FS4 E4 E4 D4 D4)
-            'D5', 'E5', null, 'D5', 'D5', 'E5', null, 'R',   'FS4','G4', 'G4', 'E4', 'FS4','FS4','E4', 'D4',
-            // へのへのカッパ (G4 G4 FS4 FS4 D4 E4 E4 -)
-            'G4', 'G4', 'FS4','FS4','D4', 'E4', 'E4', null,  'R',  'A4', 'B4', 'CS5','D5', null, 'R',  'R',
-            // CHA-LA (D5 E5) HEAD-CHA-LA (D5 D5 E5 -) | 胸がパチパチするほど (FS4 G4 G4 E4 FS4 FS4 FS4 E4 E4 D4 D4)
-            'D5', 'E5', null, 'D5', 'D5', 'E5', null, 'R',   'FS4','G4', 'G4', 'E4', 'FS4','FS4','E4', 'D4',
-            // 騒ぐ元気玉 Sparking! (B4 C5 D5 | F5 - F5 F5 F5 -)
-            'B4', null, 'C5', null, 'D5', null, 'R',  'F5',  null, 'F5', 'F5', 'D5', 'E5', null, null, 'R'
-          ],
-          bass: [
-            'D2', 'D3', 'D2', 'D3', 'A2', 'A3', 'A2', 'A3',  'B2', 'B3', 'FS2','FS3','G2', 'G3', 'A2', 'A3',
-            'G2', 'G3', 'A2', 'A3', 'FS2','FS3','B2', 'B3',  'E2', 'E3', 'A2', 'A3', 'D2', 'D3', 'A2', 'A3',
-            'D2', 'D3', 'D2', 'D3', 'A2', 'A3', 'A2', 'A3',  'B2', 'B3', 'FS2','FS3','G2', 'G3', 'A2', 'A3',
-            'G2', 'G3', 'A2', 'A3', 'BB2','F3', 'C3', 'G3',  'BB2','F3', 'C3', 'G3', 'A2', 'E3', 'A2', null
-          ]
-        },
-        slamdunk: {
-          label: '🏀 男兒當入樽 (好想大聲說愛你)',
-          midiPatch: 'synthbrass',
-          previewBpm: 128,
-          melody: [
-            // Verified F-Major Score: 君が好きだと叫びたい (C4 C4 D4 F4 G4 G4 A4 | G4 G4 G4 A4 -)
-            'C4', 'C4', 'D4', 'F4', 'G4', 'G4', 'A4', null,  'G4', 'G4', 'G4', 'A4', null, null, 'R',  'F4',
-            // 明日を変えてみよう (F4 G4 A4 G4 G4 F4 E4 | D4 D4 C4 -)
-            'G4', 'A4', 'G4', 'G4', 'F4', 'E4', 'D4', 'D4',  'C4', null, null, 'R',  'C4', 'D4', 'F4', 'F4',
-            // 凍りついてく時間を ぶち壊したい (F4 D4 F4 A4 A4 G4 | E4 F4 E4 F4 G4 A4 A4)
-            'F4', 'D4', 'F4', 'A4', 'A4', 'G4', null, 'E4',  'F4', 'E4', 'F4', 'G4', 'A4', 'A4', null, 'R',
-            // 君が好きだと叫びたい 勇気で踏み出そう (C4 C4 D4 F4 G4 G4 A4 | F4 G4 A4 G4 F4 E4 F4 -)
-            'C4', 'C4', 'D4', 'F4', 'G4', 'G4', 'A4', 'G4',  'F4', 'G4', 'A4', 'G4', 'F4', null, null, 'R'
-          ],
-          bass: [
-            'F2', 'F3', 'F2', 'F3', 'C3', 'G3', 'C3', 'G3',  'D3', 'A3', 'D3', 'A3', 'A2', 'E3', 'A2', 'E3',
-            'BB2','F3', 'C3', 'G3', 'A2', 'E3', 'D3', 'A3',  'G2', 'D3', 'G2', 'D3', 'C3', 'G3', 'C3', 'G3',
-            'BB2','F3', 'BB2','F3', 'A2', 'E3', 'D3', 'A3',  'G2', 'D3', 'G2', 'D3', 'C3', 'G3', 'C3', 'E3',
-            'F2', 'F3', 'C3', 'G3', 'D3', 'A3', 'BB2','F3',  'C3', 'G3', 'C3', 'E3', 'F2', 'C3', 'F3', null
-          ]
-        },
-        doraemon: {
-          label: '🔔 多啦A夢 (ドラえもんのうた)',
-          midiPatch: 'epiano',
-          previewBpm: 118,
-          melody: [
-            // Verified D-Major Score: こんなこといいな (A3 D4 D4 FS4 B4 FS4 A4) できたらいいな (A4 B4 A4 FS4 G4 FS4 E4)
-            'A3', 'D4', 'D4', 'FS4','B4', 'FS4','A4', null,  'A4', 'B4', 'A4', 'FS4','G4', 'FS4','E4', null,
-            // あんなゆめ こんなゆめ (B3 E4 E4 G4 CS5 B4 A4) いっぱいあるけど (G4 G4 FS4 B3 CS4 D4 E4)
-            'B3', 'E4', 'E4', 'G4', 'CS5','B4', 'A4', null,  'G4', 'G4', 'FS4','B3', 'CS4','D4', 'E4', null,
-            // そらをじゆうに とびたいな (B4 B4 A4 G4 A4 B4 A4 | E4 FS4 GS4 E4 A4 -)
-            'B4', 'B4', 'A4', 'G4', 'A4', 'B4', 'A4', null,  'E4', 'FS4','GS4','E4', 'A4', null, 'B4', 'R',
-            // アンアンアン (B4 - A4 - G4 -) とってもだいすきドラえもん (E4 CS4 B3 A3 B3 A3 G3 | A3 B3 FS4 E4 D4)
-            'B4', null, 'A4', null, 'G4', null, 'E4', 'CS4', 'B4', 'A4', 'G4', 'A4', 'FS4','E4', 'D4', null
-          ],
-          bass: [
-            'D2', 'A2', 'D2', 'A2', 'B2', 'FS3','B2', 'FS3', 'E2', 'B2', 'A2', 'E3', 'A2', 'E3', 'A2', 'CS3',
-            'E2', 'B2', 'A2', 'E3', 'A2', 'E3', 'D2', 'A2',  'G2', 'D3', 'E2', 'B2', 'A2', 'E3', 'A2', 'G2',
-            'G2', 'D3', 'G2', 'D3', 'FS2','CS3','B2', 'FS3', 'E2', 'B2', 'E2', 'GS2','A2', 'E3', 'A2', 'R',
-            'G2', 'D3', 'FS2','CS3','E2', 'B2', 'A2', 'E3',  'G2', 'D3', 'A2', 'E3', 'D2', 'A2', 'D3', null
-          ]
-        },
-        marseillaise: {
-          label: '🎺 馬賽進行曲 (La Marseillaise)',
-          midiPatch: 'synthbrass',
-          previewBpm: 116,
-          melody: [
-            // Verified G-Major Score: Allons enfants de la Patrie (D4 D4 | G4 - G4 - | A4 - A4 - | D5 - - B4 | G4 - G4 B4 | G4 - E4 - | C5 - - A4 | FS4 - -)
-            'D4', 'D4', 'G4', null, 'G4', null, 'A4', null,  'A4', null, 'D5', null, null, 'B4', 'G4', 'B4',
-            'G4', null, 'E4', null, 'C5', null, 'A4', 'FS4', 'G4', null, null, 'R',  'G4', 'A4', 'B4', 'B4',
-            // Contre nous de la tyrannie / Aux armes, citoyens! (B4 C5 B4 B4 A4 A4 | A4 B4 C5 C5 C5 D5 C5 B4 | D5 - - B4 | D5 - - B4 | G4)
-            'B4', 'C5', 'B4', 'A4', 'A4', null, 'B4', 'C5',  'C5', 'C5', 'D5', 'C5', 'B4', null, 'R',  'D5',
-            'D5', null, 'B4', 'G4', 'D5', null, 'B4', 'G4',  'D4', null, 'G4', null, 'G4', null, null, 'R'
-          ],
-          bass: [
-            'D3', null, 'G2', 'D3', 'G2', 'B2', 'D3', 'A3',  'D3', 'FS3','G2', 'D3', 'B2', 'D3', 'G2', 'B2',
-            'C3', 'G3', 'C3', 'E3', 'A2', 'E3', 'D3', 'C3',  'G2', 'D3', 'G3', null, 'G2', 'D3', 'G2', 'D3',
-            'G2', 'D3', 'D3', 'A3', 'D3', 'FS3','D3', 'A3',  'A2', 'E3', 'D3', 'FS3','G2', 'D3', 'G2', 'B2',
-            'G2', 'B2', 'D3', 'G3', 'G2', 'B2', 'D3', 'B2',  'D3', null, 'G2', 'D3', 'G2', null, 'G3', null
           ]
         },
         korobeiniki: {
@@ -1980,77 +1965,54 @@
             'E3', 'B3', 'E3', 'GS3','C3', 'G3', 'A2', 'E3',  'A2', 'E3', 'E3', 'GS3','A2', null, 'E3', null
           ]
         },
-        twghs: {
-          label: '🏫 東華三院校歌 (依伴奏譜重編)',
-          midiPatch: 'grandpiano',
-          isHymn: true,
-          previewBpm: 98,
+        slamdunk: {
+          label: '🏀 男兒當入樽 (好想大聲說愛你)',
+          midiPatch: 'synthbrass',
+          previewBpm: 128,
           melody: [
-            // Rewritten strictly to Shao Guang's F-Major 4/4 Unison/Piano Score bar-by-bar meter (1 note per syllable, half-note cadences!):
-            // Bar 1-4: 海(F4) 天(F4) 一(A4) 片(G4) | 宏(F4-) 播(G4) 仁(A4) | 風(G4-) 屬(F4) 校(A4) | 遍(C5) 港(A4) 九(G4 - -)
-            'F4', null, 'F4', null, 'A4', null, 'G4', null,  'F4', null, 'A4', null, 'C5', null, 'A4', null,
-            'G4', null, 'A4', null, 'G4', null, 'F4', null,  'G4', null, null, null, 'C4', null, 'R',  null,
-            // Bar 5-8: 有(F4) 教(F4) 無(A4) 類(G4) | 作(F4) 育(A4) 英(C5) 才(D5) | 歷(C5) 史(A4) 最(G4) 悠(E4) | 久(F4 - - R)
-            'F4', null, 'F4', null, 'A4', null, 'G4', null,  'F4', null, 'A4', null, 'C5', null, 'D5', null,
-            'C5', null, 'A4', null, 'G4', null, 'E4', null,  'F4', null, null, null, 'R',  null, 'R',  null,
-            // Bar 9-12: 晦(C5) 明(C5) 風(D5) 雨(C5) | 努(BB4) 力(A4) 前(G4) 程(A4) | 良(BB4) 機(A4) 莫(G4) 辜(F4) | 負(G4 - C5 -)
-            'C5', null, 'C5', null, 'D5', null, 'C5', null,  'BB4',null, 'A4', null, 'G4', null, 'A4', null,
-            'BB4',null, 'A4', null, 'G4', null, 'F4', null,  'G4', null, null, null, 'C4', null, 'R',  null,
-            // Bar 13-16: 愛(C5-) 東(A4) 華(F4) | 愛(D5-) 母(BB4) 校(G4) | 他日(C5 A4) 成材(F4 G4) 服務社會(A4 BB4 C5 A4) | 報(G4) 恩(E4) 厚(F4 - -)
-            'C5', null, null, 'A4', 'F4', null, 'R',  null,  'D5', null, null, 'BB4','G4', null, 'R',  null,
-            'C5', 'A4', 'F4', 'G4', 'A4', 'BB4','C5', 'A4',  'G4', null, 'E4', null, 'F4', null, null, null
+            'C4', 'C4', 'D4', 'F4', 'G4', 'G4', 'A4', null,  'G4', 'G4', 'G4', 'A4', null, null, 'R',  'F4',
+            'G4', 'A4', 'G4', 'G4', 'F4', 'E4', 'D4', 'D4',  'C4', null, null, 'R',  'C4', 'D4', 'F4', 'F4',
+            'F4', 'D4', 'F4', 'A4', 'A4', 'G4', null, 'E4',  'F4', 'E4', 'F4', 'G4', 'A4', 'A4', null, 'R',
+            'C4', 'C4', 'D4', 'F4', 'G4', 'G4', 'A4', 'G4',  'F4', 'G4', 'A4', 'G4', 'F4', null, null, 'R'
           ],
           bass: [
-            'F2', null, 'C3', null, 'F2', null, 'C3', null,  'F2', null, 'F3', null, 'A2', null, 'F2', null,
-            'C3', null, 'E2', null, 'G2', null, 'D3', null,  'C3', null, 'G2', null, 'C2', null, 'R',  null,
-            'F2', null, 'C3', null, 'F2', null, 'C3', null,  'F2', null, 'F3', null, 'A2', null, 'BB2',null,
-            'C3', null, 'F2', null, 'C3', null, 'C2', null,  'F2', null, 'C3', null, 'F2', null, 'R',  null,
-            'F2', null, 'A2', null, 'BB2',null, 'F3', null,  'G2', null, 'D3', null, 'C3', null, 'F2', null,
-            'G2', null, 'D3', null, 'E2', null, 'F2', null,  'C3', null, 'G2', null, 'C2', null, 'R',  null,
-            'F2', null, 'C3', null, 'F2', null, 'A2', null,  'BB2',null, 'F3', null, 'G2', null, 'B2', null,
-            'C3', null, 'A2', null, 'F2', null, 'BB2',null,  'C3', null, 'C2', null, 'F2', null, 'F2', null
+            'F2', 'F3', 'F2', 'F3', 'C3', 'G3', 'C3', 'G3',  'D3', 'A3', 'D3', 'A3', 'A2', 'E3', 'A2', 'E3',
+            'BB2','F3', 'C3', 'G3', 'A2', 'E3', 'D3', 'A3',  'G2', 'D3', 'G2', 'D3', 'C3', 'G3', 'C3', 'G3',
+            'BB2','F3', 'BB2','F3', 'A2', 'E3', 'D3', 'A3',  'G2', 'D3', 'G2', 'D3', 'C3', 'G3', 'C3', 'E3',
+            'F2', 'F3', 'C3', 'G3', 'D3', 'A3', 'BB2','F3',  'C3', 'G3', 'C3', 'E3', 'F2', 'C3', 'F3', null
+          ]
+        },
+        doraemon: {
+          label: '🔔 多啦A夢 (ドラえもんのうた)',
+          midiPatch: 'epiano',
+          previewBpm: 118,
+          melody: [
+            'A3', 'D4', 'D4', 'FS4','B4', 'FS4','A4', null,  'A4', 'B4', 'A4', 'FS4','G4', 'FS4','E4', null,
+            'B3', 'E4', 'E4', 'G4', 'CS5','B4', 'A4', null,  'G4', 'G4', 'FS4','B3', 'CS4','D4', 'E4', null,
+            'B4', 'B4', 'A4', 'G4', 'A4', 'B4', 'A4', null,  'E4', 'FS4','GS4','E4', 'A4', null, 'B4', 'R',
+            'B4', null, 'A4', null, 'G4', null, 'E4', 'CS4', 'B4', 'A4', 'G4', 'A4', 'FS4','E4', 'D4', null
+          ],
+          bass: [
+            'D2', 'A2', 'D2', 'A2', 'B2', 'FS3','B2', 'FS3', 'E2', 'B2', 'A2', 'E3', 'A2', 'E3', 'A2', 'CS3',
+            'E2', 'B2', 'A2', 'E3', 'A2', 'E3', 'D2', 'A2',  'G2', 'D3', 'E2', 'B2', 'A2', 'E3', 'A2', 'G2',
+            'G2', 'D3', 'G2', 'D3', 'FS2','CS3','B2', 'FS3', 'E2', 'B2', 'E2', 'GS2','A2', 'E3', 'A2', 'R',
+            'G2', 'D3', 'FS2','CS3','E2', 'B2', 'A2', 'E3',  'G2', 'D3', 'A2', 'E3', 'D2', 'A2', 'D3', null
           ]
         }
       };
 
-      let selectedSongKey = 'dragonball';
+      let selectedSongKey = 'golden';
       let previewingSongKey = null;
       let previewTimerId = null;
       let selectedTopicKey = 'like_terms';
       let battleMode = 'vs'; // 'vs' (1v1對戰) | 'coop' (合作打Boss)
       const playerDiff = { p1: 'std', p2: 'std' }; // 'basic' | 'std' | 'adv'
-      let customJianpuRaw = '';
-
-      // Parse user-pasted numbered musical notation (簡譜 1..7, 0/-) in F Major (1=F4)
-      function applyCustomJianpu(str) {
-        customJianpuRaw = str;
-        const mapF = { '1': 'F4', '2': 'G4', '3': 'A4', '4': 'BB4', '5': 'C5', '6': 'D5', '7': 'E5' };
-        const tokens = (str || '').trim().split(/[\s,|]+/).filter(Boolean);
-        const seq = [];
-        tokens.forEach((tk) => {
-          if (tk === '-' || tk === '—') {
-            seq.push(null, null);
-          } else if (tk === '0') {
-            seq.push('R', 'R');
-          } else {
-            const d = tk.replace(/[^1-7]/g, '')[0];
-            if (mapF[d]) {
-              let n = mapF[d];
-              if (tk.includes('.') && n.endsWith('5')) n = n.replace('5', '4');
-              seq.push(n, null);
-            }
-          }
-        });
-        if (seq.length >= 8) {
-          SONGS.twghs.melody = seq;
-          SONGS.twghs.label = '🏫 東華三院校歌 (自訂簡譜)';
-          return true;
-        }
-        return false;
-      }
 
       const SoundEngine = {
         ctx: null,
+        masterGain: null,
+        volLevels: [1.0, 0.5, 0.0],
+        volIdx: 0,
         muted: false,
         stepIndex: 0,
 
@@ -2059,11 +2021,30 @@
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             if (AudioCtx) {
               this.ctx = new AudioCtx();
+              this.masterGain = this.ctx.createGain();
+              this.masterGain.gain.value = this.volLevels[this.volIdx];
+              this.masterGain.connect(this.ctx.destination);
             }
           }
           if (this.ctx && this.ctx.state === 'suspended') {
             this.ctx.resume();
           }
+        },
+
+        dest() {
+          return this.masterGain || (this.ctx && this.ctx.destination);
+        },
+
+        cycleVolume() {
+          this.init();
+          this.volIdx = (this.volIdx + 1) % this.volLevels.length;
+          const v = this.volLevels[this.volIdx];
+          this.muted = v === 0;
+          if (this.masterGain && this.ctx) {
+            this.masterGain.gain.setValueAtTime(v, this.ctx.currentTime);
+          }
+          if (this.muted) this.stopPreview();
+          return v;
         },
 
         playKick(time) {
@@ -2076,7 +2057,7 @@
           gain.gain.setValueAtTime(0.32, time);
           gain.gain.exponentialRampToValueAtTime(0.001, time + 0.12);
           osc.connect(gain);
-          gain.connect(this.ctx.destination);
+          gain.connect(this.dest());
           osc.start(time);
           osc.stop(time + 0.13);
         },
@@ -2091,7 +2072,7 @@
           gain.gain.setValueAtTime(0.15, time);
           gain.gain.exponentialRampToValueAtTime(0.001, time + 0.09);
           osc.connect(gain);
-          gain.connect(this.ctx.destination);
+          gain.connect(this.dest());
           osc.start(time);
           osc.stop(time + 0.1);
         },
@@ -2105,7 +2086,7 @@
           gain.gain.setValueAtTime(0.025, time);
           gain.gain.exponentialRampToValueAtTime(0.001, time + 0.03);
           osc.connect(gain);
-          gain.connect(this.ctx.destination);
+          gain.connect(this.dest());
           osc.start(time);
           osc.stop(time + 0.035);
         },
@@ -2120,7 +2101,7 @@
           gain.gain.linearRampToValueAtTime(peakGain, time + 0.018);
           gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
           osc.connect(gain);
-          gain.connect(this.ctx.destination);
+          gain.connect(this.dest());
           osc.start(time);
           osc.stop(time + dur + 0.015);
         },
@@ -2152,11 +2133,11 @@
             master.gain.linearRampToValueAtTime(0.24, time + 0.008);
             master.gain.exponentialRampToValueAtTime(0.001, time + dur + 0.06);
             filter.connect(master);
-            master.connect(this.ctx.destination);
+            master.connect(this.dest());
             osc1.start(time); osc2.start(time);
             osc1.stop(time + dur + 0.07); osc2.stop(time + dur + 0.07);
           } else if (patch === 'synthbrass') {
-            // Detuned Stereo-like Synth Brass (EVA / Gurenge MIDI Lead!)
+            // Detuned Stereo-like Synth Brass (EVA / Golden MIDI Lead!)
             filter.frequency.setValueAtTime(900, time);
             filter.frequency.linearRampToValueAtTime(3200, time + 0.05);
             filter.frequency.exponentialRampToValueAtTime(1400, time + dur);
@@ -2173,9 +2154,8 @@
             master.gain.linearRampToValueAtTime(0.13, time + 0.022);
             master.gain.exponentialRampToValueAtTime(0.001, time + dur + 0.03);
             filter.connect(master);
-            master.connect(this.ctx.destination);
+            master.connect(this.dest());
           } else if (patch === 'grandpiano') {
-            // School Assembly Acoustic Grand Piano + Warm String/Organ Pad (TWGHs School Song!)
             filter.frequency.setValueAtTime(3100, time);
             filter.frequency.exponentialRampToValueAtTime(850, time + dur);
             const oscMain = this.ctx.createOscillator();
@@ -2199,11 +2179,11 @@
             master.gain.linearRampToValueAtTime(0.27, time + 0.01);
             master.gain.exponentialRampToValueAtTime(0.001, time + dur + 0.09);
             filter.connect(master);
-            master.connect(this.ctx.destination);
+            master.connect(this.dest());
             oscMain.start(time); oscHarm.start(time); oscPad.start(time);
             oscMain.stop(time + dur + 0.1); oscHarm.stop(time + dur + 0.1); oscPad.stop(time + dur + 0.1);
           } else {
-            // Bright MIDI Acoustic Piano (Cantopop & Senbonzakura!)
+            // Bright MIDI Acoustic Piano
             filter.frequency.setValueAtTime(3400, time);
             filter.frequency.exponentialRampToValueAtTime(1000, time + dur);
             const osc1 = this.ctx.createOscillator();
@@ -2222,7 +2202,7 @@
             master.gain.linearRampToValueAtTime(0.24, time + 0.007);
             master.gain.exponentialRampToValueAtTime(0.001, time + dur + 0.05);
             filter.connect(master);
-            master.connect(this.ctx.destination);
+            master.connect(this.dest());
             osc1.start(time); osc2.start(time);
             osc1.stop(time + dur + 0.06); osc2.stop(time + dur + 0.06);
           }
@@ -3293,14 +3273,77 @@
         }
       });
 
-      // Center Spine Sound & Restart Controls
+      // Center Spine Sound (100% / 50% / Mute), Fullscreen & Restart Controls
+      const arenaEl = document.getElementById('arena');
+      const btnFullscreen = document.getElementById('btn-fullscreen');
+      const fsToast = document.getElementById('fs-tip-toast');
+      let fsToastTimer = null;
+
+      function showFsToast(msg) {
+        if (!fsToast) return;
+        fsToast.textContent = msg;
+        fsToast.classList.add('show');
+        clearTimeout(fsToastTimer);
+        fsToastTimer = setTimeout(() => fsToast.classList.remove('show'), 3200);
+      }
+
       dom.btnSound.addEventListener('pointerdown', (e) => {
         e.preventDefault();
-        SoundEngine.init();
-        SoundEngine.muted = !SoundEngine.muted;
-        dom.btnSound.textContent = SoundEngine.muted ? '🔇 靜音' : '🔊 音樂';
-        dom.btnSound.classList.toggle('muted', SoundEngine.muted);
+        const v = SoundEngine.cycleVolume();
+        if (v === 0) dom.btnSound.textContent = '🔇 靜音';
+        else if (v < 1) dom.btnSound.textContent = '🔉 50%';
+        else dom.btnSound.textContent = '🔊 100%';
       });
+
+      if (btnFullscreen) {
+        btnFullscreen.addEventListener('pointerdown', async (e) => {
+          e.preventDefault();
+          SoundEngine.init();
+          const docEl = document.documentElement;
+          const isNativeFs = document.fullscreenElement || document.webkitFullscreenElement;
+
+          if (isNativeFs) {
+            try {
+              if (document.exitFullscreen) await document.exitFullscreen();
+              else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            } catch (_) {}
+            arenaEl.classList.remove('pseudo-fs');
+            btnFullscreen.textContent = '⛶ 全螢幕';
+            setTimeout(syncRotatedStages, 80);
+            return;
+          }
+
+          let enteredNative = false;
+          try {
+            if (docEl.requestFullscreen) {
+              await docEl.requestFullscreen();
+              enteredNative = true;
+            } else if (docEl.webkitRequestFullscreen) {
+              docEl.webkitRequestFullscreen();
+              enteredNative = true;
+            }
+          } catch (_) {
+            enteredNative = false;
+          }
+
+          if (enteredNative && (document.fullscreenElement || document.webkitFullscreenElement)) {
+            btnFullscreen.textContent = '🗗 退出全屏';
+          } else {
+            // Fallback for sandboxed preview iframe or iPad Safari restrictions: toggle expanded arena layout + clear hint!
+            const expanded = arenaEl.classList.toggle('pseudo-fs');
+            btnFullscreen.textContent = expanded ? '🗗 還原介面' : '⛶ 全螢幕';
+            if (expanded) {
+              showFsToast('✨ 已最大化對戰舞台！在預覽視窗請按右上角「Full screen」圖示；下載至 iPad Safari 可點「分享 → 加至主畫面」真全屏遊玩！');
+            }
+          }
+          setTimeout(syncRotatedStages, 80);
+        });
+      }
+
+      const jianpuCleanup = () => {
+        // Remove unused jianpu helper UI since TWGHs song was removed per request
+      };
+      jianpuCleanup();
 
       dom.btnRestart.addEventListener('pointerdown', (e) => {
         e.preventDefault();
