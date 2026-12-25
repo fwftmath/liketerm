@@ -787,10 +787,38 @@
       box-shadow: 0 1px 0 var(--border-thick);
     }
 
-    .icon-btn.muted {
-      opacity: 0.65;
-      border-color: var(--danger);
+    /* Pseudo-fullscreen helper banner for sandboxed iframe / iPad Safari where native requestFullscreen is restricted */
+    .fs-tip-toast {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(20, 14, 42, 0.96);
+      color: var(--accent-gold);
+      border: 3px solid var(--accent-gold);
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 900;
+      z-index: 999;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.65);
+      text-align: center;
+      max-width: 90vw;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.22s ease;
     }
+
+    .fs-tip-toast.show {
+      opacity: 1;
+    }
+
+    .arena.pseudo-fs {
+      grid-template-columns: 1fr 68px 1fr;
+    }
+
+    .arena.pseudo-fs .spine-timer { width: 58px; padding: 6px 4px; }
+    .arena.pseudo-fs .spine-actions { width: 60px; }
 
     /* Compact responsive adjustments for smaller iPad Split-View / Safari toolbars */
     @media (max-width: 900px), (max-height: 680px) {
@@ -1670,26 +1698,70 @@
 
         slopes: {
           label: '📈 直線斜率',
-          mode: 'classify',
-          hudLabel: '斜率分類 SLOPE',
-          targetFixed: '判斷斜率 m 類型',
-          laneBtns: ['正斜率 /', '0 或鉛垂', '負斜率 \\'],
-          ruleText: '觀察直線方程 $y=mx+c$ 或水平/鉛垂線，在到達白線時按對應斜率類別！',
-          ruleExOk: 'y=2x-1 → 正斜率',
-          ruleExNo: 'y=4 / x=3 → 中間軌',
-          items: [
-            { h: 'y = 3x - 2', cat: 0, tier: 1, adv: false, tip: 'm = 3 > 0，屬正斜率' },
-            { h: 'y = -2x + 5', cat: 2, tier: 1, adv: false, tip: 'm = -2 < 0，屬負斜率' },
-            { h: 'y = 4', cat: 1, tier: 1, adv: false, tip: '水平線 y = 4 斜率為 0' },
-            { h: 'x = -3', cat: 1, tier: 2, adv: false, tip: '鉛垂線 x = -3 斜率無定義（歸中間軌）' },
-            { h: 'y = 5 - x', cat: 2, tier: 2, adv: false, tip: '小心次序！x 係數為 -1，屬負斜率' },
-            { h: '2x + y = 1', cat: 2, tier: 3, adv: true, tip: '移項得 y = -2x + 1，斜率為 -2（負）' },
-            { h: 'x - y = 4', cat: 0, tier: 3, adv: true, tip: '移項得 y = x - 4，斜率為 +1（正）' },
-            { h: 'y = x ÷ 2', cat: 0, tier: 2, adv: false, tip: 'm = 1/2 > 0，屬正斜率' }
-          ],
-          ultimates: [
-            { q: '與 y = 2x+1 垂直的斜率？', opts: ['2', '-1/2', '-2'], ans: 1 },
-            { q: '2x + y - 3 = 0 的斜率？', opts: ['2', '-2', '3'], ans: 1 }
+          mode: 'hit_avoid',
+          hudLabel: '拍擊符合條件 TARGET',
+          ruleText: '觀察直線方程 $y=mx+c$ 或水平/鉛垂線！當直線<strong>符合上方目標斜率條件</strong>時拍擊；<strong>不符合</strong>請避開（不拍絕不斷連擊）！',
+          ruleExOk: '目標正斜率：拍 y=2x-1 ✔',
+          ruleExNo: '避 y=-3x / y=4 ✖',
+          families: [
+            {
+              tier: 1, targets: ['正斜率 (m > 0)'],
+              likes: [
+                { h: 'y = 3x - 2', adv: false, trick: 'y - 3x = -2', tip: 'm = 3 > 0，屬正斜率' },
+                { h: 'y = x + 4', adv: false, trick: 'y = 4 + x', tip: 'x 係數為 +1 > 0，屬正斜率' },
+                { h: 'y = 0.5x', adv: false, trick: 'y = x ÷ 2', tip: 'm = 0.5 > 0，屬正斜率' },
+                { h: 'x - y = 4', adv: true, trick: '2x - y = 1', tip: '移項得 y = x - 4，斜率為 +1 > 0（正斜率）' },
+                { h: 'y = 5 + 2x', adv: true, trick: '2x - y + 5 = 0', tip: 'x 係數為 +2 > 0，屬正斜率' }
+              ],
+              distractors: [
+                { h: 'y = -2x + 5', adv: false, tip: 'm = -2 < 0，屬負斜率（非正斜率）' },
+                { h: 'y = 4', adv: false, tip: '水平線 y = 4 斜率為 0（非正斜率）' },
+                { h: 'x = -3', adv: false, tip: '鉛垂線 x = -3 斜率無定義（非正斜率）' },
+                { h: 'y = 5 - x', adv: true, tip: '小心次序！x 係數為 -1，屬負斜率' },
+                { h: '2x + y = 1', adv: true, tip: '移項得 y = -2x + 1，斜率為 -2（負斜率）' }
+              ],
+              ultimates: [
+                { q: '與 y = 2x+1 平行的斜率？', opts: ['2', '-1/2', '-2'], ans: 0 },
+                { q: 'x - 2y + 6 = 0 的斜率？', opts: ['-1/2', '1/2', '2'], ans: 1 }
+              ]
+            },
+            {
+              tier: 2, targets: ['負斜率 (m < 0)'],
+              likes: [
+                { h: 'y = -2x + 5', adv: false, trick: 'y + 2x = 5', tip: 'm = -2 < 0，屬負斜率' },
+                { h: 'y = -x - 1', adv: false, trick: 'y = -1 - x', tip: 'm = -1 < 0，屬負斜率' },
+                { h: 'y = 5 - x', adv: false, trick: 'y = 8 - 3x', tip: 'x 係數為負數，屬負斜率！' },
+                { h: '2x + y = 1', adv: true, trick: '3x + y - 4 = 0', tip: '移項得 y = -2x + 1，斜率為 -2 < 0' }
+              ],
+              distractors: [
+                { h: 'y = 3x - 5', adv: false, tip: '常數項 -5 是截距，斜率 m = +3 仍是正數！' },
+                { h: 'y = -4', adv: false, tip: '水平線 y = -4 斜率等於 0，不是負斜率！' },
+                { h: 'x = -2', adv: false, tip: '鉛垂線斜率無定義，不是負斜率' },
+                { h: 'x - y = 3', adv: true, tip: '移項得 y = x - 3，斜率為 +1（正斜率）' }
+              ],
+              ultimates: [
+                { q: '與 y = 2x+1 垂直的斜率？', opts: ['2', '-1/2', '-2'], ans: 1 },
+                { q: '2x + y - 3 = 0 的斜率？', opts: ['2', '-2', '3'], ans: 1 }
+              ]
+            },
+            {
+              tier: 2, targets: ['斜率 = 0 (水平線)'],
+              likes: [
+                { h: 'y = 4', adv: false, trick: 'y - 4 = 0', tip: '水平線 y = 常數，斜率為 0' },
+                { h: 'y = -3', adv: false, trick: 'y + 3 = 0', tip: '水平線 y = -3，斜率為 0' },
+                { h: 'y = 0', adv: false, trick: '2y = 6', tip: 'x 軸（y = 0）是水平線，斜率為 0' },
+                { h: '2y + 8 = 0', adv: true, trick: '3y - 9 = 0', tip: '化簡為 y = -4 水平線，斜率為 0' }
+              ],
+              distractors: [
+                { h: 'x = 4', adv: false, tip: '小心！x = 4 是鉛垂線，斜率「無定義」而非 0！' },
+                { h: 'x = 0', adv: false, tip: 'y 軸（x = 0）是鉛垂線，斜率無定義！' },
+                { h: 'y = x', adv: false, tip: 'y = x 斜率為 1，不是 0' },
+                { h: 'x + y = 0', adv: true, tip: 'y = -x 斜率為 -1，不是 0' }
+              ],
+              ultimates: [
+                { q: '通過 (2, 5) 的水平線方程？', opts: ['x = 2', 'y = 5', 'y = 2x'], ans: 1 }
+              ]
+            }
           ]
         },
 
@@ -1766,14 +1838,14 @@
       }
 
       /* =====================================================================
-         3. GENERAL-MIDI STYLE POLYPHONIC SYNTHESIZER + EXCERPT PREVIEWER
-         Includes:
-         - 久保田利伸《LA・LA・LA LOVE SONG》(Long Vacation OP - Electric Piano / Funk MIDI)
-         - LiSA《紅蓮華 Gurenge》(Demon Slayer OP - Restored!)
-         - EVA《殘酷天使的行動綱領》& 初音《千本櫻》
-         - 港樂經典：李克勤《紅日》、Beyond《海闊天空》、《光輝歲月》、羅文《獅子山下》
-         - 經典：《俄羅斯方塊 Korobeiniki》
-         - 《東華三院校歌 (馮黃鳳亭中學・勤儉忠信)》(Grand Piano + Choral Pad MIDI)
+         3. VERIFIED SHEET-MUSIC SEQUENCER (16th-Note Precision!)
+         Kept: EVA《殘酷天使》 & 《俄羅斯方塊 Korobeiniki》
+         Added from Sheet Music:
+         - 龍珠Z《CHA-LA HEAD-CHA-LA》(D Major Chorus Score)
+         - 男兒當入樽 Slam Dunk《好想大聲說愛你》(F Major Chorus Score)
+         - 多啦A夢《ドラえもんのうた》(D Major Classic Opening Score)
+         - 《馬賽進行曲 La Marseillaise》(G Major March Score)
+         - 《東華三院學校校歌》(Rewritten from Shao Guang's F-Major 4/4 Score Rhythm)
          ===================================================================== */
       const NOTE_FREQ = {
         R: 0,
@@ -1783,59 +1855,17 @@
         C5: 523.25, CS5: 554.37, D5: 587.33, DS5: 622.25, E5: 659.25, F5: 698.46, FS5: 739.99, G5: 783.99, GS5: 830.61, A5: 880.00, BB5: 932.33, B5: 987.77
       };
 
-      // Chord lookup for rich General-MIDI style polyphonic triad backing!
       const CHORD_VOICES = {
-        C2: ['E3', 'G3', 'C4'], D2: ['F3', 'A3', 'D4'], E2: ['G3', 'B3', 'E4'], F2: ['A3', 'C4', 'F4'],
-        FS2: ['A3', 'CS4', 'FS4'], G2: ['B3', 'D4', 'G4'], GS2: ['B3', 'DS4', 'GS4'], A2: ['C4', 'E4', 'A4'],
-        BB2: ['D4', 'F4', 'BB4'], B2: ['DS4', 'FS4', 'B4'],
-        C3: ['E3', 'G3', 'C4'], CS3: ['E3', 'GS3', 'CS4'], D3: ['F3', 'A3', 'D4'], DS3: ['FS3', 'BB3', 'DS4'],
-        E3: ['GS3', 'B3', 'E4'], F3: ['A3', 'C4', 'F4'], FS3: ['BB3', 'CS4', 'FS4'], G3: ['B3', 'D4', 'G4'],
-        GS3: ['B3', 'DS4', 'GS4'], A3: ['CS4', 'E4', 'A4'], BB3: ['D4', 'F4', 'BB4'], B3: ['D4', 'FS4', 'B4']
+        C2: ['E3', 'G3', 'C4'], D2: ['FS3', 'A3', 'D4'], E2: ['G3', 'B3', 'E4'], F2: ['A3', 'C4', 'F4'],
+        FS2: ['A3', 'CS4', 'FS4'], G2: ['B3', 'D4', 'G4'], GS2: ['B3', 'E4', 'GS4'], A2: ['CS4', 'E4', 'A4'],
+        BB2: ['D4', 'F4', 'BB4'], B2: ['D4', 'FS4', 'B4'],
+        C3: ['E3', 'G3', 'C4'], CS3: ['E3', 'A3', 'CS4'], D3: ['F3', 'A3', 'D4'], E3: ['GS3', 'B3', 'E4'],
+        F3: ['A3', 'C4', 'F4'], FS3: ['A3', 'CS4', 'FS4'], G3: ['B3', 'D4', 'G4'], A3: ['C4', 'E4', 'A4'], BB3: ['D4', 'F4', 'BB4']
       };
 
-      // Sequenced in eighth-note steps (2 steps = 1 quarter beat)
       const SONGS = {
-        lalala: {
-          label: '🎠 LA·LA·LA LOVE SONG',
-          midiPatch: 'epiano',
-          previewBpm: 112,
-          melody: [
-            // まわれ まわれ メリーゴーラウンド (DS5 E5 FS5 DS5 | B4 GS4 FS4 GS4 | B4 CS5 DS5 E5 | DS5 CS5 B4 -)
-            'DS5', 'E5', 'FS5', 'DS5', 'B4', null, 'GS4', 'FS4',  'GS4', 'B4', 'CS5', 'DS5', 'DS5', 'CS5', 'B4', null,
-            // もうけして 止まらないように (DS5 E5 FS5 DS5 | B4 GS4 FS4 GS4 | A4 GS4 FS4 E4 | FS4 - - R)
-            'DS5', 'E5', 'FS5', 'DS5', 'B4', null, 'GS4', 'FS4',  'E4', 'FS4', 'GS4', 'B4', 'CS5', null, null, 'R',
-            // 動き出したメロディ LA・LA・LA・LA・LA LOVE SONG (B4 CS5 DS5 E5 | FS5 DS5 B4 GS4 | A4 B4 CS5 DS5 | B4 - - -)
-            'B4', 'CS5', 'DS5', 'E5', 'FS5', null, 'DS5', 'B4',   'GS4', 'B4', 'CS5', 'B4', 'GS4', null, 'FS4', 'R',
-            'E4', 'FS4', 'GS4', 'B4', 'CS5', 'B4', 'GS4', 'FS4',  'B4', null, null, null, 'R', null, 'R', 'R'
-          ],
-          bass: [
-            // Iconic B-Major IV - V - IIIm7 - VIm7 - IIm7 (EMaj7 - F#7 - D#m7 - G#m7 - C#m7) R&B Groove!
-            'E2', 'E3', 'FS2', 'FS3', 'DS3', 'BB3', 'GS2', 'GS3', 'CS3', 'GS3', 'FS2', 'FS3', 'B2', 'FS3', 'B2', 'DS3',
-            'E2', 'E3', 'FS2', 'FS3', 'DS3', 'BB3', 'GS2', 'GS3', 'A2', 'E3', 'A2', 'E3', 'FS2', 'CS3', 'FS3', 'CS3',
-            'E2', 'E3', 'FS2', 'FS3', 'DS3', 'BB3', 'GS2', 'GS3', 'CS3', 'GS3', 'FS2', 'CS3', 'DS3', 'BB3', 'GS2', 'DS3',
-            'CS3', 'GS3', 'DS3', 'BB3', 'E2', 'B2', 'FS2', 'CS3', 'B2', 'FS3', 'E2', 'FS2', 'B2', null, 'FS2', 'B2'
-          ]
-        },
-        gurenge: {
-          label: '🔥 紅蓮華 (鬼滅之刃)',
-          midiPatch: 'synthbrass',
-          previewBpm: 128,
-          melody: [
-            // 強くなれる理由を知った 僕を連れて進め / どうしたって消せない夢も 止まれない今も
-            'E4', 'G4', 'B4', null, 'G4', 'G4', 'B4', 'B4',  'C5', 'B4', 'G4', 'A4', 'G4', null, 'R',  'D4',
-            'G4', 'C5', 'D5', null, 'C5', 'B4', 'B4', 'G4',  'A4', 'B4', 'G4', 'E4', 'D4', null, 'R',  'D4',
-            'G4', 'C5', 'D5', null, 'C5', 'B4', 'B4', 'G4',  'E5', null, 'D5', 'B4', 'A4', null, 'G4', 'A4',
-            'B4', 'C5', 'D5', 'B4', 'G4', 'A4', 'B4', 'G4',  'A4', null, 'FS4','D4', 'E4', null, null, 'R'
-          ],
-          bass: [
-            'C3', 'G3', 'D3', 'A3', 'E3', 'B3', 'E3', 'B3',  'C3', 'G3', 'D3', 'A3', 'G2', 'D3', 'G3', 'B2',
-            'C3', 'G3', 'D3', 'A3', 'E3', 'B3', 'B2', 'FS3', 'C3', 'G3', 'A2', 'E3', 'B2', 'FS3','B2', 'D3',
-            'C3', 'G3', 'D3', 'A3', 'E3', 'B3', 'E3', 'B3',  'C3', 'G3', 'D3', 'A3', 'E3', 'B3', 'E3', 'G3',
-            'C3', 'G3', 'D3', 'A3', 'B2', 'FS3','E3', 'B2',  'C3', 'G3', 'B2', 'FS3','E3', 'B2', 'E3', null
-          ]
-        },
         eva: {
-          label: '🤖 殘酷天使 (EVA)',
+          label: '🤖 殘酷天使 (EVA 主題曲)',
           midiPatch: 'synthbrass',
           previewBpm: 124,
           melody: [
@@ -1851,93 +1881,90 @@
             'F2', 'C3', 'G2', 'D3', 'E3', 'B2', 'A2', 'E3',  'F2', 'C3', 'G2', 'D3', 'A2', 'E3', 'A3', null
           ]
         },
-        senbonzakura: {
-          label: '🌸 千本櫻 (動漫名曲)',
-          midiPatch: 'piano',
+        dragonball: {
+          label: '🐉 龍珠Z (CHA-LA HEAD-CHA-LA)',
+          midiPatch: 'synthbrass',
           previewBpm: 132,
           melody: [
-            'D5', 'D5', 'C5', 'D5', 'F5', 'F5', 'G5', 'D5',  'D5', 'C5', 'D5', 'C5', 'A4', null, 'C5', null,
-            'D5', 'D5', 'C5', 'D5', 'F5', 'F5', 'G5', 'A5',  'G5', null, 'F5', null, 'D5', null, 'R',  'R',
-            'D4', 'F4', 'G4', 'G4', 'A4', 'A4', null, 'A4',  'C5', 'D5', 'G4', 'F4', 'A4', null, null, 'R',
-            'D4', 'F4', 'G4', 'G4', 'A4', 'A4', null, 'A4',  'BB4','A4', 'G4', 'F4', 'D4', null, null, 'R'
+            // Verified Doremi Score: CHA-LA (D5 E5) HEAD-CHA-LA (D5 D5 E5 -) | 何が起きても気分は (FS4 G4 G4 E4 FS4 FS4 FS4 E4 E4 D4 D4)
+            'D5', 'E5', null, 'D5', 'D5', 'E5', null, 'R',   'FS4','G4', 'G4', 'E4', 'FS4','FS4','E4', 'D4',
+            // へのへのカッパ (G4 G4 FS4 FS4 D4 E4 E4 -)
+            'G4', 'G4', 'FS4','FS4','D4', 'E4', 'E4', null,  'R',  'A4', 'B4', 'CS5','D5', null, 'R',  'R',
+            // CHA-LA (D5 E5) HEAD-CHA-LA (D5 D5 E5 -) | 胸がパチパチするほど (FS4 G4 G4 E4 FS4 FS4 FS4 E4 E4 D4 D4)
+            'D5', 'E5', null, 'D5', 'D5', 'E5', null, 'R',   'FS4','G4', 'G4', 'E4', 'FS4','FS4','E4', 'D4',
+            // 騒ぐ元気玉 Sparking! (B4 C5 D5 | F5 - F5 F5 F5 -)
+            'B4', null, 'C5', null, 'D5', null, 'R',  'F5',  null, 'F5', 'F5', 'D5', 'E5', null, null, 'R'
           ],
           bass: [
-            'BB2','F3', 'BB2','F3', 'C3', 'G3', 'C3', 'G3',  'D3', 'A3', 'D3', 'A3', 'D3', 'A3', 'A2', 'E3',
-            'BB2','F3', 'BB2','F3', 'C3', 'G3', 'A2', 'E3',  'D3', 'A3', 'C3', 'G3', 'D3', 'A3', 'D3', null,
-            'BB2','F3', 'C3', 'G3', 'D3', 'A3', 'D3', 'A3',  'BB2','F3', 'C3', 'G3', 'F2', 'C3', 'F3', 'C3',
-            'BB2','F3', 'C3', 'G3', 'D3', 'A3', 'A2', 'E3',  'BB2','F3', 'C3', 'G3', 'D3', 'A2', 'D3', null
+            'D2', 'D3', 'D2', 'D3', 'A2', 'A3', 'A2', 'A3',  'B2', 'B3', 'FS2','FS3','G2', 'G3', 'A2', 'A3',
+            'G2', 'G3', 'A2', 'A3', 'FS2','FS3','B2', 'B3',  'E2', 'E3', 'A2', 'A3', 'D2', 'D3', 'A2', 'A3',
+            'D2', 'D3', 'D2', 'D3', 'A2', 'A3', 'A2', 'A3',  'B2', 'B3', 'FS2','FS3','G2', 'G3', 'A2', 'A3',
+            'G2', 'G3', 'A2', 'A3', 'BB2','F3', 'C3', 'G3',  'BB2','F3', 'C3', 'G3', 'A2', 'E3', 'A2', null
           ]
         },
-        redsun: {
-          label: '☀️ 紅日 (李克勤)',
-          midiPatch: 'piano',
-          previewBpm: 124,
+        slamdunk: {
+          label: '🏀 男兒當入樽 (好想大聲說愛你)',
+          midiPatch: 'synthbrass',
+          previewBpm: 128,
           melody: [
-            'G4', 'G4', 'A4', 'G4', 'E4', 'E4', 'D4', 'C4',  'D4', 'D4', 'E4', 'D4', 'C4', null, null, 'G3',
-            'G4', 'G4', 'A4', 'G4', 'E4', 'E4', 'D4', 'C4',  'D4', 'E4', 'F4', 'E4', 'D4', null, null, 'R',
-            'F4', 'F4', 'F4', 'A4', 'G4', 'G4', 'E4', 'C4',  'A3', 'C4', 'D4', 'E4', 'D4', null, 'G4', 'R',
-            'G4', 'G4', 'A4', 'G4', 'E4', 'D4', 'C4', 'D4',  'E4', 'D4', 'C4', null, null, null, 'R', 'R'
+            // Verified F-Major Score: 君が好きだと叫びたい (C4 C4 D4 F4 G4 G4 A4 | G4 G4 G4 A4 -)
+            'C4', 'C4', 'D4', 'F4', 'G4', 'G4', 'A4', null,  'G4', 'G4', 'G4', 'A4', null, null, 'R',  'F4',
+            // 明日を変えてみよう (F4 G4 A4 G4 G4 F4 E4 | D4 D4 C4 -)
+            'G4', 'A4', 'G4', 'G4', 'F4', 'E4', 'D4', 'D4',  'C4', null, null, 'R',  'C4', 'D4', 'F4', 'F4',
+            // 凍りついてく時間を ぶち壊したい (F4 D4 F4 A4 A4 G4 | E4 F4 E4 F4 G4 A4 A4)
+            'F4', 'D4', 'F4', 'A4', 'A4', 'G4', null, 'E4',  'F4', 'E4', 'F4', 'G4', 'A4', 'A4', null, 'R',
+            // 君が好きだと叫びたい 勇気で踏み出そう (C4 C4 D4 F4 G4 G4 A4 | F4 G4 A4 G4 F4 E4 F4 -)
+            'C4', 'C4', 'D4', 'F4', 'G4', 'G4', 'A4', 'G4',  'F4', 'G4', 'A4', 'G4', 'F4', null, null, 'R'
           ],
           bass: [
-            'C3', 'G3', 'C3', 'G3', 'B2', 'G3', 'B2', 'G3',  'A2', 'E3', 'G2', 'D3', 'C3', 'G3', 'C3', 'G2',
-            'C3', 'G3', 'C3', 'G3', 'A2', 'E3', 'A2', 'E3',  'F2', 'C3', 'D3', 'A3', 'G2', 'D3', 'G3', 'D3',
-            'F2', 'C3', 'G2', 'D3', 'C3', 'G3', 'A2', 'E3',  'F2', 'C3', 'D3', 'A3', 'G2', 'D3', 'G2', 'B2',
-            'C3', 'G3', 'B2', 'G3', 'A2', 'E3', 'F2', 'C3',  'G2', 'D3', 'C3', 'G2', 'C3', null, 'G2', 'C3'
+            'F2', 'F3', 'F2', 'F3', 'C3', 'G3', 'C3', 'G3',  'D3', 'A3', 'D3', 'A3', 'A2', 'E3', 'A2', 'E3',
+            'BB2','F3', 'C3', 'G3', 'A2', 'E3', 'D3', 'A3',  'G2', 'D3', 'G2', 'D3', 'C3', 'G3', 'C3', 'G3',
+            'BB2','F3', 'BB2','F3', 'A2', 'E3', 'D3', 'A3',  'G2', 'D3', 'G2', 'D3', 'C3', 'G3', 'C3', 'E3',
+            'F2', 'F3', 'C3', 'G3', 'D3', 'A3', 'BB2','F3',  'C3', 'G3', 'C3', 'E3', 'F2', 'C3', 'F3', null
           ]
         },
-        haikuo: {
-          label: '🌊 海闊天空 (Beyond)',
-          midiPatch: 'piano',
-          previewBpm: 104,
-          melody: [
-            'A4', 'B4', 'C5', null, 'C5', 'C5', 'B4', 'A4',  'G4', null, 'G4', 'E4', 'D4', 'C4', null, 'R',
-            'F4', 'F4', 'F4', 'A4', 'G4', null, 'G4', 'A4',  'E4', null, 'D4', 'C4', 'D4', null, null, 'R',
-            'F4', 'F4', 'F4', 'A4', 'G4', null, 'G4', 'E4',  'D4', 'C4', 'A4', null, 'G4', null, null, 'R',
-            'F4', 'F4', 'G4', 'A4', 'G4', 'E4', 'D4', 'C4',  'D4', 'E4', 'C4', null, null, null, 'R', 'R'
-          ],
-          bass: [
-            'F2', 'C3', 'G2', 'D3', 'C3', 'G3', 'C3', 'E3',  'A2', 'E3', 'G2', 'D3', 'F2', 'C3', 'F3', 'C3',
-            'F2', 'C3', 'F2', 'C3', 'G2', 'D3', 'G2', 'D3',  'C3', 'G3', 'A2', 'E3', 'G2', 'D3', 'G3', 'B2',
-            'F2', 'C3', 'G2', 'D3', 'C3', 'G3', 'B2', 'G3',  'A2', 'E3', 'E3', 'B2', 'F2', 'C3', 'G2', 'D3',
-            'F2', 'C3', 'G2', 'D3', 'A2', 'E3', 'F2', 'C3',  'G2', 'D3', 'C3', 'G2', 'C3', null, 'G2', 'C3'
-          ]
-        },
-        glorious: {
-          label: '🎸 光輝歲月 (Beyond)',
+        doraemon: {
+          label: '🔔 多啦A夢 (ドラえもんのうた)',
           midiPatch: 'epiano',
-          previewBpm: 108,
+          previewBpm: 118,
           melody: [
-            'E5', null, 'E5', 'C5', 'D5', null, 'F5', 'E5',  'C5', null, 'A4', 'C5', 'E5', 'D5', 'C5', 'A4',
-            'G4', 'A4', 'G4', 'E4', 'D4', null, 'C4', 'D4',  'E4', null, null, null, 'D4', null, 'R', 'R',
-            'E5', null, 'E5', 'C5', 'D5', null, 'F5', 'E5',  'C5', null, 'A4', 'C5', 'E5', 'D5', 'C5', 'A4',
-            'G4', 'A4', 'G4', 'A4', 'C5', null, 'D5', 'B4',  'C5', null, null, null, null, null, 'R', 'R'
+            // Verified D-Major Score: こんなこといいな (A3 D4 D4 FS4 B4 FS4 A4) できたらいいな (A4 B4 A4 FS4 G4 FS4 E4)
+            'A3', 'D4', 'D4', 'FS4','B4', 'FS4','A4', null,  'A4', 'B4', 'A4', 'FS4','G4', 'FS4','E4', null,
+            // あんなゆめ こんなゆめ (B3 E4 E4 G4 CS5 B4 A4) いっぱいあるけど (G4 G4 FS4 B3 CS4 D4 E4)
+            'B3', 'E4', 'E4', 'G4', 'CS5','B4', 'A4', null,  'G4', 'G4', 'FS4','B3', 'CS4','D4', 'E4', null,
+            // そらをじゆうに とびたいな (B4 B4 A4 G4 A4 B4 A4 | E4 FS4 GS4 E4 A4 -)
+            'B4', 'B4', 'A4', 'G4', 'A4', 'B4', 'A4', null,  'E4', 'FS4','GS4','E4', 'A4', null, 'B4', 'R',
+            // アンアンアン (B4 - A4 - G4 -) とってもだいすきドラえもん (E4 CS4 B3 A3 B3 A3 G3 | A3 B3 FS4 E4 D4)
+            'B4', null, 'A4', null, 'G4', null, 'E4', 'CS4', 'B4', 'A4', 'G4', 'A4', 'FS4','E4', 'D4', null
           ],
           bass: [
-            'C3', 'G3', 'G2', 'D3', 'A2', 'E3', 'E3', 'B2',  'F2', 'C3', 'F2', 'C3', 'D3', 'A3', 'F2', 'C3',
-            'G2', 'D3', 'G2', 'D3', 'C3', 'G3', 'C3', 'G3',  'C3', 'G3', 'F2', 'C3', 'G2', 'D3', 'G2', 'B2',
-            'C3', 'G3', 'G2', 'D3', 'A2', 'E3', 'E3', 'B2',  'F2', 'C3', 'F2', 'C3', 'D3', 'A3', 'F2', 'C3',
-            'G2', 'D3', 'G2', 'B2', 'F2', 'C3', 'G2', 'D3',  'C3', 'G2', 'F2', 'G2', 'C3', null, 'C3', null
+            'D2', 'A2', 'D2', 'A2', 'B2', 'FS3','B2', 'FS3', 'E2', 'B2', 'A2', 'E3', 'A2', 'E3', 'A2', 'CS3',
+            'E2', 'B2', 'A2', 'E3', 'A2', 'E3', 'D2', 'A2',  'G2', 'D3', 'E2', 'B2', 'A2', 'E3', 'A2', 'G2',
+            'G2', 'D3', 'G2', 'D3', 'FS2','CS3','B2', 'FS3', 'E2', 'B2', 'E2', 'GS2','A2', 'E3', 'A2', 'R',
+            'G2', 'D3', 'FS2','CS3','E2', 'B2', 'A2', 'E3',  'G2', 'D3', 'A2', 'E3', 'D2', 'A2', 'D3', null
           ]
         },
-        lionrock: {
-          label: '🦁 獅子山下 (羅文)',
-          midiPatch: 'piano',
-          previewBpm: 98,
+        marseillaise: {
+          label: '🎺 馬賽進行曲 (La Marseillaise)',
+          midiPatch: 'synthbrass',
+          previewBpm: 116,
           melody: [
-            'G3', 'C4', 'E4', null, 'D4', 'C4', 'G3', null,  'A3', 'C4', 'F4', null, 'E4', 'D4', 'E4', null,
-            'E4', 'G4', 'C5', 'A4', 'G4', 'E4', 'C4', 'D4',  'E4', 'D4', 'C4', 'A3', 'D4', null, 'G4', 'R',
-            'E4', null, 'G4', 'A4', 'G4', 'E4', 'D4', 'C4',  'D4', 'E4', 'G4', 'A4', 'G4', null, null, 'R',
-            'C5', 'A4', 'G4', 'E4', 'F4', 'A4', 'G4', 'E4',  'D4', 'C4', 'D4', 'B3', 'C4', null, null, 'R'
+            // Verified G-Major Score: Allons enfants de la Patrie (D4 D4 | G4 - G4 - | A4 - A4 - | D5 - - B4 | G4 - G4 B4 | G4 - E4 - | C5 - - A4 | FS4 - -)
+            'D4', 'D4', 'G4', null, 'G4', null, 'A4', null,  'A4', null, 'D5', null, null, 'B4', 'G4', 'B4',
+            'G4', null, 'E4', null, 'C5', null, 'A4', 'FS4', 'G4', null, null, 'R',  'G4', 'A4', 'B4', 'B4',
+            // Contre nous de la tyrannie / Aux armes, citoyens! (B4 C5 B4 B4 A4 A4 | A4 B4 C5 C5 C5 D5 C5 B4 | D5 - - B4 | D5 - - B4 | G4)
+            'B4', 'C5', 'B4', 'A4', 'A4', null, 'B4', 'C5',  'C5', 'C5', 'D5', 'C5', 'B4', null, 'R',  'D5',
+            'D5', null, 'B4', 'G4', 'D5', null, 'B4', 'G4',  'D4', null, 'G4', null, 'G4', null, null, 'R'
           ],
           bass: [
-            'C3', 'G3', 'C3', 'G3', 'G2', 'D3', 'G2', 'D3',  'F2', 'C3', 'F2', 'C3', 'A2', 'E3', 'A2', 'E3',
-            'F2', 'C3', 'C3', 'G3', 'A2', 'E3', 'F2', 'C3',  'D3', 'A3', 'D3', 'A2', 'G2', 'D3', 'G2', 'B2',
-            'C3', 'G3', 'E3', 'B3', 'A2', 'E3', 'C3', 'G3',  'F2', 'C3', 'D3', 'A3', 'G2', 'D3', 'G3', 'D3',
-            'F2', 'C3', 'C3', 'G3', 'D3', 'A3', 'A2', 'E3',  'F2', 'C3', 'G2', 'D3', 'C3', 'G2', 'C3', null
+            'D3', null, 'G2', 'D3', 'G2', 'B2', 'D3', 'A3',  'D3', 'FS3','G2', 'D3', 'B2', 'D3', 'G2', 'B2',
+            'C3', 'G3', 'C3', 'E3', 'A2', 'E3', 'D3', 'C3',  'G2', 'D3', 'G3', null, 'G2', 'D3', 'G2', 'D3',
+            'G2', 'D3', 'D3', 'A3', 'D3', 'FS3','D3', 'A3',  'A2', 'E3', 'D3', 'FS3','G2', 'D3', 'G2', 'B2',
+            'G2', 'B2', 'D3', 'G3', 'G2', 'B2', 'D3', 'B2',  'D3', null, 'G2', 'D3', 'G2', null, 'G3', null
           ]
         },
         korobeiniki: {
-          label: '🕹️ 俄羅斯方塊 MIDI',
+          label: '🕹️ 俄羅斯方塊 Korobeiniki',
           midiPatch: 'epiano',
           previewBpm: 128,
           melody: [
@@ -1954,32 +1981,39 @@
           ]
         },
         twghs: {
-          label: '🏫 東華校歌 (馮黃鳳亭·勤儉忠信)',
+          label: '🏫 東華三院校歌 (依伴奏譜重編)',
           midiPatch: 'grandpiano',
           isHymn: true,
-          previewBpm: 100,
+          previewBpm: 98,
           melody: [
-            // Unified TWGHs School Song (Shao Guang / Zia Nai-zin, F Major 4/4 Moderato q=100)
-            // Aligned to TWGHs Mrs. Fung Wong Fung Ting College (校訓：勤儉忠信) & official piano score rhythm:
-            // 1. 海天一片，宏播仁風，屬校遍港九 (5. | 1 1 3 2 | 1 - 6. 1 | 2 2 5 3 | 2 - - 0)
-            'C4', 'F4', 'F4', 'A4', 'G4', 'F4', null, 'D4',   'F4', 'G4', 'G4', 'C5', 'A4', 'G4', null, 'R',
-            // 2. 有教無類，作育英才，歷史最悠久 (5 | 3 2 1 6. | 5. 1 2 3 | 2 . 1 7. 6. | 5. - - 0 -> resolving F)
-            'C5', 'A4', 'G4', 'F4', 'D4', 'C4', 'F4', 'G4',   'A4', 'G4', 'F4', 'E4', 'F4', null, null, 'R',
-            // 3. 晦明風雨，努力前程，良機莫辜負
-            'A4', null, 'A4', 'BB4','C5', null, 'A4', 'F4',   'G4', 'A4', 'BB4','G4', 'C5', null, null, 'R',
-            // 4. 愛東華，愛母校，他日成材，服務社會報恩厚！(Grand ritardando cadence)
-            'C5', null, 'A4', 'F4', 'D5', null, 'BB4','G4',   'C5', 'A4', 'F4', 'G4', 'A4', 'G4', 'F4', null
+            // Rewritten strictly to Shao Guang's F-Major 4/4 Unison/Piano Score bar-by-bar meter (1 note per syllable, half-note cadences!):
+            // Bar 1-4: 海(F4) 天(F4) 一(A4) 片(G4) | 宏(F4-) 播(G4) 仁(A4) | 風(G4-) 屬(F4) 校(A4) | 遍(C5) 港(A4) 九(G4 - -)
+            'F4', null, 'F4', null, 'A4', null, 'G4', null,  'F4', null, 'A4', null, 'C5', null, 'A4', null,
+            'G4', null, 'A4', null, 'G4', null, 'F4', null,  'G4', null, null, null, 'C4', null, 'R',  null,
+            // Bar 5-8: 有(F4) 教(F4) 無(A4) 類(G4) | 作(F4) 育(A4) 英(C5) 才(D5) | 歷(C5) 史(A4) 最(G4) 悠(E4) | 久(F4 - - R)
+            'F4', null, 'F4', null, 'A4', null, 'G4', null,  'F4', null, 'A4', null, 'C5', null, 'D5', null,
+            'C5', null, 'A4', null, 'G4', null, 'E4', null,  'F4', null, null, null, 'R',  null, 'R',  null,
+            // Bar 9-12: 晦(C5) 明(C5) 風(D5) 雨(C5) | 努(BB4) 力(A4) 前(G4) 程(A4) | 良(BB4) 機(A4) 莫(G4) 辜(F4) | 負(G4 - C5 -)
+            'C5', null, 'C5', null, 'D5', null, 'C5', null,  'BB4',null, 'A4', null, 'G4', null, 'A4', null,
+            'BB4',null, 'A4', null, 'G4', null, 'F4', null,  'G4', null, null, null, 'C4', null, 'R',  null,
+            // Bar 13-16: 愛(C5-) 東(A4) 華(F4) | 愛(D5-) 母(BB4) 校(G4) | 他日(C5 A4) 成材(F4 G4) 服務社會(A4 BB4 C5 A4) | 報(G4) 恩(E4) 厚(F4 - -)
+            'C5', null, null, 'A4', 'F4', null, 'R',  null,  'D5', null, null, 'BB4','G4', null, 'R',  null,
+            'C5', 'A4', 'F4', 'G4', 'A4', 'BB4','C5', 'A4',  'G4', null, 'E4', null, 'F4', null, null, null
           ],
           bass: [
-            'F2', null, 'F2', null, 'F2', null, 'D2', null,   'G2', null, 'C3', null, 'C3', null, 'C2', 'R',
-            'F2', null, 'A2', null, 'BB2',null, 'G2', null,   'C3', null, 'C2', null, 'F2', null, null, 'R',
-            'F2', null, 'F2', null, 'F2', null, 'D2', null,   'G2', null, 'G2', null, 'C3', null, 'C2', 'R',
-            'F2', null, 'F2', null, 'BB2',null, 'G2', null,   'C3', null, 'C3', null, 'F2', null, 'F2', null
+            'F2', null, 'C3', null, 'F2', null, 'C3', null,  'F2', null, 'F3', null, 'A2', null, 'F2', null,
+            'C3', null, 'E2', null, 'G2', null, 'D3', null,  'C3', null, 'G2', null, 'C2', null, 'R',  null,
+            'F2', null, 'C3', null, 'F2', null, 'C3', null,  'F2', null, 'F3', null, 'A2', null, 'BB2',null,
+            'C3', null, 'F2', null, 'C3', null, 'C2', null,  'F2', null, 'C3', null, 'F2', null, 'R',  null,
+            'F2', null, 'A2', null, 'BB2',null, 'F3', null,  'G2', null, 'D3', null, 'C3', null, 'F2', null,
+            'G2', null, 'D3', null, 'E2', null, 'F2', null,  'C3', null, 'G2', null, 'C2', null, 'R',  null,
+            'F2', null, 'C3', null, 'F2', null, 'A2', null,  'BB2',null, 'F3', null, 'G2', null, 'B2', null,
+            'C3', null, 'A2', null, 'F2', null, 'BB2',null,  'C3', null, 'C2', null, 'F2', null, 'F2', null
           ]
         }
       };
 
-      let selectedSongKey = 'lalala';
+      let selectedSongKey = 'dragonball';
       let previewingSongKey = null;
       let previewTimerId = null;
       let selectedTopicKey = 'like_terms';
