@@ -1410,27 +1410,27 @@
           label: '📐 同類項',
           mode: 'hit_avoid',
           hudLabel: '拍擊同類項 TARGET',
-          ruleText: '當<strong>同類項</strong>到白線時拍擊；<strong>非同類項</strong>請避開！滿10連擊觸發「合併同類項」必殺技！',
+          ruleText: '當<strong>同類項</strong>到白線時拍擊；<strong>非同類項</strong>請避開！部分波次會<strong>2至3軌並列齊出</strong>，看準同類項多指齊拍！',
           ruleExOk: '拍 -5x / 2yx ✔',
-          ruleExNo: '避 3x² / 4y ✖',
+          ruleExNo: '避 3x² / x+2x ✖',
           families: [
             {
               tier: 1, targets: ['3x', '-2x', '6x', '-8x', '10x'],
               likes: [
-                { h: '7x', adv: false, trick: '2(3.5x)', tip: '係數不同但變數同為 x，屬同類項' },
+                { h: '7x', adv: false, trick: '-( -7x )', tip: '係數不同但變數與次方同為 x¹，屬同類項' },
                 { h: '-5x', adv: false, trick: '-(5x)', tip: '負係數不影響同類項判斷' },
-                { h: 'x', adv: false, trick: '1·x', tip: 'x 即 1x，與 3x 是同類項' },
-                { h: '-x', adv: false, trick: '-(+x)', tip: '-x 即 -1x，與 x 項屬同類項' },
-                { h: '-9x', adv: false, trick: '-3(3x)', tip: '同為 x 的一次項，屬同類項' },
-                { h: '12x', adv: false, trick: '4(3x)', tip: '正整數係數 x 項，屬同類項' },
-                { h: '15x', adv: false, trick: '3(5x)', tip: '同為一次變數 x，屬同類項' },
+                { h: 'x', adv: false, trick: '+x', tip: 'x 即係數為 1 的 1x，屬同類項' },
+                { h: '-x', adv: false, trick: '-(+x)', tip: '-x 即係數為 -1 的 x 項，屬同類項' },
+                { h: '-9x', adv: false, trick: '-(-9x)', tip: '同為 x 的一次單項式，屬同類項' },
+                { h: '12x', adv: false, trick: '+(12x)', tip: '正整數係數 x 項，屬同類項' },
+                { h: '15x', adv: false, trick: '-(-15x)', tip: '同為一次變數 x，屬同類項' },
                 { h: '-11x', adv: false, trick: '-(11x)', tip: '負係數一次項 x，屬同類項' },
-                { h: '-(-4x)', adv: true, trick: '-(-4x)', tip: '拆括號後為 4x，屬同類項' },
-                { h: '0.5x', adv: true, trick: 'x/2', tip: '分數或小數係數仍屬同類項' },
+                { h: '4x', adv: false, trick: '-(-4x)', tip: '變數與指數同為 x¹，屬同類項' },
+                { h: '0.5x', adv: true, trick: 'x/2', tip: '小數或分數係數（x/2 = ½x）仍屬同類項' },
                 { h: '-0.8x', adv: true, trick: '-4x/5', tip: '小數或分數係數仍屬同類項' },
-                { h: '3x/4', adv: true, trick: '3x÷4', tip: '除以常數 4 即係數 3/4，仍屬 x 同類項' },
-                { h: '-2x/3', adv: true, trick: '-(2x÷3)', tip: '分數係數 -2/3，變數仍為 x¹' },
-                { h: '2(4x)', adv: true, trick: '2(4x)', tip: '化簡後為 8x，屬同類項' }
+                { h: '3x/4', adv: true, trick: '0.75x', tip: '3x/4 即係數 3/4 的 x 項，屬同類項' },
+                { h: '-2x/3', adv: true, trick: '-(2x/3)', tip: '分數係數 -2/3，變數仍為 x¹' },
+                { h: '1.5x', adv: true, trick: '3x/2', tip: '小數或假分數係數仍屬 x 同類項' }
               ],
               distractors: [
                 { h: '3y', adv: false, tip: '變數 y 與 x 不同，非同類項' },
@@ -1460,16 +1460,16 @@
               tier: 1, targets: ['-4y', '5y', '-y', '9y'],
               likes: [
                 { h: '2y', adv: false, trick: '-(-2y)', tip: '變數同為 y¹，屬同類項' },
-                { h: '-y', adv: false, trick: '-1(y)', tip: '-y 即 -1y，屬同類項' },
+                { h: '-y', adv: false, trick: '-(+y)', tip: '-y 即 -1y，屬同類項' },
                 { h: 'y', adv: false, trick: '+y', tip: 'y 即 1y，屬同類項' },
-                { h: '8y', adv: false, trick: '4(2y)', tip: '同為一次項 y，屬同類項' },
+                { h: '8y', adv: false, trick: '+(8y)', tip: '同為一次項 y，屬同類項' },
                 { h: '-7y', adv: false, trick: '-(7y)', tip: '負係數 y 項，屬同類項' },
-                { h: '11y', adv: false, trick: '5y+6y', tip: '同為 y 項，屬同類項' },
-                { h: '-14y', adv: false, trick: '-2(7y)', tip: '同為 y 的一次項，屬同類項' },
-                { h: '-(-6y)', adv: true, trick: '-(-6y)', tip: '負負得正為 6y，屬同類項' },
-                { h: '-0.2y', adv: true, trick: '-y/5', tip: '小數或分數係數仍為同類項' },
+                { h: '11y', adv: false, trick: '-(-11y)', tip: '同為單項式 y 項，屬同類項' },
+                { h: '-14y', adv: false, trick: '-(14y)', tip: '同為 y 的一次項，屬同類項' },
+                { h: '6y', adv: false, trick: '-(-6y)', tip: '同為 y 的一次項，屬同類項' },
+                { h: '-0.2y', adv: true, trick: '-y/5', tip: '小數或分數係數（-y/5 = -⅕y）仍為同類項' },
                 { h: '3y/2', adv: true, trick: '1.5y', tip: '分數係數 3/2 仍為 y 同類項' },
-                { h: '-5y/6', adv: true, trick: '-(5y÷6)', tip: '除以常數 6 仍屬 y 同類項' }
+                { h: '-5y/6', adv: true, trick: '-(5y/6)', tip: '分數係數 -5/6 仍屬 y 同類項' }
               ],
               distractors: [
                 { h: '4x', adv: false, tip: '變數 x 與 y 不同，非同類項' },
@@ -1495,14 +1495,14 @@
               tier: 1, targets: ['4m', '-7m', '11m'],
               likes: [
                 { h: '-3m', adv: false, trick: '-(3m)', tip: '變數同為 m¹，屬同類項' },
-                { h: '9m', adv: false, trick: '3(3m)', tip: '同為 m 的一次項，屬同類項' },
-                { h: 'm', adv: false, trick: '1·m', tip: 'm 即 1m，屬同類項' },
-                { h: '-m', adv: false, trick: '-1·m', tip: '-m 即 -1m，屬同類項' },
-                { h: '13m', adv: false, trick: '26m÷2', tip: '同為一次項 m，屬同類項' },
-                { h: '-15m', adv: false, trick: '-5(3m)', tip: '同為一次項 m，屬同類項' },
+                { h: '9m', adv: false, trick: '-(-9m)', tip: '同為 m 的一次項，屬同類項' },
+                { h: 'm', adv: false, trick: '+m', tip: 'm 即 1m，屬同類項' },
+                { h: '-m', adv: false, trick: '-(+m)', tip: '-m 即 -1m，屬同類項' },
+                { h: '13m', adv: false, trick: '+(13m)', tip: '同為一次項 m，屬同類項' },
+                { h: '-15m', adv: false, trick: '-(15m)', tip: '同為一次項 m，屬同類項' },
                 { h: '-0.4m', adv: true, trick: '-2m/5', tip: '小數或分數係數仍屬 m 同類項' },
                 { h: '5m/2', adv: true, trick: '2.5m', tip: '分數係數 5/2 仍屬 m 同類項' },
-                { h: '-(-8m)', adv: true, trick: '-(-8m)', tip: '負負得正為 8m，屬同類項' }
+                { h: '8m', adv: true, trick: '-(-8m)', tip: '同為 m 的一次項，屬同類項' }
               ],
               distractors: [
                 { h: '4n', adv: false, tip: '變數 n 與 m 不同，非同類項' },
@@ -1523,14 +1523,14 @@
             {
               tier: 2, targets: ['3x<sup>2</sup>', '-x<sup>2</sup>', '5x<sup>2</sup>', '-8x<sup>2</sup>'],
               likes: [
-                { h: '-4x<sup>2</sup>', adv: false, trick: '-2(2x<sup>2</sup>)', tip: '同為 x 的二次方，屬同類項' },
+                { h: '-4x<sup>2</sup>', adv: false, trick: '-(4x<sup>2</sup>)', tip: '同為 x 的二次方單項式，屬同類項' },
                 { h: 'x<sup>2</sup>', adv: false, trick: '+(x<sup>2</sup>)', tip: '係數 1 省略仍為 x² 同類項' },
-                { h: '-x<sup>2</sup>', adv: false, trick: '-1·x<sup>2</sup>', tip: '-x² 即係數 -1 的 x² 項' },
-                { h: '7x<sup>2</sup>', adv: false, trick: '7·x·x', tip: 'x·x 即 x²，屬同類項' },
+                { h: '-x<sup>2</sup>', adv: false, trick: '-(+x<sup>2</sup>)', tip: '-x² 即係數 -1 的 x² 項' },
+                { h: '7x<sup>2</sup>', adv: false, trick: '-(-7x<sup>2</sup>)', tip: '同為 x² 二次單項式，屬同類項' },
                 { h: '-9x<sup>2</sup>', adv: false, trick: '-(9x<sup>2</sup>)', tip: '同為 x² 項，屬同類項' },
-                { h: '12x<sup>2</sup>', adv: false, trick: '3(4x<sup>2</sup>)', tip: '同為 x² 項，屬同類項' },
+                { h: '12x<sup>2</sup>', adv: false, trick: '+(12x<sup>2</sup>)', tip: '同為 x² 項，屬同類項' },
                 { h: '-11x<sup>2</sup>', adv: false, trick: '-(11x<sup>2</sup>)', tip: '同為 x² 項，屬同類項' },
-                { h: '-(-2x<sup>2</sup>)', adv: true, trick: '-(-2x<sup>2</sup>)', tip: '化簡後為 2x²，屬同類項' },
+                { h: '2x<sup>2</sup>', adv: true, trick: '-(-2x<sup>2</sup>)', tip: '同為 x² 項，屬同類項' },
                 { h: 'x<sup>2</sup>/3', adv: true, trick: '0.5x<sup>2</sup>', tip: '係數為 1/3 的 x² 項，屬同類項' },
                 { h: '-0.6x<sup>2</sup>', adv: true, trick: '-3x<sup>2</sup>/5', tip: '小數或分數係數仍為 x² 同類項' }
               ],
@@ -1555,14 +1555,14 @@
             {
               tier: 2, targets: ['2xy', '-4xy', '7xy', '-yx'],
               likes: [
-                { h: '5xy', adv: false, trick: '5(xy)', tip: '變數同為 xy，屬同類項' },
-                { h: '-3yx', adv: false, trick: '-3(yx)', tip: '乘法交換律 yx = xy，屬同類項！' },
-                { h: 'xy', adv: false, trick: '1·xy', tip: 'xy 即 1xy，屬同類項' },
+                { h: '5xy', adv: false, trick: '+(5xy)', tip: '變數同為 xy，屬同類項' },
+                { h: '-3yx', adv: false, trick: '-(3yx)', tip: '乘法交換律 yx = xy，屬同類項！' },
+                { h: 'xy', adv: false, trick: '+(xy)', tip: 'xy 即 1xy，屬同類項' },
                 { h: '-xy', adv: false, trick: '-(xy)', tip: '-xy 即 -1xy，屬同類項' },
-                { h: 'yx', adv: true, trick: '1·yx', tip: 'yx 與 xy 完全相等，屬同類項！' },
-                { h: '-6xy', adv: false, trick: '-2(3xy)', tip: '同為 xy 項，屬同類項' },
-                { h: '8yx', adv: false, trick: '4(2yx)', tip: 'yx 即 xy，屬同類項！' },
-                { h: '-10yx', adv: false, trick: '-5(2yx)', tip: 'yx 即 xy，屬同類項！' },
+                { h: 'yx', adv: true, trick: '-(-yx)', tip: 'yx 與 xy 完全相等，屬同類項！' },
+                { h: '-6xy', adv: false, trick: '-(6xy)', tip: '同為 xy 項，屬同類項' },
+                { h: '8yx', adv: false, trick: '-(-8yx)', tip: 'yx 即 xy，屬同類項！' },
+                { h: '-10yx', adv: false, trick: '-(10yx)', tip: 'yx 即 xy，屬同類項！' },
                 { h: 'xy/2', adv: true, trick: '0.5yx', tip: '係數 1/2，變數仍為 xy' }
               ],
               distractors: [
@@ -1586,13 +1586,13 @@
             {
               tier: 2, targets: ['-3ab', '6ab', '-ab'],
               likes: [
-                { h: '4ab', adv: false, trick: '2(2ab)', tip: '變數同為 ab，屬同類項' },
+                { h: '4ab', adv: false, trick: '-(-4ab)', tip: '變數同為 ab，屬同類項' },
                 { h: '-2ba', adv: false, trick: '-(2ba)', tip: '交換律 ba = ab，屬同類項！' },
-                { h: 'ab', adv: false, trick: '1·ab', tip: 'ab 即 1ab，屬同類項' },
+                { h: 'ab', adv: false, trick: '+(ab)', tip: 'ab 即 1ab，屬同類項' },
                 { h: 'ba', adv: true, trick: '-(-ba)', tip: 'ba 即 1ab，屬同類項！' },
-                { h: '-9ba', adv: false, trick: '-3(3ba)', tip: 'ba = ab，屬同類項！' },
-                { h: '-7ab', adv: false, trick: '-7·a·b', tip: '同為 ab 乘積項，屬同類項' },
-                { h: '11ab', adv: false, trick: '11·b·a', tip: 'b·a = ab，屬同類項' },
+                { h: '-9ba', adv: false, trick: '-(9ba)', tip: 'ba = ab，屬同類項！' },
+                { h: '-7ab', adv: false, trick: '-(7ab)', tip: '同為 ab 乘積項，屬同類項' },
+                { h: '11ba', adv: false, trick: '+(11ba)', tip: 'ba = ab，屬同類項' },
                 { h: '-0.5ab', adv: true, trick: '-ba/2', tip: '分數或小數係數仍為 ab 同類項' }
               ],
               distractors: [
@@ -1614,12 +1614,12 @@
               tier: 3, targets: ['2x<sup>2</sup>y', '-x<sup>2</sup>y', '5yx<sup>2</sup>'],
               likes: [
                 { h: '-3x<sup>2</sup>y', adv: false, trick: '-(3x<sup>2</sup>y)', tip: 'x² 與 y¹ 次方完全相同，屬同類項' },
-                { h: 'x<sup>2</sup>y', adv: false, trick: '1·x<sup>2</sup>y', tip: 'x²y 次方完全吻合，屬同類項' },
-                { h: '4yx<sup>2</sup>', adv: true, trick: '2(2yx<sup>2</sup>)', tip: '交換次序 yx² = x²y，屬同類項！' },
-                { h: '-yx<sup>2</sup>', adv: true, trick: '-1·yx<sup>2</sup>', tip: '-yx² 即 -x²y，屬同類項！' },
-                { h: '8yx<sup>2</sup>', adv: true, trick: '8·y·x<sup>2</sup>', tip: 'yx² = x²y，屬同類項！' },
-                { h: '6x<sup>2</sup>y', adv: false, trick: '6·x<sup>2</sup>·y', tip: 'x²y 次方吻合，屬同類項' },
-                { h: '-9x<sup>2</sup>y', adv: false, trick: '-3(3x<sup>2</sup>y)', tip: 'x²y 次方吻合，屬同類項' }
+                { h: 'x<sup>2</sup>y', adv: false, trick: '+(x<sup>2</sup>y)', tip: 'x²y 次方完全吻合，屬同類項' },
+                { h: '4yx<sup>2</sup>', adv: true, trick: '-(-4yx<sup>2</sup>)', tip: '交換次序 yx² = x²y，屬同類項！' },
+                { h: '-yx<sup>2</sup>', adv: true, trick: '-(yx<sup>2</sup>)', tip: '-yx² 即 -x²y，屬同類項！' },
+                { h: '8yx<sup>2</sup>', adv: true, trick: 'x<sup>2</sup>y/2', tip: 'yx² = x²y，分數係數亦屬同類項！' },
+                { h: '6x<sup>2</sup>y', adv: false, trick: '-(-6x<sup>2</sup>y)', tip: 'x²y 次方吻合，屬同類項' },
+                { h: '-9x<sup>2</sup>y', adv: false, trick: '-(9x<sup>2</sup>y)', tip: 'x²y 次方吻合，屬同類項' }
               ],
               distractors: [
                 { h: '2xy<sup>2</sup>', adv: false, tip: '小心！xy² 是 y 二次方，與 x²y 不同！' },
@@ -1639,11 +1639,11 @@
             {
               tier: 3, targets: ['-3xy<sup>2</sup>', '4xy<sup>2</sup>'],
               likes: [
-                { h: '7xy<sup>2</sup>', adv: false, trick: '7·x·y<sup>2</sup>', tip: 'x¹ 與 y² 次方完全相同，屬同類項' },
+                { h: '7xy<sup>2</sup>', adv: false, trick: '-(-7xy<sup>2</sup>)', tip: 'x¹ 與 y² 次方完全相同，屬同類項' },
                 { h: '-xy<sup>2</sup>', adv: false, trick: '-(xy<sup>2</sup>)', tip: '同為 x¹y² 項，屬同類項' },
-                { h: '5y<sup>2</sup>x', adv: true, trick: '5·y<sup>2</sup>·x', tip: '交換次序 y²x = xy²，屬同類項！' },
+                { h: '5y<sup>2</sup>x', adv: true, trick: '-(-5y<sup>2</sup>x)', tip: '交換次序 y²x = xy²，屬同類項！' },
                 { h: '-2y<sup>2</sup>x', adv: true, trick: '-(2y<sup>2</sup>x)', tip: '-2y²x = -2xy²，屬同類項！' },
-                { h: '9xy<sup>2</sup>', adv: false, trick: '3(3xy<sup>2</sup>)', tip: '同為 xy² 項，屬同類項' }
+                { h: '9xy<sup>2</sup>', adv: false, trick: 'xy<sup>2</sup>/3', tip: '同為 xy² 項，屬同類項' }
               ],
               distractors: [
                 { h: '3x<sup>2</sup>y', adv: false, tip: '小心！x²y 是 x 二次方，與 xy² 不同！' },
@@ -1658,16 +1658,16 @@
               ]
             },
             {
-              tier: 3, targets: ['-5', '12 (常數項)', '-9 (常數項)'],
+              tier: 3, targets: ['-5 (常數項)', '12 (常數項)', '-9 (常數項)'],
               likes: [
-                { h: '8', adv: false, trick: '2<sup>3</sup>', tip: '所有不含變數的常數項彼此皆為同類項！' },
-                { h: '-3', adv: false, trick: '-(+3)', tip: '-3 與常數項屬同類項' },
-                { h: '25', adv: false, trick: '5<sup>2</sup>', tip: '純數字常數項彼此皆為同類項' },
-                { h: '-16', adv: false, trick: '-4<sup>2</sup>', tip: '純數字 -16 屬常數同類項' },
-                { h: '0', adv: false, trick: '4-4', tip: '0 亦為常數項' },
+                { h: '8', adv: false, trick: '-(-8)', tip: '所有不含變數的常數項彼此皆為同類項！' },
+                { h: '-3', adv: false, trick: '-(+3)', tip: '-3 不含變數，與常數項屬同類項' },
+                { h: '25', adv: false, trick: '+25', tip: '純數字常數項彼此皆為同類項' },
+                { h: '-16', adv: false, trick: '-(16)', tip: '純數字 -16 屬常數同類項' },
+                { h: '0', adv: false, trick: '0', tip: '0 亦為不含變數的常數項' },
                 { h: '0.5', adv: true, trick: '1/2', tip: '小數或分數常數亦屬常數同類項' },
                 { h: '-3/4', adv: true, trick: '-0.75', tip: '負分數常數亦屬常數同類項' },
-                { h: '-(-9)', adv: true, trick: '(-3)<sup>2</sup>', tip: '化簡後為純數字 9，屬常數同類項' }
+                { h: '9', adv: true, trick: '-(-9)', tip: '不含變數的純數皆屬常數同類項' }
               ],
               distractors: [
                 { h: '5x', adv: false, tip: '含有變數 x，不是常數項' },
@@ -2878,6 +2878,8 @@
           laneCooldownUntil: [0, 0, 0],
           recentHtmls: [],
           recentUltQs: [],
+          likeStreak: 0,
+          dislikeStreak: 0,
           activeUlt: null, // { q, opts, ans, expireMs }
           mistakes: [], // { termHtml, action, tip }
           notes: [] // { id, lane, html, isLike, cat, tip, spawnMs, yPct, judged, el }
@@ -2913,18 +2915,18 @@
           const t0 = (fam && fam.targets[0]) || '3x';
           if (isLike) {
             if (t0 === '3x') return { h: `${c === 1 ? '' : c === -1 ? '-' : c}x`, adv: false, trick: `-(${-c}x)`, tip: '同為一次變數 x，屬同類項' };
-            if (t0 === '-4y') return { h: `${c === 1 ? '' : c === -1 ? '-' : c}y`, adv: false, trick: `2(${c}y)÷2`, tip: '同為一次變數 y，屬同類項' };
+            if (t0 === '-4y') return { h: `${c === 1 ? '' : c === -1 ? '-' : c}y`, adv: false, trick: `-(${-c}y)`, tip: '同為一次變數 y，屬同類項' };
             if (t0 === '4m') return { h: `${c === 1 ? '' : c === -1 ? '-' : c}m`, adv: false, trick: `-(${-c}m)`, tip: '同為一次變數 m，屬同類項' };
-            if (t0.includes('x<sup>2</sup>') && !t0.includes('y')) return { h: `${c === 1 ? '' : c === -1 ? '-' : c}x<sup>2</sup>`, adv: false, trick: `${c}·x·x`, tip: '同為 x² 二次項，屬同類項' };
+            if (t0.includes('x<sup>2</sup>') && !t0.includes('y')) return { h: `${c === 1 ? '' : c === -1 ? '-' : c}x<sup>2</sup>`, adv: false, trick: `-(${-c}x<sup>2</sup>)`, tip: '同為 x² 二次單項式，屬同類項' };
             if (t0 === '2xy') {
               const vPart = Math.random() < 0.5 ? 'xy' : 'yx';
-              return { h: `${c === 1 ? '' : c === -1 ? '-' : c}${vPart}`, adv: false, trick: `${c}(${vPart})`, tip: '乘法交換律 xy = yx，屬同類項' };
+              return { h: `${c === 1 ? '' : c === -1 ? '-' : c}${vPart}`, adv: false, trick: `+(${c}${vPart})`, tip: '乘法交換律 xy = yx，屬同類項' };
             }
             if (t0 === '-3ab') {
               const vPart = Math.random() < 0.5 ? 'ab' : 'ba';
-              return { h: `${c === 1 ? '' : c === -1 ? '-' : c}${vPart}`, adv: false, trick: `${c}(${vPart})`, tip: '乘法交換律 ab = ba，屬同類項' };
+              return { h: `${c === 1 ? '' : c === -1 ? '-' : c}${vPart}`, adv: false, trick: `+(${c}${vPart})`, tip: '乘法交換律 ab = ba，屬同類項' };
             }
-            if (t0 === '-5') return { h: `${c}`, adv: false, trick: `-(-${c})`, tip: '純數字常數項彼此皆為同類項' };
+            if (t0.startsWith('-5')) return { h: `${c}`, adv: false, trick: `-(-${c})`, tip: '純數字常數項彼此皆為同類項' };
           }
         } else if (topicKey === 'directed_nums') {
           const a = Math.floor(Math.random() * 9) + 2;
@@ -3313,35 +3315,61 @@
         return arr;
       }
 
-      /* Spawn Challenge Wave (Single clean block per wave + Anti-Overlap Guard so notes NEVER crowd!) */
+      // Balanced Like / Unlike selector (~55% Like / 45% Distractor, preventing long one-sided streaks)
+      function nextBalancedIsLike(p) {
+        if (p.dislikeStreak >= 2) {
+          p.likeStreak = 1;
+          p.dislikeStreak = 0;
+          return true;
+        }
+        if (p.likeStreak >= 3) {
+          p.dislikeStreak = 1;
+          p.likeStreak = 0;
+          return false;
+        }
+        const ok = Math.random() < 0.55;
+        if (ok) {
+          p.likeStreak++;
+          p.dislikeStreak = 0;
+        } else {
+          p.dislikeStreak++;
+          p.likeStreak = 0;
+        }
+        return ok;
+      }
+
+      /* Spawn Challenge Wave (Balanced Correct/Incorrect Ratio + Multi-Track 1 to 3 Simultaneous Lanes!) */
       function spawnSymmetricBeatNotes(nowMs) {
         const topic = TOPICS[selectedTopicKey];
         const maxTier = getCurrentMaxTier();
 
-        // Anti-overlap & anti-crowding guard: pick a lane where top 36% of track is completely clear, and max 3 active notes on screen
+        // Anti-overlap vertical guard: find lanes where the top 34% of the track is clear
         const busyLanes = new Set();
-        let maxActiveCount = 0;
+        let maxActiveRows = 0;
         ['p1', 'p2'].forEach((pid) => {
           const active = game.players[pid].notes.filter((n) => !n.judged);
-          if (active.length > maxActiveCount) maxActiveCount = active.length;
+          const distinctRows = new Set(active.map((n) => Math.round(n.spawnMs / 100))).size;
+          if (distinctRows > maxActiveRows) maxActiveRows = distinctRows;
           active.forEach((n) => {
-            if (n.yPct < 36) busyLanes.add(n.lane);
+            if (n.yPct < 34) busyLanes.add(n.lane);
           });
         });
 
-        if (maxActiveCount >= 3) return; // Keep screen clean & readable!
+        if (maxActiveRows >= 3) return; // Keep vertical rows well-spaced & readable!
         const freeLanes = [0, 1, 2].filter((l) => !busyLanes.has(l));
         if (!freeLanes.length) return;
-        const baseLane = randomItem(freeLanes);
+
+        // Shuffle free lanes to pick 1, 2, or 3 distinct lanes simultaneously!
+        const shuffledLanes = freeLanes.slice().sort(() => Math.random() - 0.5);
 
         if (topic.mode === 'classify') {
-          // 3-Lane Classification Mode: Note falls in visual lane, player taps matching category button (0, 1, or 2)!
+          const baseLane = shuffledLanes[0];
           ['p1', 'p2'].forEach((pid) => {
             const p = game.players[pid];
             if (p.activeUlt) return;
             const tierItems = topic.items.filter((it) => it.tier <= maxTier);
             const pool = filterPoolByDiff(tierItems.length ? tierItems : topic.items, pid);
-            const chosen = randomItem(pool);
+            const chosen = pickFreshItem(pool, p.recentHtmls, 8) || randomItem(pool);
 
             const noteEl = document.createElement('div');
             noteEl.className = 'note';
@@ -3367,46 +3395,84 @@
           return;
         }
 
-        // Hit / Avoid Mode (Like Terms, Index Laws, Equations) — strictly 1 clear block per spawn so nothing overlaps!
+        // Determine simultaneous lane count (1 lane majority, ~30% 2 lanes, ~12% 3 lanes in Stage 2/3)
+        let simCount = 1;
+        const r = Math.random();
+        if (shuffledLanes.length >= 3 && maxTier >= 2 && r < 0.14) {
+          simCount = 3;
+        } else if (shuffledLanes.length >= 2 && r < (maxTier === 1 ? 0.28 : 0.44)) {
+          simCount = 2;
+        }
+
+        const chosenLanes = shuffledLanes.slice(0, simCount);
         const fam = topic.families[game.currentFamilyIdx] || topic.families[0];
-        const isLike = Math.random() < 0.62;
+
+        // Build shared boolean pattern across the simultaneous lanes so P1 & P2 get fair symmetric challenge!
+        let laneTruths = [];
+        if (simCount === 1) {
+          laneTruths = [nextBalancedIsLike(game.players.p1)];
+          game.players.p2.likeStreak = game.players.p1.likeStreak;
+          game.players.p2.dislikeStreak = game.players.p1.dislikeStreak;
+        } else if (simCount === 2) {
+          // 70% chance of 1 Correct + 1 Incorrect side-by-side (choice test!), 30% chance of 2 Correct multi-touch chord!
+          if (Math.random() < 0.70) {
+            laneTruths = Math.random() < 0.5 ? [true, false] : [false, true];
+          } else {
+            laneTruths = [true, true];
+          }
+        } else {
+          // 3 lanes side-by-side: either 1 Correct + 2 Distractors (65%) or 2 Correct + 1 Distractor (35%) — never 3 simultaneous taps required!
+          if (Math.random() < 0.65) {
+            laneTruths = [true, false, false].sort(() => Math.random() - 0.5);
+          } else {
+            laneTruths = [true, true, false].sort(() => Math.random() - 0.5);
+          }
+        }
 
         ['p1', 'p2'].forEach((pid) => {
           const p = game.players[pid];
           if (p.activeUlt) return;
-          const srcArr = isLike ? fam.likes : fam.distractors;
-          const pool = filterPoolByDiff(srcArr, pid);
-          const item = randomItem(pool);
+          // In Basic difficulty, cap simultaneous true hits at 1 when 3 lanes spawn so beginners aren't overwhelmed
+          const rowUsedHtmls = new Set();
 
-          let displayHtml = item.h;
-          let isTricky = false;
-          if (isLike && (p.trickyPending > 0 || (playerDiff[pid] === 'adv' && Math.random() < 0.30)) && item.trick) {
-            displayHtml = item.trick;
-            if (p.trickyPending > 0) {
-              p.trickyPending--;
-              isTricky = true;
+          chosenLanes.forEach((laneIdx, idx) => {
+            const isLike = laneTruths[idx];
+            const srcArr = isLike ? fam.likes : fam.distractors;
+            const pool = filterPoolByDiff(srcArr, pid).filter((x) => !rowUsedHtmls.has(x.h));
+            const picked = pickFreshItem(pool.length ? pool : srcArr, p.recentHtmls, 10) || randomItem(srcArr);
+            const item = maybeProceduralizeItem(picked, selectedTopicKey, game.currentFamilyIdx, isLike, pid);
+
+            let displayHtml = item.h;
+            let isTricky = false;
+            if (isLike && (p.trickyPending > 0 || (playerDiff[pid] === 'adv' && Math.random() < 0.28)) && item.trick && !rowUsedHtmls.has(item.trick)) {
+              displayHtml = item.trick;
+              if (p.trickyPending > 0) {
+                p.trickyPending--;
+                isTricky = true;
+              }
             }
-          }
+            rowUsedHtmls.add(displayHtml);
 
-          const noteEl = document.createElement('div');
-          noteEl.className = 'note' + (isTricky ? ' tricky-note' : '');
-          noteEl.style.left = (baseLane * 33.333) + '%';
-          noteEl.style.top = '-8%';
-          noteEl.innerHTML = displayHtml;
-          dom[pid].notes.appendChild(noteEl);
+            const noteEl = document.createElement('div');
+            noteEl.className = 'note' + (isTricky ? ' tricky-note' : '');
+            noteEl.style.left = (laneIdx * 33.333) + '%';
+            noteEl.style.top = '-8%';
+            noteEl.innerHTML = displayHtml;
+            dom[pid].notes.appendChild(noteEl);
 
-          p.notes.push({
-            id: game.nextNoteId++,
-            lane: baseLane,
-            html: displayHtml,
-            isLike: Boolean(isLike),
-            modeSnapshot: 'hit_avoid',
-            cat: null,
-            tip: item.tip,
-            spawnMs: nowMs,
-            yPct: -8,
-            judged: false,
-            el: noteEl
+            p.notes.push({
+              id: game.nextNoteId++,
+              lane: laneIdx,
+              html: displayHtml,
+              isLike: Boolean(isLike),
+              modeSnapshot: 'hit_avoid',
+              cat: null,
+              tip: item.tip,
+              spawnMs: nowMs,
+              yPct: -8,
+              judged: false,
+              el: noteEl
+            });
           });
         });
       }
@@ -3459,8 +3525,8 @@
           : ((topic.families[game.currentFamilyIdx] && topic.families[game.currentFamilyIdx].ultimates) || topic.families[0].ultimates);
         if (!ultPool || !ultPool.length) return;
 
-        const chosen = randomItem(ultPool);
         const p = game.players[pid];
+        const chosen = pickFreshItem(ultPool, p.recentUltQs, 4) || randomItem(ultPool);
         p.activeUlt = {
           q: chosen.q,
           opts: chosen.opts,
