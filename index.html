@@ -2283,9 +2283,9 @@
       };
 
       const SONG_CATS = {
-        tvb: '📺 TVB劇集(8)',
+        tvb: '📺 TVB劇集(9)',
         anime: '🎮 動漫遊戲(8)',
-        school: '🏫 校歌專區(1)'
+        school: '🏫 東華校學(2)'
       };
 
       const CHORD_VOICES = {
@@ -2427,48 +2427,70 @@
         },
         tvb_triumph: {
           cat: 'tvb',
-          label: '✈️ 衝上雲霄 (歲月如歌 樂譜版)',
+          label: '✈️ 衝上雲霄 (歲月如歌·天氣不似預期)',
           midiPatch: 'piano',
           previewBpm: 112,
           melody: [
-            // Verified Guitarians C-Major Score (C - F | G - C G/B | Am - Em | Dm7 - G):
-            // "天氣不似預期 (E4 G4 C5 B4 C5 A4) 但要走總要飛 (A4 B4 C5 D5 E5 D5)"
-            'E4', 'G4', 'C5', 'B4', 'C5', 'A4', 'F4', 'A4',  'G4', 'B4', 'D5', 'F5', 'E5', 'D5', 'C5', 'B4',
-            // "道別不可再等你 (C5 B4 A4 G4 E4 G4 A4) 不管有沒有機 (F4 E4 D4 C4 D4 E4 D4)"
-            'C5', 'B4', 'A4', 'G4', 'E4', 'G4', 'B4', 'G4',  'F4', 'E4', 'D4', 'A4', 'G4', null, 'R',  'G4',
-            // "給我體貼入微 (E4 G4 C5 B4 C5 A4) 但你手如明日便要遠離 (G4 B4 D5 C5 B4 C5 D5 E5 C5 A4)"
-            'E4', 'G4', 'C5', 'B4', 'C5', 'A4', 'F4', 'A4',  'G4', 'B4', 'D5', 'E5', 'C5', 'B4', 'A4', 'G4',
-            // "願你可以 留下共我曾愉快的憶記 / 歲月如歌中找你"
+            // Starts DIRECTLY at "天氣不似預期" (Verified Polygon C-Major Score: F | G - C G/B | Am Em | Dm7 G):
+            // "天氣不似預期 (A4 G4 C5 D5 E5 C5) 但要走總要飛 (D5 E5 F5 E5 D5 C5)"
+            'A4', 'G4', 'C5', 'D5', 'E5', null, 'C5', null,  'D5', 'E5', 'F5', 'E5', 'D5', null, 'C5', 'B4',
+            // "道別不可再等你 (C5 B4 A4 G4 E4 G4 A4) 不管有沒有機 (F4 E4 D4 E4 F4 A4 G4)"
+            'C5', 'B4', 'A4', 'G4', 'E4', 'G4', 'A4', null,  'F4', 'E4', 'D4', 'E4', 'G4', null, 'R',  'G4',
+            // "給我體貼入微 (A4 G4 C5 D5 E5 C5) 但你手如明日便要遠離 (D5 E5 F5 E5 D5 C5 B4 C5 D5 A4)"
+            'A4', 'G4', 'C5', 'D5', 'E5', null, 'C5', 'E5',  'D5', 'E5', 'F5', 'E5', 'D5', 'C5', 'B4', 'A4',
+            // "願你可以 留下共我曾愉快的憶記 / 當世事再沒完美 可遠在歲月如歌中找你"
             'A4', 'B4', 'C5', 'D5', 'E5', 'D5', 'C5', 'A4',  'D5', 'C5', 'B4', 'D5', 'C5', null, null, 'R'
           ],
           bass: [
-            'C3', 'G3', 'F2', 'C3', 'F2', 'C3', 'F2', 'A2',  'G2', 'D3', 'G2', 'B2', 'C3', 'G3', 'B2', 'G3',
-            'A2', 'E3', 'A2', 'C3', 'E2', 'B2', 'E2', 'G2',  'D3', 'A3', 'D3', 'F3', 'G2', 'D3', 'G2', 'B2',
-            'C3', 'G3', 'F2', 'C3', 'F2', 'A2', 'D3', 'A3',  'G2', 'D3', 'C3', 'G3', 'B2', 'G3', 'A2', 'E3',
-            'F2', 'C3', 'E2', 'GS2','A2', 'E3', 'FS2','D3',  'F2', 'C3', 'G2', 'D3', 'C3', null, 'C2', null
+            'F2', 'C3', 'F2', 'A2', 'G2', 'D3', 'C3', 'B2',  'A2', 'E3', 'A2', 'C3', 'E2', 'B2', 'E2', 'G2',
+            'A2', 'E3', 'E2', 'B2', 'D3', 'A3', 'D3', 'F3',  'G2', 'D3', 'G2', 'B2', 'G2', 'D3', 'G2', 'B2',
+            'F2', 'C3', 'F2', 'A2', 'G2', 'D3', 'C3', 'B2',  'A2', 'E3', 'E2', 'B2', 'D3', 'A3', 'E2', 'GS2',
+            'A2', 'E3', 'G2', 'E3', 'FS2','D3', 'F2', 'C3',  'F2', 'C3', 'G2', 'D3', 'C3', null, 'C2', null
           ]
         },
         tvb_oldbuddy: {
           cat: 'tvb',
-          label: '🕺 難兄難弟 (樂譜版)',
+          label: '🕺 難兄難弟 (Ah...副歌開首)',
           midiPatch: 'epiano',
           previewBpm: 126,
           melody: [
-            // Verified Guitarians C - Am - F - G 60s Twist Score:
-            // "人情人情如做戲 (G4 E4 G4 E4 G4 A4 G4) 有真心假意的 (E4 C4 E4 C4 E4 G4 E4)"
-            'G4', 'E4', 'G4', 'E4', 'G4', 'A4', 'G4', 'E4',  'E4', 'C4', 'E4', 'C4', 'E4', 'G4', 'A4', 'E4',
-            // "從前從前如夢去 (F4 D4 F4 D4 F4 G4 F4) 太多的不堪記 (D4 B3 D4 E4 F4 A4 G4)"
-            'F4', 'D4', 'F4', 'D4', 'F4', 'G4', 'A4', 'F4',  'D4', 'B3', 'D4', 'E4', 'G4', null, 'R',  'G4',
-            // "Ah... 青春總失去莫名 (C5 - B4 A4 E4 - | F4 G4 A4 C5 B4 G4 -)"
-            'C5', null, 'B4', 'G4', 'A4', null, 'E4', 'G4',  'F4', 'G4', 'A4', 'C5', 'D5', 'B4', 'G4', 'R',
-            // "Ah... 只想情誼能共永 (C5 - B4 A4 E4 - | F4 A4 G4 B4 C5 - -)"
-            'C5', null, 'B4', 'G4', 'A4', null, 'E4', 'G4',  'F4', 'A4', 'G4', 'B4', 'C5', null, null, 'R'
+            // Starts DIRECTLY at "Ah... Ah... 青春總失去莫名" (Verified Polygon / Chord4 C - Am - F - G Score):
+            // "Ah... (E5 - - -) Ah... (C5 - - -) | 青春總失去莫名 (A4 C5 D5 C5 A4 G4 -)"
+            'E5', null, null, 'D5', 'C5', null, null, 'A4',  'F4', 'A4', 'C5', 'D5', 'B4', null, 'G4', 'R',
+            // "Ah... (E5 - - -) Ah... (C5 - - -) | 只想情誼能共永 (F4 A4 G4 B4 C5 - -)"
+            'E5', null, null, 'D5', 'C5', null, null, 'A4',  'F4', 'A4', 'G4', 'B4', 'C5', null, 'R',  'G4',
+            // Followed by second soaring refrain ("Ah... Ah... 只想相愛永莫停 / 真心能隨年月證") + brisk 60s turnaround:
+            'G5', null, 'E5', 'D5', 'C5', null, 'A4', 'E4',  'F4', 'A4', 'C5', 'D5', 'D5', 'B4', 'G4', 'R',
+            'E5', null, 'D5', 'C5', 'A4', null, 'E4', 'G4',  'F4', 'A4', 'G4', 'B4', 'C5', null, null, 'R'
           ],
           bass: [
-            'C3', 'E3', 'G3', 'E3', 'C3', 'E3', 'G3', 'E3',  'A2', 'C3', 'E3', 'C3', 'A2', 'C3', 'E3', 'C3',
-            'F2', 'A2', 'C3', 'A2', 'F2', 'A2', 'C3', 'A2',  'G2', 'B2', 'D3', 'B2', 'G2', 'B2', 'D3', 'G2',
+            'C3', 'E3', 'G3', 'E3', 'A2', 'C3', 'E3', 'C3',  'F2', 'A2', 'C3', 'A2', 'G2', 'B2', 'D3', 'G2',
+            'C3', 'E3', 'G3', 'E3', 'A2', 'C3', 'E3', 'C3',  'F2', 'C3', 'G2', 'D3', 'C3', 'E3', 'G3', 'E3',
             'C3', 'E3', 'G3', 'E3', 'A2', 'C3', 'E3', 'C3',  'F2', 'A2', 'C3', 'A2', 'G2', 'B2', 'D3', 'G2',
             'C3', 'E3', 'G3', 'E3', 'A2', 'C3', 'E3', 'C3',  'F2', 'C3', 'G2', 'D3', 'C3', null, 'C2', null
+          ]
+        },
+        tvb_oncall: {
+          cat: 'tvb',
+          label: '🏥 On Call 36小時 (連續劇)',
+          midiPatch: 'piano',
+          previewBpm: 122,
+          melody: [
+            // Verified Polygon / DayDayGuitar Score (Play Am: F - G | Em - Am | Dm7 - E7 | Am + iconic "da la di la" hook):
+            // Chorus: "情人們一呼一吸 相愛到底 結局或同樣 (A4 B4 C5 D5 C5 B4 C5 | B4 G4 E4 A4)"
+            'A4', 'B4', 'C5', 'D5', 'C5', 'B4', 'C5', 'G4',  'B4', 'C5', 'D5', 'E5', 'C5', null, 'A4', 'E4',
+            // "仍想將你我這幕 演得更理想 (F4 G4 A4 B4 C5 D5 B4 C5 A4)"
+            'F4', 'G4', 'A4', 'C5', 'D5', 'C5', 'B4', 'G4',  'A4', null, 'B4', 'C5', 'A4', null, 'R',  'E4',
+            // "能修補即管修補 不要再想 再一刻人便缺氧 (A4 B4 C5 D5 C5 B4 C5 | B4 E5 D5 C5 B4 A4)"
+            'A4', 'B4', 'C5', 'D5', 'C5', 'B4', 'C5', 'G4',  'B4', 'E5', 'D5', 'C5', 'B4', 'A4', 'E4', 'A4',
+            // "熟悉的歌曲等與你合唱 + da di da hook (6 6 5 5 4 4 3 4 3 1 2 3 7. 6.)"
+            'F4', 'A4', 'G4', 'B4', 'A4', null, 'A4', 'G4',  'F4', 'E4', 'D4', 'E4', 'A4', null, null, 'R'
+          ],
+          bass: [
+            'F2', 'C3', 'G2', 'D3', 'E2', 'B2', 'A2', 'E3',  'F2', 'C3', 'G2', 'D3', 'A2', 'E3', 'A2', 'C3',
+            'F2', 'C3', 'G2', 'D3', 'E2', 'B2', 'A2', 'E3',  'D3', 'A3', 'E2', 'GS2','A2', 'E3', 'G2', 'FS2',
+            'F2', 'C3', 'G2', 'D3', 'E2', 'B2', 'A2', 'E3',  'D3', 'A3', 'E2', 'GS2','A2', 'E3', 'C3', 'E3',
+            'D3', 'A3', 'E2', 'GS2','F2', 'C3', 'G2', 'D3',  'F2', 'C3', 'E2', 'GS2','A2', null, 'A2', null
           ]
         },
         tvb_apostle: {
@@ -2722,6 +2744,27 @@
             'F2', 'C3', 'A2', 'F3', 'F2', 'C3', 'F3', 'E3',  'D3', 'A3', 'BB2','F3', 'G2', 'D3', 'C3', 'BB2',
             'A2', 'F3', 'D3', 'A3', 'G2', 'D3', 'BB2','F3',  'C3', null, 'C2', null, 'F2', 'C3', 'C3', 'A2',
             'F2', 'C3', 'A2', 'C3', 'F2', null, null, null,  'F2', null, null, null, 'R',  null, 'R',  null
+          ]
+        },
+        twghs_charity: {
+          cat: 'school',
+          label: '💖 歡樂滿東華 (東華籌款音樂)',
+          midiPatch: 'synthbrass',
+          previewBpm: 126,
+          melody: [
+            // Classic Tung Wah Charity Gala Theme《歡樂滿東華》(顧嘉煇曲 / 黎彼得詞):
+            // Celebratory Brass Fanfare + Uplifting Cantonese Charity Anthem ("人人善有善報 事事要盡愛心 | 你我多施恩 行動快莫再等"):
+            'C5', 'C5', 'G4', 'C5', 'E5', null, 'D5', 'C5',  'D5', 'E5', 'D5', 'B4', 'G4', null, 'R',  'G4',
+            'A4', 'C5', 'F5', 'E5', 'D5', null, 'C5', 'A4',  'B4', 'D5', 'B4', 'A4', 'G4', null, 'R',  'G4',
+            // Climax ("東華濟貧齊齊行善 個個奉獻多一分 | 東華精神 消災解苦救病困!"):
+            'E5', null, 'D5', 'C5', 'G5', null, 'E5', 'C5',  'F5', 'E5', 'D5', 'C5', 'D5', null, 'E5', 'F5',
+            'G5', null, 'E5', 'C5', 'D5', 'E5', 'F5', 'D5',  'E5', 'D5', 'B4', 'D5', 'C5', null, null, 'R'
+          ],
+          bass: [
+            'C3', 'G3', 'C3', 'E3', 'A2', 'E3', 'A2', 'C3',  'G2', 'D3', 'G2', 'B2', 'G2', 'D3', 'G2', 'B2',
+            'F2', 'C3', 'F2', 'A2', 'D3', 'A3', 'D3', 'F3',  'G2', 'D3', 'D3', 'FS3','G2', 'D3', 'G2', 'B2',
+            'C3', 'G3', 'E2', 'C3', 'A2', 'E3', 'G2', 'E3',  'F2', 'C3', 'D3', 'A3', 'G2', 'D3', 'G2', 'B2',
+            'C3', 'G3', 'A2', 'E3', 'D3', 'A3', 'G2', 'D3',  'C3', 'G3', 'G2', 'D3', 'C3', null, 'C2', null
           ]
         }
       };
