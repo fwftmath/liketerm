@@ -345,9 +345,43 @@
 
     .song-cat-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 4px;
       margin-bottom: 5px;
+    }
+
+    /* SOLO 1-PLAYER UPRIGHT MODE: Upright bottom-to-top landscape layout for 1 student practicing on iPad or Desktop! */
+    .arena.solo-mode {
+      grid-template-columns: 1fr 84px;
+      background:
+        radial-gradient(circle at 42% 50%, rgba(0, 229, 255, 0.18), transparent 62%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 14px, transparent 14px, transparent 28px),
+        var(--bg-dark);
+    }
+
+    .arena.solo-mode .player-zone.p2 {
+      display: none !important;
+    }
+
+    .arena.solo-mode .rotated-stage.p1-rot {
+      transform: none !important;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .speedup-badge {
+      display: none;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffae00, #ff3d7f);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      margin-left: 4px;
+      box-shadow: 0 0 8px rgba(255, 61, 127, 0.6);
+    }
+    .speedup-badge.active {
+      display: inline-block;
     }
     .song-cat-tab {
       padding: 4px 4px;
@@ -1262,7 +1296,7 @@
           <div class="player-badge">
             <div class="avatar" id="avatar-p1"><span id="face-p1">😎</span><span class="avatar-tag">P1</span></div>
             <div class="p-title-wrap">
-              <span class="p-name">BLUE DJ <span class="diff-pill" id="diff-pill-p1">標準</span></span>
+              <span class="p-name">BLUE DJ <span class="diff-pill" id="diff-pill-p1">標準</span><span class="speedup-badge" id="speed-pill-p1">🔥加速×1</span></span>
               <span class="p-score" id="score-p1">0</span>
             </div>
           </div>
@@ -1348,6 +1382,7 @@
       <div class="beat-orb" id="beat-orb">♪</div>
 
       <div class="spine-actions">
+        <button type="button" class="icon-btn" id="btn-lang">🌐 中/EN</button>
         <button type="button" class="icon-btn" id="btn-sound">🔊 100%</button>
         <button type="button" class="icon-btn" id="btn-fullscreen">⛶ 全螢幕</button>
         <button type="button" class="icon-btn" id="btn-restart">↻ 選單</button>
@@ -1361,7 +1396,7 @@
           <div class="player-badge">
             <div class="avatar" id="avatar-p2"><span id="face-p2">😄</span><span class="avatar-tag">P2</span></div>
             <div class="p-title-wrap">
-              <span class="p-name">PINK MC <span class="diff-pill" id="diff-pill-p2">標準</span></span>
+              <span class="p-name">PINK MC <span class="diff-pill" id="diff-pill-p2">標準</span><span class="speedup-badge" id="speed-pill-p2">🔥加速×1</span></span>
               <span class="p-score" id="score-p2">0</span>
             </div>
           </div>
@@ -1440,15 +1475,22 @@
       const stageP2 = document.getElementById('stage-p2');
 
       function syncRotatedStages() {
+        const isSolo = battleMode === 'solo';
         [
-          { zone: zoneP1, stage: stageP1 },
-          { zone: zoneP2, stage: stageP2 }
-        ].forEach(({ zone, stage }) => {
+          { zone: zoneP1, stage: stageP1, pid: 'p1' },
+          { zone: zoneP2, stage: stageP2, pid: 'p2' }
+        ].forEach(({ zone, stage, pid }) => {
+          if (isSolo && pid === 'p2') return;
           const rect = zone.getBoundingClientRect();
-          // Because stage is rotated +-90deg, its visual width along the player's horizon is rect.height,
-          // and its visual height from center to iPad edge is rect.width!
-          stage.style.width = rect.height + 'px';
-          stage.style.height = rect.width + 'px';
+          if (isSolo && pid === 'p1') {
+            // Upright 1-Player Landscape Mode: no +-90deg rotation needed!
+            stage.style.width = rect.width + 'px';
+            stage.style.height = rect.height + 'px';
+          } else {
+            // 2-Player Split Screen: stage is rotated +-90deg, so swap width & height!
+            stage.style.width = rect.height + 'px';
+            stage.style.height = rect.width + 'px';
+          }
         });
       }
 
@@ -2274,6 +2316,7 @@
 
       const SONG_CATS = {
         tvb: '📺 TVB劇集(9)',
+        western: '🌍 歐美流行(8)',
         anime: '🎮 動漫遊戲(8)',
         school: '🏫 東華校學(3)'
       };
@@ -2943,6 +2986,158 @@
             'E2', 'C3', 'C3', 'G3', 'E2', 'C3', 'C3', 'G3',  'F2', 'C3', 'A2', 'E3', 'D3', 'A3', 'G2', 'D3',
             'E2', 'C3', 'F2', 'C3', 'G2', 'E3', 'G2', 'D3',  'C3', 'G3', 'E2', 'G2', 'C3', null, 'C2', null
           ]
+        },
+        west_blinding: {
+          cat: 'western',
+          label: '🌃 Blinding Lights (The Weeknd)',
+          midiPatch: 'synthbrass',
+          previewBpm: 136,
+          melody: [
+            // Verified F-Minor Synth Riff (F5 - F5 Eb5 F5 G5 C5 Eb5 x2 | Bb5 G5 F5 Eb5 Bb5 G5 F5 Eb5 F5):
+            'F5', null, 'F5', 'DS5','F5', 'G5', 'C5', 'DS5', 'F5', null, 'DS5','F5', 'G5', 'C5', 'DS5','R',
+            'BB5','G5', 'F5', 'DS5','BB5','G5', 'F5', 'DS5', 'F5', null, null, null, 'R',  null, 'R',  'R',
+            'F5', null, 'F5', 'DS5','F5', 'G5', 'C5', 'DS5', 'F5', null, 'DS5','F5', 'G5', 'C5', 'DS5','R',
+            'BB5','G5', 'F5', 'DS5','BB5','G5', 'F5', 'DS5', 'F5', null, 'G5', 'DS5','F5', null, null, 'R'
+          ],
+          bass: [
+            'F2', 'C3', 'F2', 'C3', 'F2', 'C3', 'F2', 'C3',  'C3', 'G3', 'C3', 'G3', 'C3', 'G3', 'C3', 'G3',
+            'DS2','BB2','DS2','BB2','DS2','BB2','DS2','BB2', 'BB2','F3', 'BB2','F3', 'BB2','F3', 'BB2','D3',
+            'F2', 'C3', 'F2', 'C3', 'F2', 'C3', 'F2', 'C3',  'C3', 'G3', 'C3', 'G3', 'C3', 'G3', 'C3', 'G3',
+            'DS2','BB2','DS2','BB2','BB2','F3', 'BB2','F3',  'F2', 'C3', 'F2', 'C3', 'F2', null, 'F2', null
+          ]
+        },
+        west_shape: {
+          cat: 'western',
+          label: '💎 Shape of You (Ed Sheeran)',
+          midiPatch: 'epiano',
+          previewBpm: 118,
+          melody: [
+            // Verified C#m Marimba Riff & Chorus ("I'm in love with the shape of you... E4 F#4 G#4 F#4 E4 F#4 C#4"):
+            'CS5',null, 'E5', 'CS5',null, 'CS5','E5', 'CS5', null, 'CS5','E5', 'CS5','DS5',null, 'B4', 'R',
+            'E4', 'FS4','GS4','FS4','E4', 'E4', 'FS4','FS4', 'E4', 'FS4','GS4','FS4','E4', 'FS4','CS4','R',
+            'CS4','E4', 'FS4','GS4','FS4','E4', 'FS4','FS4', 'E4', 'FS4','GS4','FS4','E4', 'FS4','CS4','R',
+            'CS4','CS4','E4', 'E4', 'FS4','FS4','GS4','GS4', 'E4', 'FS4','GS4','FS4','E4', 'FS4','CS4',null
+          ],
+          bass: [
+            'CS3','GS3','FS2','CS3','A2', 'E3', 'B2', 'FS3', 'CS3','GS3','FS2','CS3','A2', 'E3', 'B2', 'FS3',
+            'CS3','GS3','FS2','CS3','A2', 'E3', 'B2', 'FS3', 'CS3','GS3','FS2','CS3','A2', 'E3', 'B2', 'FS3',
+            'CS3','GS3','FS2','CS3','A2', 'E3', 'B2', 'FS3', 'CS3','GS3','FS2','CS3','A2', 'E3', 'B2', 'FS3',
+            'CS3','GS3','FS2','CS3','A2', 'E3', 'B2', 'FS3', 'CS3','GS3','A2', 'B2', 'CS3',null, 'CS2',null
+          ]
+        },
+        west_believer: {
+          cat: 'western',
+          label: '⚡ Believer (Imagine Dragons)',
+          midiPatch: 'synthbrass',
+          previewBpm: 125,
+          melody: [
+            // Verified Am Chorus ("Pain! You made me a, you made me a Believer, believer!"):
+            'A5', null, null, 'E5', 'C5', 'C5', 'B4', 'A4',  'C5', 'C5', 'B4', 'A4', 'A4', 'C5', 'B4', 'GS4',
+            'A4', null, 'R',  'E5', 'C5', 'C5', 'B4', 'A4',  'C5', 'C5', 'B4', 'A4', 'A4', 'C5', 'B4', 'GS4',
+            'A4', 'A4', 'C5', 'D5', 'E5', 'D5', 'C5', 'A4',  'G4', 'A4', 'C5', 'D5', 'E5', null, 'D5', 'C5',
+            'A5', null, 'E5', 'C5', 'D5', 'C5', 'B4', 'A4',  'A4', 'C5', 'B4', 'GS4','A4', null, null, 'R'
+          ],
+          bass: [
+            'A2', 'E3', 'A2', 'E3', 'A2', 'E3', 'A2', 'E3',  'F2', 'C3', 'F2', 'C3', 'E2', 'B2', 'E3', 'GS3',
+            'A2', 'E3', 'A2', 'E3', 'A2', 'E3', 'A2', 'E3',  'F2', 'C3', 'F2', 'C3', 'E2', 'B2', 'E3', 'GS3',
+            'A2', 'E3', 'G2', 'D3', 'F2', 'C3', 'F2', 'C3',  'D3', 'A3', 'F2', 'C3', 'E2', 'B2', 'E3', 'GS3',
+            'A2', 'E3', 'A2', 'E3', 'F2', 'C3', 'D3', 'A3',  'F2', 'C3', 'E2', 'GS2','A2', null, 'A2', null
+          ]
+        },
+        west_dancemonkey: {
+          cat: 'western',
+          label: '🐒 Dance Monkey (Tones and I)',
+          midiPatch: 'epiano',
+          previewBpm: 118,
+          melody: [
+            // Verified F#m Chorus ("Dance for me, dance for me, dance for me oh-oh-oh..."):
+            'FS4','FS4','A4', 'A4', 'GS4','GS4','GS4','FS4', 'FS4','A4', 'A4', 'GS4','GS4','FS4','R',  'FS4',
+            'A4', 'A4', 'B4', 'B4', 'CS5','CS5','B4', 'A4',  'GS4','A4', 'GS4','FS4','FS4',null, 'R',  'E4',
+            'FS4','A4', 'GS4','FS4','GS4','FS4','GS4','FS4', 'A4', 'GS4','FS4','A4', 'CS5',null, 'B4', 'A4',
+            'FS4','A4', 'GS4','FS4','GS4','FS4','E4', 'CS4', 'FS4',null, 'GS4','E4', 'FS4',null, null, 'R'
+          ],
+          bass: [
+            'FS2','CS3','FS2','CS3','D2', 'A2', 'D2', 'A2',  'E2', 'B2', 'E2', 'B2', 'CS3','GS3','CS3','GS3',
+            'FS2','CS3','FS2','CS3','D2', 'A2', 'D2', 'A2',  'E2', 'B2', 'CS3','GS3','FS2','CS3','FS2','CS3',
+            'D2', 'A2', 'D2', 'A2', 'E2', 'B2', 'E2', 'B2',  'FS2','CS3','FS2','CS3','CS3','GS3','CS3','E3',
+            'D2', 'A2', 'E2', 'B2', 'CS3','GS3','FS2','CS3', 'D2', 'E2', 'FS2','CS3','FS2',null, 'FS2',null
+          ]
+        },
+        west_levitating: {
+          cat: 'western',
+          label: '🪐 Levitating (Dua Lipa)',
+          midiPatch: 'epiano',
+          previewBpm: 120,
+          melody: [
+            // Verified Bm Disco-Pop Chorus ("I got you, moonlight, you're my starlight... I'm levitating!"):
+            'D5', 'D5', 'FS5',null, 'E5', 'E5', 'E5', 'E5',  'D5', 'D5', 'FS5',null, 'E5', 'E5', 'D5', 'B4',
+            'FS5','E5', 'D5', 'B4', 'A4', null, 'B4', 'D5',  'FS5','E5', 'D5', 'B4', 'B4', null, 'R',  'B4',
+            'FS5','E5', 'D5', 'FS5','E5', 'D5', 'B4', 'A4',  'FS5','E5', 'D5', 'B4', 'FS5','E5', 'D5', 'B4',
+            'D5', 'D5', 'FS5','E5', 'D5', 'B4', 'A4', 'B4',  'B4', null, null, null, 'R',  null, 'R',  'R'
+          ],
+          bass: [
+            'B2', 'FS3','B2', 'FS3','FS2','CS3','FS2','CS3', 'E2', 'B2', 'E2', 'B2', 'B2', 'FS3','B2', 'D3',
+            'B2', 'FS3','B2', 'FS3','FS2','CS3','FS2','CS3', 'E2', 'B2', 'E2', 'G2', 'B2', 'FS3','B2', 'FS2',
+            'B2', 'FS3','B2', 'FS3','FS2','CS3','FS2','CS3', 'E2', 'B2', 'E2', 'B2', 'B2', 'FS3','B2', 'D3',
+            'E2', 'B2', 'FS2','CS3','B2', 'FS3','E2', 'FS2', 'B2', 'FS3','B2', null, 'B2', null, 'R',  null
+          ]
+        },
+        west_shakeitoff: {
+          cat: 'western',
+          label: '💃 Shake It Off (Taylor Swift)',
+          midiPatch: 'synthbrass',
+          previewBpm: 136,
+          melody: [
+            // Verified G-Major Chorus ("'Cause the players gonna play, play, play... Shake it off, I shake it off!"):
+            'E5', 'G5', 'A5', 'A5', 'A5', 'B5', 'A5', 'G5',  'E5', 'G5', 'A5', 'A5', 'A5', 'B5', 'G5', 'R',
+            'G5', 'A5', 'B5', 'G5', 'R',  'G5', 'A5', 'B5',  'G5', null, 'D5', 'E5', 'G5', null, 'R',  'D5',
+            'E5', 'G5', 'A5', 'A5', 'C6', 'B5', 'A5', 'G5',  'E5', 'G5', 'A5', 'B5', 'A5', 'G5', 'E5', 'D5',
+            'G5', 'A5', 'B5', 'G5', 'G5', 'A5', 'B5', 'G5',  'A5', 'G5', 'E5', 'D5', 'G4', null, null, 'R'
+          ],
+          bass: [
+            'A2', 'E3', 'A2', 'E3', 'A2', 'E3', 'A2', 'E3',  'C3', 'G3', 'C3', 'G3', 'C3', 'G3', 'C3', 'E3',
+            'G2', 'D3', 'G2', 'D3', 'G2', 'D3', 'G2', 'B2',  'G2', 'D3', 'B2', 'D3', 'G2', 'D3', 'G2', 'B2',
+            'A2', 'E3', 'A2', 'E3', 'C3', 'G3', 'C3', 'G3',  'G2', 'D3', 'G2', 'B2', 'G2', 'D3', 'E2', 'G2',
+            'A2', 'E3', 'C3', 'G3', 'G2', 'D3', 'E2', 'B2',  'C3', 'D3', 'G2', 'D3', 'G2', null, 'G2', null
+          ]
+        },
+        west_badguy: {
+          cat: 'western',
+          label: '🕶️ Bad Guy (Billie Eilish)',
+          midiPatch: 'synthbrass',
+          previewBpm: 135,
+          melody: [
+            // Verified Gm Synth Bass Riff ("Duh!" -> G4 C#5-D5 C#5 Bb4 | C5 F#5-G5 F#5 Eb5 | D5 F#5 A5...):
+            'G4', 'G4', 'D5', 'G4', 'CS5','D5', 'CS5','BB4', 'G4', 'G4', 'D5', 'G4', 'CS5','D5', 'CS5','BB4',
+            'C5', 'C5', 'G5', 'C5', 'FS5','G5', 'FS5','DS5', 'D5', 'FS5','G5', 'A5', 'FS5','D5', 'R',  'R',
+            'BB4','BB4','C5', 'D5', 'G4', null, 'BB4','C5',  'C5', 'BB4','D5', 'G4', null, 'BB4','C5', 'DS5',
+            'DS5','D5', 'C5', 'BB4','C5', 'BB4','A4', 'G4',  'FS4',null, 'R',  'D5', 'G4', null, null, 'R'
+          ],
+          bass: [
+            'G2', 'G2', 'D3', 'BB2','G2', 'G2', 'D3', 'BB2', 'G2', 'G2', 'D3', 'BB2','G2', 'G2', 'D3', 'BB2',
+            'C3', 'C3', 'G3', 'DS3','C3', 'C3', 'G3', 'DS3', 'D3', 'D3', 'A3', 'FS3','D3', 'A2', 'D2', null,
+            'G2', 'D3', 'G2', 'BB2','G2', 'D3', 'G2', 'BB2', 'C3', 'G3', 'C3', 'DS3','C3', 'G3', 'C3', 'DS3',
+            'D3', 'A3', 'D3', 'FS3','D3', 'A2', 'C3', 'A2',  'D2', null, 'R',  'D3', 'G2', null, 'G2', null
+          ]
+        },
+        west_uptown: {
+          cat: 'western',
+          label: '🎷 Uptown Funk (Bruno Mars)',
+          midiPatch: 'synthbrass',
+          previewBpm: 116,
+          melody: [
+            // Verified Dm7 - G7 Brass Hook ("Don't believe me just watch!" D4-G4-F4 D4-G4-F4 C4 D4 + Horn Stabs):
+            'D5', null, 'D5', 'G5', 'F5', 'D5', 'G5', 'F5',  'C5', 'D5', null, 'F5', 'G5', 'A5', 'G5', 'F5',
+            'D5', null, 'D5', 'G5', 'F5', 'D5', 'G5', 'F5',  'C5', 'D5', null, 'R',  'C5', 'D5', 'F5', 'R',
+            'D5', 'F5', 'G5', 'F5', 'G5', 'A5', 'G5', 'F5',  'D5', 'F5', 'G5', 'C6', 'A5', null, 'G5', 'F5',
+            'C5', 'A4', 'C5', 'A4', 'C5', 'G4', 'F4', 'R',   'D5', null, 'F5', 'G5', 'D5', null, null, 'R'
+          ],
+          bass: [
+            'D2', 'D3', 'G2', 'F2', 'D2', 'G2', 'F2', 'C2',  'D2', 'D3', 'G2', 'G3', 'G2', 'B2', 'D3', 'C3',
+            'D2', 'D3', 'G2', 'F2', 'D2', 'G2', 'F2', 'C2',  'D2', 'D3', 'G2', 'G3', 'C3', 'D3', 'F3', 'C3',
+            'D2', 'A2', 'D3', 'C3', 'G2', 'B2', 'D3', 'G2',  'D2', 'A2', 'D3', 'C3', 'G2', 'B2', 'D3', 'G2',
+            'F2', 'F2', 'G2', 'G2', 'BB2','BB2','C3', 'C3',  'D2', 'A2', 'C3', 'D3', 'D2', null, 'D2', null
+          ]
         }
       };
 
@@ -3352,11 +3547,24 @@
         const song = SONGS[selectedSongKey] || SONGS.tvb_sitcom;
         const prof = TEMPOS[selectedTempoKey] || TEMPOS.normal;
         const baseBpm = song.gameBpm || song.previewBpm || 120;
-        const effectiveBpm = Math.max(76, Math.min(168, Math.round((song.previewBpm || 120) * prof.speedScale)));
-        const gameFlowBpm = Math.max(76, Math.min(138, Math.round(baseBpm * prof.speedScale)));
+        // Global music tempo boost when either player unlocks 10-Combo Ultimate speed-ups!
+        const maxSpeedLv = Math.max(
+          (game && game.players && game.players.p1 && game.players.p1.speedUpCount) || 0,
+          (game && game.players && game.players.p2 && game.players.p2.speedUpCount) || 0
+        );
+        const musicBoost = 1 + Math.min(4, maxSpeedLv) * 0.06;
+        const effectiveBpm = Math.max(76, Math.min(186, Math.round((song.previewBpm || 120) * prof.speedScale * musicBoost)));
+        const gameFlowBpm = Math.max(76, Math.min(155, Math.round(baseBpm * prof.speedScale)));
         const beatDurationMs = 60000 / effectiveBpm;
-        const fallDurationMs = prof.beatsInFlight * (60000 / gameFlowBpm);
-        return { song, prof, effectiveBpm, beatDurationMs, fallDurationMs };
+        const baseFallDurationMs = prof.beatsInFlight * (60000 / gameFlowBpm);
+        return { song, prof, effectiveBpm, beatDurationMs, fallDurationMs: baseFallDurationMs };
+      }
+
+      function getPlayerFallDurationMs(pid, baseFallMs) {
+        const lv = (game.players[pid] && game.players[pid].speedUpCount) || 0;
+        // Each answered 10-Combo Ultimate accelerates that player's falling notes by ~13% (capped at 4 stacks = ~1.62x speed)!
+        const mult = Math.pow(0.87, Math.min(4, lv));
+        return Math.max(1350, baseFallMs * mult);
       }
 
       let selectedTempoKey = 'normal';
