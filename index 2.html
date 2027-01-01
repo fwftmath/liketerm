@@ -369,9 +369,13 @@
     .arena.solo-mode {
       grid-template-columns: 1fr 84px;
       background:
-        radial-gradient(circle at 42% 50%, rgba(0, 229, 255, 0.18), transparent 62%),
+        radial-gradient(circle at 44% 50%, rgba(0, 229, 255, 0.19), transparent 64%),
         repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 14px, transparent 14px, transparent 28px),
         var(--bg-dark);
+    }
+
+    .arena.solo-mode .player-zone.p1 {
+      border-right: none;
     }
 
     .arena.solo-mode .player-zone.p2 {
@@ -379,9 +383,29 @@
     }
 
     .arena.solo-mode .rotated-stage.p1-rot {
+      position: relative;
       transform: none !important;
-      max-width: 780px;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 820px;
       margin: 0 auto;
+      padding: 12px 18px;
+    }
+
+    .arena.solo-mode .cartoon-modal {
+      max-width: 660px;
+    }
+
+    .solo-rank-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #ffd500, #ffae00);
+      color: var(--border-thick);
+      border: 2px solid var(--border-thick);
+      margin-left: 6px;
     }
     .song-cat-tab {
       padding: 4px 4px;
