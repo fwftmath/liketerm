@@ -1475,7 +1475,7 @@
       const stageP2 = document.getElementById('stage-p2');
 
       function syncRotatedStages() {
-        const isSolo = battleMode === 'solo';
+        const isSolo = typeof battleMode !== 'undefined' && battleMode === 'solo';
         [
           { zone: zoneP1, stage: stageP1, pid: 'p1' },
           { zone: zoneP2, stage: stageP2, pid: 'p2' }
@@ -3822,6 +3822,7 @@
           maxCombo: 0,
           hits: 0,
           misses: 0,
+          speedUpCount: 0,
           trickyPending: 0,
           laneCooldownUntil: [0, 0, 0],
           recentHtmls: [],
@@ -3949,6 +3950,7 @@
           avatar: document.getElementById(`avatar-${pid}`),
           face: document.getElementById(`face-${pid}`),
           diffPill: document.getElementById(`diff-pill-${pid}`),
+          speedPill: document.getElementById(`speed-pill-${pid}`),
           score: document.getElementById(`score-${pid}`),
           combo: document.getElementById(`combo-${pid}`),
           targetCard: document.getElementById(`target-card-${pid}`),
@@ -4015,8 +4017,11 @@
         const curSongLabel = (SONGS[selectedSongKey] && SONGS[selectedSongKey].label) || '';
 
         ['p1', 'p2'].forEach((pid) => {
+          if (battleMode === 'solo' && pid === 'p2') return;
           const isReady = game.ready[pid];
-          const pLabel = pid === 'p1' ? 'PLAYER 1 (左側藍方)' : 'PLAYER 2 (右側粉紅方)';
+          const pLabel = battleMode === 'solo'
+            ? 'SOLO 單人正向挑戰'
+            : (pid === 'p1' ? 'PLAYER 1 (左側藍方)' : 'PLAYER 2 (右側粉紅方)');
           dom[pid].diffPill.textContent = DIFF_LABELS[playerDiff[pid]];
 
           const topicChips = Object.keys(TOPICS).map((k) => {
@@ -4025,6 +4030,7 @@
           }).join('');
 
           const modeChips = [
+            { k: 'solo', lbl: '👤 單人練習' },
             { k: 'vs', lbl: '⚔️ 1v1對戰' },
             { k: 'coop', lbl: '🤝 合作打魔王' }
           ].map((m) => `<button type="button" class="opt-chip ${battleMode === m.k ? 'mode-sel' : ''}" data-bmode="${m.k}">${m.lbl}</button>`).join('');
