@@ -345,43 +345,9 @@
 
     .song-cat-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 4px;
       margin-bottom: 5px;
-    }
-
-    /* SOLO 1-PLAYER UPRIGHT MODE: Upright bottom-to-top landscape layout for 1 student practicing on iPad or Desktop! */
-    .arena.solo-mode {
-      grid-template-columns: 1fr 84px;
-      background:
-        radial-gradient(circle at 42% 50%, rgba(0, 229, 255, 0.18), transparent 62%),
-        repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 14px, transparent 14px, transparent 28px),
-        var(--bg-dark);
-    }
-
-    .arena.solo-mode .player-zone.p2 {
-      display: none !important;
-    }
-
-    .arena.solo-mode .rotated-stage.p1-rot {
-      transform: none !important;
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    .speedup-badge {
-      display: none;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #ffae00, #ff3d7f);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 900;
-      margin-left: 4px;
-      box-shadow: 0 0 8px rgba(255, 61, 127, 0.6);
-    }
-    .speedup-badge.active {
-      display: inline-block;
     }
     .song-cat-tab {
       padding: 4px 4px;
@@ -1296,7 +1262,7 @@
           <div class="player-badge">
             <div class="avatar" id="avatar-p1"><span id="face-p1">😎</span><span class="avatar-tag">P1</span></div>
             <div class="p-title-wrap">
-              <span class="p-name">BLUE DJ <span class="diff-pill" id="diff-pill-p1">標準</span><span class="speedup-badge" id="speed-pill-p1">🔥加速×1</span></span>
+              <span class="p-name">BLUE DJ <span class="diff-pill" id="diff-pill-p1">標準</span></span>
               <span class="p-score" id="score-p1">0</span>
             </div>
           </div>
@@ -1382,7 +1348,6 @@
       <div class="beat-orb" id="beat-orb">♪</div>
 
       <div class="spine-actions">
-        <button type="button" class="icon-btn" id="btn-lang">🌐 中/EN</button>
         <button type="button" class="icon-btn" id="btn-sound">🔊 100%</button>
         <button type="button" class="icon-btn" id="btn-fullscreen">⛶ 全螢幕</button>
         <button type="button" class="icon-btn" id="btn-restart">↻ 選單</button>
@@ -1396,7 +1361,7 @@
           <div class="player-badge">
             <div class="avatar" id="avatar-p2"><span id="face-p2">😄</span><span class="avatar-tag">P2</span></div>
             <div class="p-title-wrap">
-              <span class="p-name">PINK MC <span class="diff-pill" id="diff-pill-p2">標準</span><span class="speedup-badge" id="speed-pill-p2">🔥加速×1</span></span>
+              <span class="p-name">PINK MC <span class="diff-pill" id="diff-pill-p2">標準</span></span>
               <span class="p-score" id="score-p2">0</span>
             </div>
           </div>
@@ -1475,22 +1440,15 @@
       const stageP2 = document.getElementById('stage-p2');
 
       function syncRotatedStages() {
-        const isSolo = typeof battleMode !== 'undefined' && battleMode === 'solo';
         [
-          { zone: zoneP1, stage: stageP1, pid: 'p1' },
-          { zone: zoneP2, stage: stageP2, pid: 'p2' }
-        ].forEach(({ zone, stage, pid }) => {
-          if (isSolo && pid === 'p2') return;
+          { zone: zoneP1, stage: stageP1 },
+          { zone: zoneP2, stage: stageP2 }
+        ].forEach(({ zone, stage }) => {
           const rect = zone.getBoundingClientRect();
-          if (isSolo && pid === 'p1') {
-            // Upright 1-Player Landscape Mode: no +-90deg rotation needed!
-            stage.style.width = rect.width + 'px';
-            stage.style.height = rect.height + 'px';
-          } else {
-            // 2-Player Split Screen: stage is rotated +-90deg, so swap width & height!
-            stage.style.width = rect.height + 'px';
-            stage.style.height = rect.width + 'px';
-          }
+          // Because stage is rotated +-90deg, its visual width along the player's horizon is rect.height,
+          // and its visual height from center to iPad edge is rect.width!
+          stage.style.width = rect.height + 'px';
+          stage.style.height = rect.width + 'px';
         });
       }
 
@@ -2271,231 +2229,6 @@
               ]
             }
           ]
-        },
-
-        identities: {
-          label: '🔁 恆等式與展開',
-          labelEn: '🔁 Identities',
-          mode: 'hit_avoid',
-          hudLabel: '拍擊恆等式 TARGET',
-          ruleText: '熟記完全平方 $(a\\pm b)^2$ 與平方差 $(a-b)(a+b)$ 特性，避開漏掉中間項 $2ab$ 的陷阱！',
-          ruleExOk: '(x+3)²：拍 x²+6x+9 ✔',
-          ruleExNo: '避 x²+9 ✖',
-          families: [
-            {
-              tier: 1, targets: ['與 (x + 3)<sup>2</sup> 恆等'],
-              likes: [
-                { h: 'x<sup>2</sup>+6x+9', adv: false, trick: '9+6x+x<sup>2</sup>', tip: '(a+b)² = a² + 2ab + b²，中間項為 +6x' },
-                { h: '(3 + x)<sup>2</sup>', adv: false, trick: '(-x - 3)<sup>2</sup>', tip: '加法交換律 (3+x)² = (x+3)²' },
-                { h: '(x+3)(x+3)', adv: false, trick: 'x(x+3)+3(x+3)', tip: '平方定義即自乘兩次' },
-                { h: 'x<sup>2</sup>+3x+3x+9', adv: true, trick: '(-x-3)<sup>2</sup>', tip: '展開合併後同為 x²+6x+9' }
-              ],
-              distractors: [
-                { h: 'x<sup>2</sup> + 9', adv: false, tip: '經典陷阱！(x+3)² 展開必有中間項 +6x，不等於 x²+9！' },
-                { h: 'x<sup>2</sup>+3x+9', adv: false, tip: '中間項應為 2ab = 6x，不是 3x！' },
-                { h: 'x<sup>2</sup>-6x+9', adv: false, tip: '這是 (x-3)²，正負號相反！' },
-                { h: '(x-3)(x+3)', adv: false, tip: '這是平方差 x²-9，不是完全平方！' },
-                { h: 'x<sup>2</sup> + 6', adv: false, tip: '3² 是 9 而不是 6，且漏了 6x！' }
-              ],
-              ultimates: [
-                { q: '展開 (x - 4)² = ?', opts: ['x² - 16', 'x²-8x+16', 'x²-4x+16'], ans: 1 },
-                { q: '展開 (2x + 1)² = ?', opts: ['4x²+4x+1', '2x²+4x+1', '4x² + 1'], ans: 0 }
-              ]
-            },
-            {
-              tier: 2, targets: ['與 x<sup>2</sup> - 9 恆等'],
-              likes: [
-                { h: '(x-3)(x+3)', adv: false, trick: '(x+3)(x-3)', tip: '平方差公式 a² - b² = (a-b)(a+b)' },
-                { h: '(x+3)(x-3)', adv: false, trick: '-9 + x<sup>2</sup>', tip: '乘法交換律 (x+3)(x-3) = x² - 9' },
-                { h: 'x<sup>2</sup> - 3<sup>2</sup>', adv: false, trick: '-(9 - x<sup>2</sup>)', tip: '3² = 9，且 -(9-x²) = x²-9' }
-              ],
-              distractors: [
-                { h: '(x - 3)<sup>2</sup>', adv: false, tip: '(x-3)² = x²-6x+9，不等於 x²-9！' },
-                { h: '(x - 9)(x + 1)', adv: false, tip: '展開為 x²-8x-9，不是 x²-9' },
-                { h: 'x<sup>2</sup> + 9', adv: false, tip: '平方和與平方差不同' },
-                { h: '(3-x)(3+x)', adv: true, tip: '小心次序！(3-x)(3+x) = 9 - x²，正負相反！' }
-              ],
-              ultimates: [
-                { q: '(3x - 2)(3x + 2) = ?', opts: ['9x² - 4', '3x² - 4', '9x²-12x+4'], ans: 0 }
-              ]
-            },
-            {
-              tier: 2, targets: ['拆括號等於 -2x + 6'],
-              likes: [
-                { h: '-2(x - 3)', adv: false, trick: '2(3 - x)', tip: '負號乘入括號要變號：-2·x + (-2)(-3) = -2x + 6！' },
-                { h: '-(2x - 6)', adv: false, trick: '6 - 2x', tip: '括號前是負號，入面每項都要變號！' },
-                { h: '6 - 2x', adv: false, trick: '-2x - (-6)', tip: '加法交換律 6 - 2x = -2x + 6' }
-              ],
-              distractors: [
-                { h: '-2(x + 3)', adv: false, tip: '-2(x+3) = -2x - 6，正負號錯了！' },
-                { h: '-2x - 6', adv: false, tip: '忘記負負得正！常數項應為 +6' },
-                { h: '-(2x + 6)', adv: false, tip: '拆括號後為 -2x - 6，非 +6' },
-                { h: '-2(x) + 3', adv: true, tip: '-2 必須同時乘入括號內每一項！' }
-              ],
-              ultimates: [
-                { q: '化簡 -(3x - 5) = ?', opts: ['-3x - 5', '-3x + 5', '3x - 5'], ans: 1 }
-              ]
-            }
-          ]
-        },
-
-        coords: {
-          label: '📍 坐標象限對稱',
-          labelEn: '📍 Coordinates',
-          mode: 'hit_avoid',
-          hudLabel: '拍擊符合坐標 TARGET',
-          ruleText: '記熟四個象限正負號 $(+,+), (-,+), (-,-), (+,-)$、坐標軸特性（x軸上 $y=0$）及反射變號規律！',
-          ruleExOk: '第二象限：拍 (-3, 5) ✔',
-          ruleExNo: '避 (3, -5) / (0, 4) ✖',
-          families: [
-            {
-              tier: 1, targets: ['位於 第二象限 (-, +)'],
-              likes: [
-                { h: '(-3, 5)', adv: false, trick: '(-1, 8)', tip: 'x < 0 且 y > 0，位於左上角第二象限' },
-                { h: '(-7, 2)', adv: false, trick: '(-4, 9)', tip: 'x 負、y 正，屬第二象限' },
-                { h: '(-0.5, 4)', adv: true, trick: '(-2, 0.5)', tip: 'x 負、y 正，屬第二象限' }
-              ],
-              distractors: [
-                { h: '(3, -5)', adv: false, tip: '(+, -) 位於右下角第四象限！' },
-                { h: '(-3, -5)', adv: false, tip: '(-, -) 位於左下角第三象限！' },
-                { h: '(0, 5)', adv: false, tip: 'x = 0 位於 y 軸上，不屬於任何象限！' },
-                { h: '(-4, 0)', adv: true, tip: 'y = 0 位於 x 軸上，不屬於任何象限！' }
-              ],
-              ultimates: [
-                { q: '點 (4, -3) 位於哪個象限？', opts: ['第二象限', '第三象限', '第四象限'], ans: 2 }
-              ]
-            },
-            {
-              tier: 1, targets: ['位於 x 軸上 (y = 0)'],
-              likes: [
-                { h: '(5, 0)', adv: false, trick: '(-8, 0)', tip: 'x 軸上所有點的 y 坐標必為 0！' },
-                { h: '(-3, 0)', adv: false, trick: '(12, 0)', tip: 'y 坐標為 0，位於 x 軸上' },
-                { h: '(0, 0)', adv: true, trick: '(0.5, 0)', tip: '原點 (0,0) 同時位於 x 軸與 y 軸上！' }
-              ],
-              distractors: [
-                { h: '(0, 5)', adv: false, tip: '小心顛倒！(0, 5) 是 x=0，位於鉛垂的 y 軸上！' },
-                { h: '(0, -3)', adv: false, tip: '(0, -3) 位於 y 軸上，不是 x 軸！' },
-                { h: '(4, 4)', adv: false, tip: 'y ≠ 0，不在 x 軸上' }
-              ],
-              ultimates: [
-                { q: '點 (0, -6) 位於哪裏？', opts: ['x 軸上', 'y 軸上', '第三象限'], ans: 1 }
-              ]
-            },
-            {
-              tier: 2, targets: ['(2, -5) 對 x軸反射像'],
-              likes: [
-                { h: '(2, 5)', adv: false, trick: '(+2, +5)', tip: '沿 x 軸反射：x 坐標不變，y 坐標變號 (-5 變 +5)！' },
-                { h: '(2, -(-5))', adv: true, trick: '(4÷2, 5)', tip: 'x 保持 2，y 變正 5' }
-              ],
-              distractors: [
-                { h: '(-2, -5)', adv: false, tip: '這是沿 y 軸反射（x 變號），不是沿 x 軸！' },
-                { h: '(-2, 5)', adv: false, tip: '這是繞原點旋轉 180°（x、y 同時變號）！' },
-                { h: '(-5, 2)', adv: true, tip: 'x 與 y 坐標位置不可隨意對調' }
-              ],
-              ultimates: [
-                { q: '(-3, 4) 沿 y 軸反射的像？', opts: ['(-3, -4)', '(3, 4)', '(3, -4)'], ans: 1 }
-              ]
-            }
-          ]
-        },
-
-        prime_num: {
-          label: '🔢 質數倍數特性',
-          labelEn: '🔢 Primes & Factors',
-          mode: 'hit_avoid',
-          hudLabel: '拍擊符合數字 TARGET',
-          ruleText: '記牢數字特性：<strong>1 不是質數、2 是唯一偶質數</strong>；各位數字之和是 3 的倍數即可被 3 整除！',
-          ruleExOk: '質數：拍 2 / 17 / 29 ✔',
-          ruleExNo: '避 1 / 9 / 51 / 91 ✖',
-          families: [
-            {
-              tier: 1, targets: ['質數 Prime Number'],
-              likes: [
-                { h: '2', adv: false, trick: '2', tip: '2 是最小的質數，也是唯一的偶數質數！' },
-                { h: '13', adv: false, trick: '17', tip: '只有 1 和自己兩個因數，屬質數' },
-                { h: '19', adv: false, trick: '23', tip: '屬質數' },
-                { h: '29', adv: false, trick: '31', tip: '屬質數' },
-                { h: '37', adv: true, trick: '41', tip: '屬質數' },
-                { h: '47', adv: true, trick: '53', tip: '屬質數' }
-              ],
-              distractors: [
-                { h: '1', adv: false, tip: '必考概念：1 只有一個因數，既不是質數也不是合成數！' },
-                { h: '9', adv: false, tip: '9 = 3×3，是奇數但不是質數！' },
-                { h: '15', adv: false, tip: '15 = 3×5，屬合成數' },
-                { h: '27', adv: false, tip: '27 = 3×9，屬合成數' },
-                { h: '51', adv: true, tip: '經典陷阱！5+1=6，51 = 3×17 可被 3 整除，不是質數！' },
-                { h: '91', adv: true, tip: '經典陷阱！91 = 7×13，不是質數！' },
-                { h: '0', adv: false, tip: '0 不是質數' }
-              ],
-              ultimates: [
-                { q: '以下哪個是質數？', opts: ['1', '51', '53'], ans: 2 },
-                { q: '最小的質數是多少？', opts: ['1', '2', '3'], ans: 1 }
-              ]
-            },
-            {
-              tier: 2, targets: ['3 的倍數 (數字和÷3)'],
-              likes: [
-                { h: '51', adv: false, trick: '57', tip: '5+1 = 6 可被 3 整除，故 51 是 3 的倍數！' },
-                { h: '84', adv: false, trick: '72', tip: '8+4 = 12 可被 3 整除' },
-                { h: '111', adv: false, trick: '123', tip: '1+1+1 = 3 可被 3 整除！' },
-                { h: '207', adv: true, trick: '315', tip: '2+0+7 = 9 可被 3 整除！' }
-              ],
-              distractors: [
-                { h: '53', adv: false, tip: '5+3 = 8 不能被 3 整除（尾數是 3 不代表是 3 的倍數！）' },
-                { h: '43', adv: false, tip: '4+3 = 7 不能被 3 整除！' },
-                { h: '103', adv: true, tip: '1+0+3 = 4，尾數為 3 但不是 3 的倍數！' },
-                { h: '26', adv: false, tip: '2+6 = 8，不能被 3 整除' }
-              ],
-              ultimates: [
-                { q: '四位數 2□16 可被3整除，□可填？', opts: ['1', '2', '3'], ans: 2 }
-              ]
-            }
-          ]
-        },
-
-        polygons: {
-          label: '📐 幾何與多邊形',
-          labelEn: '📐 Geometry Props',
-          mode: 'hit_avoid',
-          hudLabel: '拍擊正確幾何特性',
-          ruleText: '鞏固平行線同位角/錯角/同旁內角、三角形內角和 $180^\\circ$ 及多邊形外角和恆為 $360^\\circ$！',
-          ruleExOk: '外角和：拍 恆等於360° ✔',
-          ruleExNo: '避 隨邊數增加 ✖',
-          families: [
-            {
-              tier: 1, targets: ['恆等於 180° 的性質'],
-              likes: [
-                { h: '△內角和', adv: false, trick: '任何△三內角和', tip: '任何三角形內角和恆為 180°' },
-                { h: '直線上的鄰角', adv: false, trick: '平角', tip: '直線上相鄰角之和恆為 180°' },
-                { h: '平行線同旁內角', adv: false, trick: '補角之和', tip: '平行線下，同旁內角互補（相加 = 180°）！' }
-              ],
-              distractors: [
-                { h: '四邊形內角和', adv: false, tip: '四邊形內角和為 360°，不是 180°' },
-                { h: '同頂角之和', adv: false, tip: '繞一點同頂角之和為 360°' },
-                { h: '多邊形外角和', adv: false, tip: '凸多邊形外角和恆為 360°！' },
-                { h: '對頂角之和', adv: true, tip: '對頂角是「相等」，相加不一定等於 180°！' }
-              ],
-              ultimates: [
-                { q: '十邊形的外角和是多少？', opts: ['1440°', '360°', '180°'], ans: 1 }
-              ]
-            },
-            {
-              tier: 2, targets: ['對角線必互相垂直 ⊥'],
-              likes: [
-                { h: '菱形 Rhombus', adv: false, trick: '四邊相等四邊形', tip: '菱形的對角線必互相垂直平分！' },
-                { h: '正方形 Square', adv: false, trick: '正四邊形', tip: '正方形兼具菱形特性，對角線必互相垂直！' },
-                { h: '鷂形 Kite', adv: true, trick: '鳶形', tip: '鷂形的兩條對角線必互相垂直！' }
-              ],
-              distractors: [
-                { h: '長方形 Rectangle', adv: false, tip: '陷阱！長方形對角線「相等」但不一定垂直！' },
-                { h: '平行四邊形', adv: false, tip: '平行四邊形對角線只互相平分，不一定垂直！' },
-                { h: '等腰梯形', adv: true, tip: '等腰梯形對角線相等，但不一定垂直！' }
-              ],
-              ultimates: [
-                { q: '五邊形的內角和是多少？', opts: ['360°', '540°', '720°'], ans: 1 }
-              ]
-            }
-          ]
         }
       };
 
@@ -2541,7 +2274,6 @@
 
       const SONG_CATS = {
         tvb: '📺 TVB劇集(9)',
-        western: '🌍 歐美流行(8)',
         anime: '🎮 動漫遊戲(8)',
         school: '🏫 東華校學(3)'
       };
@@ -3211,158 +2943,6 @@
             'E2', 'C3', 'C3', 'G3', 'E2', 'C3', 'C3', 'G3',  'F2', 'C3', 'A2', 'E3', 'D3', 'A3', 'G2', 'D3',
             'E2', 'C3', 'F2', 'C3', 'G2', 'E3', 'G2', 'D3',  'C3', 'G3', 'E2', 'G2', 'C3', null, 'C2', null
           ]
-        },
-        west_blinding: {
-          cat: 'western',
-          label: '🌃 Blinding Lights (The Weeknd)',
-          midiPatch: 'synthbrass',
-          previewBpm: 136,
-          melody: [
-            // Verified F-Minor Synth Riff (F5 - F5 Eb5 F5 G5 C5 Eb5 x2 | Bb5 G5 F5 Eb5 Bb5 G5 F5 Eb5 F5):
-            'F5', null, 'F5', 'DS5','F5', 'G5', 'C5', 'DS5', 'F5', null, 'DS5','F5', 'G5', 'C5', 'DS5','R',
-            'BB5','G5', 'F5', 'DS5','BB5','G5', 'F5', 'DS5', 'F5', null, null, null, 'R',  null, 'R',  'R',
-            'F5', null, 'F5', 'DS5','F5', 'G5', 'C5', 'DS5', 'F5', null, 'DS5','F5', 'G5', 'C5', 'DS5','R',
-            'BB5','G5', 'F5', 'DS5','BB5','G5', 'F5', 'DS5', 'F5', null, 'G5', 'DS5','F5', null, null, 'R'
-          ],
-          bass: [
-            'F2', 'C3', 'F2', 'C3', 'F2', 'C3', 'F2', 'C3',  'C3', 'G3', 'C3', 'G3', 'C3', 'G3', 'C3', 'G3',
-            'DS2','BB2','DS2','BB2','DS2','BB2','DS2','BB2', 'BB2','F3', 'BB2','F3', 'BB2','F3', 'BB2','D3',
-            'F2', 'C3', 'F2', 'C3', 'F2', 'C3', 'F2', 'C3',  'C3', 'G3', 'C3', 'G3', 'C3', 'G3', 'C3', 'G3',
-            'DS2','BB2','DS2','BB2','BB2','F3', 'BB2','F3',  'F2', 'C3', 'F2', 'C3', 'F2', null, 'F2', null
-          ]
-        },
-        west_shape: {
-          cat: 'western',
-          label: '💎 Shape of You (Ed Sheeran)',
-          midiPatch: 'epiano',
-          previewBpm: 118,
-          melody: [
-            // Verified C#m Marimba Riff & Chorus ("I'm in love with the shape of you... E4 F#4 G#4 F#4 E4 F#4 C#4"):
-            'CS5',null, 'E5', 'CS5',null, 'CS5','E5', 'CS5', null, 'CS5','E5', 'CS5','DS5',null, 'B4', 'R',
-            'E4', 'FS4','GS4','FS4','E4', 'E4', 'FS4','FS4', 'E4', 'FS4','GS4','FS4','E4', 'FS4','CS4','R',
-            'CS4','E4', 'FS4','GS4','FS4','E4', 'FS4','FS4', 'E4', 'FS4','GS4','FS4','E4', 'FS4','CS4','R',
-            'CS4','CS4','E4', 'E4', 'FS4','FS4','GS4','GS4', 'E4', 'FS4','GS4','FS4','E4', 'FS4','CS4',null
-          ],
-          bass: [
-            'CS3','GS3','FS2','CS3','A2', 'E3', 'B2', 'FS3', 'CS3','GS3','FS2','CS3','A2', 'E3', 'B2', 'FS3',
-            'CS3','GS3','FS2','CS3','A2', 'E3', 'B2', 'FS3', 'CS3','GS3','FS2','CS3','A2', 'E3', 'B2', 'FS3',
-            'CS3','GS3','FS2','CS3','A2', 'E3', 'B2', 'FS3', 'CS3','GS3','FS2','CS3','A2', 'E3', 'B2', 'FS3',
-            'CS3','GS3','FS2','CS3','A2', 'E3', 'B2', 'FS3', 'CS3','GS3','A2', 'B2', 'CS3',null, 'CS2',null
-          ]
-        },
-        west_believer: {
-          cat: 'western',
-          label: '⚡ Believer (Imagine Dragons)',
-          midiPatch: 'synthbrass',
-          previewBpm: 125,
-          melody: [
-            // Verified Am Chorus ("Pain! You made me a, you made me a Believer, believer!"):
-            'A5', null, null, 'E5', 'C5', 'C5', 'B4', 'A4',  'C5', 'C5', 'B4', 'A4', 'A4', 'C5', 'B4', 'GS4',
-            'A4', null, 'R',  'E5', 'C5', 'C5', 'B4', 'A4',  'C5', 'C5', 'B4', 'A4', 'A4', 'C5', 'B4', 'GS4',
-            'A4', 'A4', 'C5', 'D5', 'E5', 'D5', 'C5', 'A4',  'G4', 'A4', 'C5', 'D5', 'E5', null, 'D5', 'C5',
-            'A5', null, 'E5', 'C5', 'D5', 'C5', 'B4', 'A4',  'A4', 'C5', 'B4', 'GS4','A4', null, null, 'R'
-          ],
-          bass: [
-            'A2', 'E3', 'A2', 'E3', 'A2', 'E3', 'A2', 'E3',  'F2', 'C3', 'F2', 'C3', 'E2', 'B2', 'E3', 'GS3',
-            'A2', 'E3', 'A2', 'E3', 'A2', 'E3', 'A2', 'E3',  'F2', 'C3', 'F2', 'C3', 'E2', 'B2', 'E3', 'GS3',
-            'A2', 'E3', 'G2', 'D3', 'F2', 'C3', 'F2', 'C3',  'D3', 'A3', 'F2', 'C3', 'E2', 'B2', 'E3', 'GS3',
-            'A2', 'E3', 'A2', 'E3', 'F2', 'C3', 'D3', 'A3',  'F2', 'C3', 'E2', 'GS2','A2', null, 'A2', null
-          ]
-        },
-        west_dancemonkey: {
-          cat: 'western',
-          label: '🐒 Dance Monkey (Tones and I)',
-          midiPatch: 'epiano',
-          previewBpm: 118,
-          melody: [
-            // Verified F#m Chorus ("Dance for me, dance for me, dance for me oh-oh-oh..."):
-            'FS4','FS4','A4', 'A4', 'GS4','GS4','GS4','FS4', 'FS4','A4', 'A4', 'GS4','GS4','FS4','R',  'FS4',
-            'A4', 'A4', 'B4', 'B4', 'CS5','CS5','B4', 'A4',  'GS4','A4', 'GS4','FS4','FS4',null, 'R',  'E4',
-            'FS4','A4', 'GS4','FS4','GS4','FS4','GS4','FS4', 'A4', 'GS4','FS4','A4', 'CS5',null, 'B4', 'A4',
-            'FS4','A4', 'GS4','FS4','GS4','FS4','E4', 'CS4', 'FS4',null, 'GS4','E4', 'FS4',null, null, 'R'
-          ],
-          bass: [
-            'FS2','CS3','FS2','CS3','D2', 'A2', 'D2', 'A2',  'E2', 'B2', 'E2', 'B2', 'CS3','GS3','CS3','GS3',
-            'FS2','CS3','FS2','CS3','D2', 'A2', 'D2', 'A2',  'E2', 'B2', 'CS3','GS3','FS2','CS3','FS2','CS3',
-            'D2', 'A2', 'D2', 'A2', 'E2', 'B2', 'E2', 'B2',  'FS2','CS3','FS2','CS3','CS3','GS3','CS3','E3',
-            'D2', 'A2', 'E2', 'B2', 'CS3','GS3','FS2','CS3', 'D2', 'E2', 'FS2','CS3','FS2',null, 'FS2',null
-          ]
-        },
-        west_levitating: {
-          cat: 'western',
-          label: '🪐 Levitating (Dua Lipa)',
-          midiPatch: 'epiano',
-          previewBpm: 120,
-          melody: [
-            // Verified Bm Disco-Pop Chorus ("I got you, moonlight, you're my starlight... I'm levitating!"):
-            'D5', 'D5', 'FS5',null, 'E5', 'E5', 'E5', 'E5',  'D5', 'D5', 'FS5',null, 'E5', 'E5', 'D5', 'B4',
-            'FS5','E5', 'D5', 'B4', 'A4', null, 'B4', 'D5',  'FS5','E5', 'D5', 'B4', 'B4', null, 'R',  'B4',
-            'FS5','E5', 'D5', 'FS5','E5', 'D5', 'B4', 'A4',  'FS5','E5', 'D5', 'B4', 'FS5','E5', 'D5', 'B4',
-            'D5', 'D5', 'FS5','E5', 'D5', 'B4', 'A4', 'B4',  'B4', null, null, null, 'R',  null, 'R',  'R'
-          ],
-          bass: [
-            'B2', 'FS3','B2', 'FS3','FS2','CS3','FS2','CS3', 'E2', 'B2', 'E2', 'B2', 'B2', 'FS3','B2', 'D3',
-            'B2', 'FS3','B2', 'FS3','FS2','CS3','FS2','CS3', 'E2', 'B2', 'E2', 'G2', 'B2', 'FS3','B2', 'FS2',
-            'B2', 'FS3','B2', 'FS3','FS2','CS3','FS2','CS3', 'E2', 'B2', 'E2', 'B2', 'B2', 'FS3','B2', 'D3',
-            'E2', 'B2', 'FS2','CS3','B2', 'FS3','E2', 'FS2', 'B2', 'FS3','B2', null, 'B2', null, 'R',  null
-          ]
-        },
-        west_shakeitoff: {
-          cat: 'western',
-          label: '💃 Shake It Off (Taylor Swift)',
-          midiPatch: 'synthbrass',
-          previewBpm: 136,
-          melody: [
-            // Verified G-Major Chorus ("'Cause the players gonna play, play, play... Shake it off, I shake it off!"):
-            'E5', 'G5', 'A5', 'A5', 'A5', 'B5', 'A5', 'G5',  'E5', 'G5', 'A5', 'A5', 'A5', 'B5', 'G5', 'R',
-            'G5', 'A5', 'B5', 'G5', 'R',  'G5', 'A5', 'B5',  'G5', null, 'D5', 'E5', 'G5', null, 'R',  'D5',
-            'E5', 'G5', 'A5', 'A5', 'C6', 'B5', 'A5', 'G5',  'E5', 'G5', 'A5', 'B5', 'A5', 'G5', 'E5', 'D5',
-            'G5', 'A5', 'B5', 'G5', 'G5', 'A5', 'B5', 'G5',  'A5', 'G5', 'E5', 'D5', 'G4', null, null, 'R'
-          ],
-          bass: [
-            'A2', 'E3', 'A2', 'E3', 'A2', 'E3', 'A2', 'E3',  'C3', 'G3', 'C3', 'G3', 'C3', 'G3', 'C3', 'E3',
-            'G2', 'D3', 'G2', 'D3', 'G2', 'D3', 'G2', 'B2',  'G2', 'D3', 'B2', 'D3', 'G2', 'D3', 'G2', 'B2',
-            'A2', 'E3', 'A2', 'E3', 'C3', 'G3', 'C3', 'G3',  'G2', 'D3', 'G2', 'B2', 'G2', 'D3', 'E2', 'G2',
-            'A2', 'E3', 'C3', 'G3', 'G2', 'D3', 'E2', 'B2',  'C3', 'D3', 'G2', 'D3', 'G2', null, 'G2', null
-          ]
-        },
-        west_badguy: {
-          cat: 'western',
-          label: '🕶️ Bad Guy (Billie Eilish)',
-          midiPatch: 'synthbrass',
-          previewBpm: 135,
-          melody: [
-            // Verified Gm Synth Bass Riff ("Duh!" -> G4 C#5-D5 C#5 Bb4 | C5 F#5-G5 F#5 Eb5 | D5 F#5 A5...):
-            'G4', 'G4', 'D5', 'G4', 'CS5','D5', 'CS5','BB4', 'G4', 'G4', 'D5', 'G4', 'CS5','D5', 'CS5','BB4',
-            'C5', 'C5', 'G5', 'C5', 'FS5','G5', 'FS5','DS5', 'D5', 'FS5','G5', 'A5', 'FS5','D5', 'R',  'R',
-            'BB4','BB4','C5', 'D5', 'G4', null, 'BB4','C5',  'C5', 'BB4','D5', 'G4', null, 'BB4','C5', 'DS5',
-            'DS5','D5', 'C5', 'BB4','C5', 'BB4','A4', 'G4',  'FS4',null, 'R',  'D5', 'G4', null, null, 'R'
-          ],
-          bass: [
-            'G2', 'G2', 'D3', 'BB2','G2', 'G2', 'D3', 'BB2', 'G2', 'G2', 'D3', 'BB2','G2', 'G2', 'D3', 'BB2',
-            'C3', 'C3', 'G3', 'DS3','C3', 'C3', 'G3', 'DS3', 'D3', 'D3', 'A3', 'FS3','D3', 'A2', 'D2', null,
-            'G2', 'D3', 'G2', 'BB2','G2', 'D3', 'G2', 'BB2', 'C3', 'G3', 'C3', 'DS3','C3', 'G3', 'C3', 'DS3',
-            'D3', 'A3', 'D3', 'FS3','D3', 'A2', 'C3', 'A2',  'D2', null, 'R',  'D3', 'G2', null, 'G2', null
-          ]
-        },
-        west_uptown: {
-          cat: 'western',
-          label: '🎷 Uptown Funk (Bruno Mars)',
-          midiPatch: 'synthbrass',
-          previewBpm: 116,
-          melody: [
-            // Verified Dm7 - G7 Brass Hook ("Don't believe me just watch!" D4-G4-F4 D4-G4-F4 C4 D4 + Horn Stabs):
-            'D5', null, 'D5', 'G5', 'F5', 'D5', 'G5', 'F5',  'C5', 'D5', null, 'F5', 'G5', 'A5', 'G5', 'F5',
-            'D5', null, 'D5', 'G5', 'F5', 'D5', 'G5', 'F5',  'C5', 'D5', null, 'R',  'C5', 'D5', 'F5', 'R',
-            'D5', 'F5', 'G5', 'F5', 'G5', 'A5', 'G5', 'F5',  'D5', 'F5', 'G5', 'C6', 'A5', null, 'G5', 'F5',
-            'C5', 'A4', 'C5', 'A4', 'C5', 'G4', 'F4', 'R',   'D5', null, 'F5', 'G5', 'D5', null, null, 'R'
-          ],
-          bass: [
-            'D2', 'D3', 'G2', 'F2', 'D2', 'G2', 'F2', 'C2',  'D2', 'D3', 'G2', 'G3', 'G2', 'B2', 'D3', 'C3',
-            'D2', 'D3', 'G2', 'F2', 'D2', 'G2', 'F2', 'C2',  'D2', 'D3', 'G2', 'G3', 'C3', 'D3', 'F3', 'C3',
-            'D2', 'A2', 'D3', 'C3', 'G2', 'B2', 'D3', 'G2',  'D2', 'A2', 'D3', 'C3', 'G2', 'B2', 'D3', 'G2',
-            'F2', 'F2', 'G2', 'G2', 'BB2','BB2','C3', 'C3',  'D2', 'A2', 'C3', 'D3', 'D2', null, 'D2', null
-          ]
         }
       };
 
@@ -3772,24 +3352,11 @@
         const song = SONGS[selectedSongKey] || SONGS.tvb_sitcom;
         const prof = TEMPOS[selectedTempoKey] || TEMPOS.normal;
         const baseBpm = song.gameBpm || song.previewBpm || 120;
-        // Global music tempo boost when either player unlocks 10-Combo Ultimate speed-ups!
-        const maxSpeedLv = Math.max(
-          (game && game.players && game.players.p1 && game.players.p1.speedUpCount) || 0,
-          (game && game.players && game.players.p2 && game.players.p2.speedUpCount) || 0
-        );
-        const musicBoost = 1 + Math.min(4, maxSpeedLv) * 0.06;
-        const effectiveBpm = Math.max(76, Math.min(186, Math.round((song.previewBpm || 120) * prof.speedScale * musicBoost)));
-        const gameFlowBpm = Math.max(76, Math.min(155, Math.round(baseBpm * prof.speedScale)));
+        const effectiveBpm = Math.max(76, Math.min(168, Math.round((song.previewBpm || 120) * prof.speedScale)));
+        const gameFlowBpm = Math.max(76, Math.min(138, Math.round(baseBpm * prof.speedScale)));
         const beatDurationMs = 60000 / effectiveBpm;
-        const baseFallDurationMs = prof.beatsInFlight * (60000 / gameFlowBpm);
-        return { song, prof, effectiveBpm, beatDurationMs, fallDurationMs: baseFallDurationMs };
-      }
-
-      function getPlayerFallDurationMs(pid, baseFallMs) {
-        const lv = (game.players[pid] && game.players[pid].speedUpCount) || 0;
-        // Each answered 10-Combo Ultimate accelerates that player's falling notes by ~13% (capped at 4 stacks = ~1.62x speed)!
-        const mult = Math.pow(0.87, Math.min(4, lv));
-        return Math.max(1350, baseFallMs * mult);
+        const fallDurationMs = prof.beatsInFlight * (60000 / gameFlowBpm);
+        return { song, prof, effectiveBpm, beatDurationMs, fallDurationMs };
       }
 
       let selectedTempoKey = 'normal';
@@ -3822,7 +3389,6 @@
           maxCombo: 0,
           hits: 0,
           misses: 0,
-          speedUpCount: 0,
           trickyPending: 0,
           laneCooldownUntil: [0, 0, 0],
           recentHtmls: [],
@@ -3950,7 +3516,6 @@
           avatar: document.getElementById(`avatar-${pid}`),
           face: document.getElementById(`face-${pid}`),
           diffPill: document.getElementById(`diff-pill-${pid}`),
-          speedPill: document.getElementById(`speed-pill-${pid}`),
           score: document.getElementById(`score-${pid}`),
           combo: document.getElementById(`combo-${pid}`),
           targetCard: document.getElementById(`target-card-${pid}`),
@@ -4017,11 +3582,8 @@
         const curSongLabel = (SONGS[selectedSongKey] && SONGS[selectedSongKey].label) || '';
 
         ['p1', 'p2'].forEach((pid) => {
-          if (battleMode === 'solo' && pid === 'p2') return;
           const isReady = game.ready[pid];
-          const pLabel = battleMode === 'solo'
-            ? 'SOLO 單人正向挑戰'
-            : (pid === 'p1' ? 'PLAYER 1 (左側藍方)' : 'PLAYER 2 (右側粉紅方)');
+          const pLabel = pid === 'p1' ? 'PLAYER 1 (左側藍方)' : 'PLAYER 2 (右側粉紅方)';
           dom[pid].diffPill.textContent = DIFF_LABELS[playerDiff[pid]];
 
           const topicChips = Object.keys(TOPICS).map((k) => {
@@ -4030,7 +3592,6 @@
           }).join('');
 
           const modeChips = [
-            { k: 'solo', lbl: '👤 單人練習' },
             { k: 'vs', lbl: '⚔️ 1v1對戰' },
             { k: 'coop', lbl: '🤝 合作打魔王' }
           ].map((m) => `<button type="button" class="opt-chip ${battleMode === m.k ? 'mode-sel' : ''}" data-bmode="${m.k}">${m.lbl}</button>`).join('');
