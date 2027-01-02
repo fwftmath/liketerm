@@ -387,13 +387,20 @@
       transform: none !important;
       width: 100% !important;
       height: 100% !important;
-      max-width: 820px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 18px;
+      padding: 12px 20px;
+    }
+
+    .arena.solo-mode.pseudo-fs .rotated-stage.p1-rot,
+    :fullscreen .arena.solo-mode .rotated-stage.p1-rot,
+    :-webkit-full-screen .arena.solo-mode .rotated-stage.p1-rot {
+      max-width: none;
+      padding: 14px 28px;
     }
 
     .arena.solo-mode .cartoon-modal {
-      max-width: 660px;
+      max-width: 720px;
     }
 
     .solo-rank-pill {
@@ -1406,6 +1413,7 @@
       <div class="beat-orb" id="beat-orb">♪</div>
 
       <div class="spine-actions">
+        <button type="button" class="icon-btn" id="btn-lang">🌐 EN</button>
         <button type="button" class="icon-btn" id="btn-sound">🔊 100%</button>
         <button type="button" class="icon-btn" id="btn-fullscreen">⛶ 全螢幕</button>
         <button type="button" class="icon-btn" id="btn-restart">↻ 選單</button>
@@ -3389,6 +3397,49 @@
       let battleMode = 'vs'; // 'vs' (1v1對戰) | 'coop' (合作打Boss)
       const playerDiff = { p1: 'std', p2: 'std' }; // 'basic' | 'std' | 'adv'
       let customJianpuRaw = '';
+      let lang = 'zh';
+      const EN_MAP = {
+        '📐 同類項': '📐 Like Terms', '➕ 有向數正負': '➕ Directed Nums', '⚡ 指數定律': '⚡ Index Laws',
+        '📈 直線斜率': '📈 Line Slopes', '⚖️ 方程與因式': '⚖️ Equations', '🔁 恆等式與展開': '🔁 Identities',
+        '📍 坐標象限對稱': '📍 Coordinates', '🔢 質數倍數特性': '🔢 Primes & ×3', '📐 幾何與多邊形': '📐 Geometry',
+        '📺 TVB劇集(9)': '📺 TVB Hits(9)', '🌍 歐美流行(8)': '🌍 Western(8)', '🎮 動漫遊戲(8)': '🎮 Anime/Game(8)', '🏫 東華校學(3)': '🏫 TWGHs(3)',
+        '拍擊同類項 TARGET': 'TAP LIKE TERMS', '拍擊符合條件 TARGET': 'TAP MATCHING', '拍擊等值式 TARGET': 'TAP EQUIVALENT',
+        '拍擊恆等式 TARGET': 'TAP IDENTITY', '拍擊符合坐標 TARGET': 'TAP COORDS', '拍擊符合數字 TARGET': 'TAP NUMBERS', '拍擊正確幾何特性': 'TAP GEOMETRY',
+        '結果為 正數 (+)': 'Result > 0 (+)', '大於 0 的數 (+)': 'Positive (+)', '結果為 負數 (-)': 'Result < 0 (-)', '小於 0 的數 (-)': 'Negative (-)',
+        '結果等於 0': 'Equals 0', '結果為 +16 或 -16？拍 +16': 'Equals +16', '1 (常數 1)': 'Equals 1',
+        '正斜率 (m > 0)': 'Slope m > 0', '負斜率 (m < 0)': 'Slope m < 0', '斜率 = 0 (水平線)': 'Slope = 0 (Horiz.)', '斜率 = 2 的直線': 'Slope m = 2',
+        '解為 x = 3': 'Root x = 3', '解為 x = -2': 'Root x = -2', '解為 x = 4': 'Root x = 4',
+        '含因式 (x - 3)': 'Factor (x - 3)', '含因式 (x + 2)': 'Factor (x + 2)',
+        '與 (x + 3)<sup>2</sup> 恆等': '≡ (x + 3)<sup>2</sup>', '與 x<sup>2</sup> - 9 恆等': '≡ x<sup>2</sup> - 9', '拆括號等於 -2x + 6': '≡ -2x + 6',
+        '位於 第二象限 (-, +)': 'Quadrant II (-, +)', '位於 x 軸上 (y = 0)': 'On x-axis (y = 0)', '(2, -5) 對 x軸反射像': 'Reflect (2,-5) x-axis',
+        '質數 Prime Number': 'Prime Number', '3 的倍數 (數字和÷3)': 'Multiple of 3',
+        '恆等於 180° 的性質': 'Always = 180°', '對角線必互相垂直 ⊥': 'Diagonals ⊥',
+        '△內角和': '∠ sum of △', '任何△三內角和': '3 ∠s of any △', '直線上的鄰角': 'Adj. ∠s on st. line', '平角': 'Straight angle',
+        '平行線同旁內角': 'Int. ∠s (// lines)', '補角之和': 'Supplementary ∠s', '四邊形內角和': '∠ sum of quad.',
+        '同頂角之和': '∠s at a point', '多邊形外角和': 'Ext. ∠s of polygon', '對頂角之和': 'Vert. opp. ∠s sum',
+        '菱形 Rhombus': 'Rhombus', '四邊相等四邊形': '4-equal-side quad', '正方形 Square': 'Square', '正四邊形': 'Regular quad.',
+        '鷂形 Kite': 'Kite', '鳶形': 'Kite shape', '長方形 Rectangle': 'Rectangle', '平行四邊形': 'Parallelogram', '等腰梯形': 'Isos. Trapezium',
+        '-5 (常數項)': '-5 (Constant)', '12 (常數項)': '12 (Constant)', '-9 (常數項)': '-9 (Constant)'
+      };
+      const tr = (s) => (lang === 'en' && EN_MAP[s]) ? EN_MAP[s] : s;
+      const trQ = (s) => lang !== 'en' ? s : String(s)
+        .replace('與 ', 'Parallel/Perp: ').replace(' 平行的斜率？', ' parallel slope?')
+        .replace(' 垂直的斜率？', ' perp. slope?').replace(' 的斜率？', ' slope?')
+        .replace('通過 (0,0) 及 (2,6) 的斜率？', 'Slope through (0,0) & (2,6)?')
+        .replace('通過 (2, 5) 的水平線方程？', 'Horiz. line through (2, 5)?')
+        .replace('通過 (-3, 4) 的鉛垂線方程？', 'Vert. line through (-3, 4)?')
+        .replace('解方程：', 'Solve: ').replace('因式分解 ', 'Factorize ')
+        .replace('展開 ', 'Expand ').replace('化簡 ', 'Simplify ')
+        .replace('點 (4, -3) 位於哪個象限？', 'Quadrant of (4, -3)?')
+        .replace('點 (0, -6) 位於哪裏？', 'Where is (0, -6)?')
+        .replace('(-3, 4) 沿 y 軸反射的像？', 'Reflect (-3, 4) across y-axis?')
+        .replace('以下哪個是質數？', 'Which is a prime number?')
+        .replace('最小的質數是多少？', 'Smallest prime number?')
+        .replace('四位數 2□16 可被3整除，□可填？', '2□16 div. by 3, □ = ?')
+        .replace('十邊形的外角和是多少？', 'Sum of ext. ∠s of 10-gon?')
+        .replace('五邊形的內角和是多少？', 'Sum of int. ∠s of pentagon?')
+        .replace('第二象限', 'Quad II').replace('第三象限', 'Quad III').replace('第四象限', 'Quad IV')
+        .replace('x 軸上', 'x-axis').replace('y 軸上', 'y-axis');
 
       // Assign default categories to existing tracks
       ['mario', 'golden', 'senbonzakura', 'yorunikakeru', 'eva', 'korobeiniki', 'slamdunk', 'doraemon'].forEach((k) => {
@@ -4034,30 +4085,37 @@
           if (battleMode === 'solo' && pid === 'p2') return;
           const isReady = game.ready[pid];
           const pLabel = battleMode === 'solo'
-            ? 'SOLO 單人正向挑戰'
-            : (pid === 'p1' ? 'PLAYER 1 (左側藍方)' : 'PLAYER 2 (右側粉紅方)');
-          dom[pid].diffPill.textContent = DIFF_LABELS[playerDiff[pid]];
+            ? (lang === 'en' ? 'SOLO UPRIGHT MODE' : 'SOLO 單人正向挑戰')
+            : (pid === 'p1'
+              ? (lang === 'en' ? 'PLAYER 1 (Left Blue)' : 'PLAYER 1 (左側藍方)')
+              : (lang === 'en' ? 'PLAYER 2 (Right Pink)' : 'PLAYER 2 (右側粉紅方)'));
+          const diffNames = lang === 'en'
+            ? { basic: 'Basic', std: 'Std', adv: 'Adv' }
+            : DIFF_LABELS;
+          dom[pid].diffPill.textContent = diffNames[playerDiff[pid]];
 
           const topicChips = Object.keys(TOPICS).map((k) => {
             const sel = k === selectedTopicKey ? 'selected' : '';
-            return `<button type="button" class="opt-chip ${sel}" data-topic="${k}">${TOPICS[k].label}</button>`;
+            return `<button type="button" class="opt-chip ${sel}" data-topic="${k}">${tr(TOPICS[k].label)}</button>`;
           }).join('');
 
           const modeChips = [
-            { k: 'solo', lbl: '👤 單人練習' },
-            { k: 'vs', lbl: '⚔️ 1v1對戰' },
-            { k: 'coop', lbl: '🤝 合作打魔王' }
+            { k: 'solo', lbl: lang === 'en' ? '👤 Solo' : '👤 單人練習' },
+            { k: 'vs', lbl: lang === 'en' ? '⚔️ 1v1 VS' : '⚔️ 1v1對戰' },
+            { k: 'coop', lbl: lang === 'en' ? '🤝 Co-op Boss' : '🤝 合作打魔王' }
           ].map((m) => `<button type="button" class="opt-chip ${battleMode === m.k ? 'mode-sel' : ''}" data-bmode="${m.k}">${m.lbl}</button>`).join('');
 
           const diffChips = ['basic', 'std', 'adv'].map((d) => {
             const sel = playerDiff[pid] === d ? 'selected' : '';
-            const names = { basic: '🌱 基礎', std: '⚡ 標準', adv: '🔥 進階×1.25' };
+            const names = lang === 'en'
+              ? { basic: '🌱 Basic', std: '⚡ Std', adv: '🔥 Adv×1.25' }
+              : { basic: '🌱 基礎', std: '⚡ 標準', adv: '🔥 進階×1.25' };
             return `<button type="button" class="opt-chip ${sel}" data-pdiff="${pid}:${d}">${names[d]}</button>`;
           }).join('');
 
           const catTabsHtml = Object.keys(SONG_CATS).map((ck) => {
             const act = ck === songCat ? 'active' : '';
-            return `<button type="button" class="song-cat-tab ${act}" data-song-cat="${ck}">${SONG_CATS[ck]}</button>`;
+            return `<button type="button" class="song-cat-tab ${act}" data-song-cat="${ck}">${tr(SONG_CATS[ck])}</button>`;
           }).join('');
 
           const songButtons = visibleSongs.map((k) => {
@@ -4234,8 +4292,8 @@
         game.currentTargetHtml = randomItem(fam.targets);
 
         ['p1', 'p2'].forEach((pid) => {
-          dom[pid].targetLbl.textContent = topic.hudLabel;
-          dom[pid].targetTerm.innerHTML = game.currentTargetHtml;
+          dom[pid].targetLbl.textContent = tr(topic.hudLabel);
+          dom[pid].targetTerm.innerHTML = tr(game.currentTargetHtml);
 
           if (forceDifferent) {
             const p = game.players[pid];
@@ -4868,6 +4926,9 @@
           e.preventDefault();
           SoundEngine.init();
           battleMode = modeBtn.getAttribute('data-bmode');
+          document.getElementById('arena').classList.toggle('solo-mode', battleMode === 'solo');
+          dom.tugWrap.style.display = battleMode === 'vs' ? 'flex' : 'none';
+          setTimeout(syncRotatedStages, 40);
           renderLobbyModals();
           return;
         }
@@ -4966,6 +5027,26 @@
         fsToast.classList.add('show');
         clearTimeout(fsToastTimer);
         fsToastTimer = setTimeout(() => fsToast.classList.remove('show'), 3200);
+      }
+
+      const btnLang = document.getElementById('btn-lang');
+      if (btnLang) {
+        btnLang.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          lang = lang === 'zh' ? 'en' : 'zh';
+          btnLang.textContent = lang === 'en' ? '🌐 中文' : '🌐 EN';
+          dom.btnRestart.textContent = lang === 'en' ? '↻ Menu' : '↻ 選單';
+          if (btnFullscreen) btnFullscreen.textContent = lang === 'en' ? '⛶ Full' : '⛶ 全螢幕';
+          if (game.phase === 'lobby') renderLobbyModals();
+          else if (game.phase === 'ended') renderResultModals();
+          else {
+            const tp = TOPICS[selectedTopicKey];
+            ['p1', 'p2'].forEach((pid) => {
+              dom[pid].targetLbl.textContent = tr(tp.hudLabel);
+              dom[pid].targetTerm.innerHTML = tr(game.currentTargetHtml);
+            });
+          }
+        });
       }
 
       dom.btnSound.addEventListener('pointerdown', (e) => {
